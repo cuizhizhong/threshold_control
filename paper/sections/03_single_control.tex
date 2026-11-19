@@ -111,8 +111,8 @@ q_1=1-\frac{\gamma N}{\beta c_0S^*}>q_0,
 图~\ref{fig:scenario1:single-sim}给出数值模拟中仅隔离控制的三阶段轨迹，参数取自 Zhou 等\cite{Zhou2024SPCI}图3的示例（下称基准参数），取值见图注。常规峰值 $I_{\max}^{0}\approx 300.4$ 人，远高于阈值 $\eta=38.15$ 人。在 $t_1\approx3.175$ d 启动控制时，隔离比例跳升至 $q_1\approx0.7565$。此后隔离比例随易感者减少而下降，经 $\Delta t\approx 5.903$ d 回到 $q_0$。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.7\textwidth]{figures/optimal_control_with_quarantine_panels.pdf}
-\caption{基准参数下仅隔离控制与常规控制的时间轨迹：$N=763$，$S_0=762$，$I_0=1$，$S_q(0)=I_q(0)=R(0)=0$，$\beta=0.155$，$\gamma=\delta_q=0.3504$，$c_0=10$，$q_0=0.01526$，$\eta=0.05N=38.15$。阈值控制期 $[t_1,t_2]$ 内 $I\equiv\eta$。}
+\includegraphics[width=\textwidth]{figures/new4bj/Fig2.pdf}
+\caption{基准参数下仅隔离控制与常规控制的时间轨迹：$N=763$，$S_0=762$，$I_0=1$，$S_q(0)=I_q(0)=R(0)=0$，$\beta=0.155$，$\gamma=\delta_q=0.3504$，$c_0=10$，$q_0=0.01526$，$\eta=0.05N=38.15$。(a)–(f) 依次为 $I$、$S_q$、$S$、$I_q$、$q$、$c$；蓝色实线为仅隔离控制，黑色点划线为常规控制，竖点线标出 $t_1$、$t_2$。阈值控制期 $[t_1,t_2]$ 内 $I\equiv\eta$。}
 \label{fig:scenario1:single-sim}
 \end{figure}
 
@@ -258,7 +258,7 @@ t_{\rm end}=t_2+\frac{1}{\beta_1^0}\int_{S_{\rm end}}^{S_c}
 图~\ref{fig:scenario1_summary_eta}中，降低阈值使控制时长和成本成倍增加，总累计新增感染的降幅却较小。$c_0=10$ 时把 $\eta/N$ 从 $2\%$ 降到 $0.2\%$，控制时长由 $15.04$ d 增至 $152.1$ d，二次干预强度成本也增大约十倍，总累计新增感染却只由 $233.8$ 人减至 $173.0$ 人。原因是降低阈值主要放慢了 $S$ 的下降，而下降速度只影响时间，不影响被感染者所占的比例。控制时长与成本都等于 $N/(c_0\eta)$ 乘一个只通过 $S^*$ 依赖阈值的因子（式\eqref{eq:s1:t2}与附录式\eqref{eq:cost:state}），数值模拟中都近似与阈值成反比；总累计新增感染则只通过 $S^*$ 与 $S_{\rm end}$ 依赖阈值（式\eqref{eq:s1:cumulative}）。推论~\ref{cor:s1:threshold-infections}之后“控制时长越短，感染越少”比较的是同一阈值下的不同控制；阈值不同时，与时长有关的一项 $(1-\beta)\gamma\eta\Delta t$ 含乘积 $\eta\Delta t$，由式\eqref{eq:s1:t2}，它也只通过 $S^*$ 依赖阈值。降低阈值因而主要是用成倍延长的控制换取有限的感染减少。各指标随阈值与常规接触率的完整扫描见补充材料第~\ref{sec:sup:baseline-scan}~节。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/new4r/threshold_tradeoff.pdf}
+\includegraphics[width=\textwidth]{figures/new4bj/threshold_tradeoff.pdf}
 \caption{基准参数下仅隔离控制的阈值取舍：(a) 控制时长 $\Delta t$ 与 (b) 成本 $J$ 对总累计新增感染。$c_0=5,8,10,12\ \mathrm d^{-1}$ 各一条曲线（颜色区分），$\eta/N$ 由 $0.2\%$ 变到 $5\%$，沿曲线自右向左阈值降低，其余参数同图~\ref{fig:scenario1:single-sim}；标记形状区分 $\eta/N=0.2\%,0.5\%,1\%,2\%,5\%$。时间与成本以天计，累计新增感染以人计。}
 \label{fig:scenario1_summary_eta}
 \end{figure}

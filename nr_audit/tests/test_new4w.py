@@ -6,6 +6,7 @@ import pytest
 
 import params as PR
 from conftest import SRC
+import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
 RES = SRC.HERE / 'results' / 'new4w'
@@ -178,6 +179,10 @@ def test_new_figures_used_and_registered():
         pdf = ROOT / f'paper/figures/new4w/{stem}.pdf'
         assert hashlib.sha256(pdf.read_bytes()).hexdigest() == rec[key]['pdf_sha256']
         new4al = ROOT / 'nr_audit/results/new4al_notation.json'
+        # NEW-4bj（N64）：统一字体字号后正式引用改为 figures/new4bj/；new4w、new4ap 图件只读保留
+        bj_old = {'Main8': 'figures/new4ap/Main8.pdf', 'strategy_process': f'figures/new4w/{stem}.pdf'}.get(key, '')
+        if NB.superseded(bj_old, text(tex)):
+            continue
         if key == 'Main8' and NEW4AP.exists():
             # NEW-4ap（N44）：图 8 改为权重相图加剖面，正式引用改为 figures/new4ap/Main8.pdf；new4w、new4al 图件只读保留
             rep = json.loads(NEW4AP.read_text(encoding='utf-8'))['replaced_figures']['Main8']

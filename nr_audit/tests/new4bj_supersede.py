@@ -1,0 +1,48 @@
+"""NEW-4bj（N64）：全套图件统一 Times New Roman／STIX 与纸面字号后，正式引用改为 figures/new4bj/。
+
+被取代的图件、历史收据与原测试断言只读保留；原断言改为“原引用仍在，或已被 NEW-4bj 的同名图件取代”。
+取代成立须同时满足：NEW-4bj 收据登记了该图、登记的 SHA-256 与现文件一致、稿件实际引用 new4bj 路径。
+"""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+RECEIPT = ROOT / 'nr_audit/results/new4bj_figures.json'
+
+# 旧图件（相对 paper/）→ NEW-4bj 图名
+OLD_TO_NEW = {
+    'figures/new4aj/Fig1_combined.pdf': 'Fig1_combined',
+    'figures/optimal_control_with_quarantine_panels.pdf': 'Fig2',
+    'figures/new4r/threshold_tradeoff.pdf': 'threshold_tradeoff',
+    'figures/new4at/joint_compare_baseline.pdf': 'joint_compare_baseline',
+    'figures/new4t/Main6.pdf': 'Main6',
+    'figures/new4p/joint_phase_baseline.pdf': 'Main6',
+    'figures/new4p/xian_observed_fit.pdf': 'xian_observed_fit',
+    'figures/new4ap/Main8.pdf': 'Main8',
+    'figures/new4al/Main8.pdf': 'Main8',
+    'figures/new4w/Main8.pdf': 'Main8',
+    'figures/new4t/Main8.pdf': 'Main8',
+    'figures/new4p/xian_joint.pdf': 'Main8',
+    'figures/new4w/xian_strategy_process.pdf': 'xian_strategy_process',
+    'figures/new4p/xian_strategy_process.pdf': 'xian_strategy_process',
+    'figures/new4al/S1.pdf': 'S1', 'figures/new4t/S1.pdf': 'S1',
+    'figures/new4al/S2.pdf': 'S2', 'figures/new4t/S2.pdf': 'S2',
+    'figures/new4t/S3.pdf': 'S3',
+    'figures/new4t/S4.pdf': 'S4',
+    'figures/new4bi/S6.pdf': 'S6', 'figures/new4t/S6.pdf': 'S6',
+}
+
+
+def superseded(old, tex):
+    """old 可带或不带 paper/ 前缀；tex 为应引用该图的稿件文本。"""
+    old = old.replace(chr(92), '/').removeprefix('paper/')
+    name = OLD_TO_NEW.get(old)
+    if name is None or not RECEIPT.exists():
+        return False
+    rec = json.loads(RECEIPT.read_text(encoding='utf-8'))['figures'].get(name)
+    if rec is None:
+        return False
+    pdf = ROOT / rec['output']['pdf']
+    return (hashlib.sha256(pdf.read_bytes()).hexdigest() == rec['output']['sha256']
+            and f'{{figures/new4bj/{name}.pdf}}' in tex)

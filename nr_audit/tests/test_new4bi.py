@@ -3,6 +3,7 @@ import hashlib
 import json
 
 from conftest import SRC
+import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
 
@@ -35,7 +36,7 @@ def test_notation():
 
 def test_figure_s5_relabel():
     s5 = (ROOT / 'paper/supplement_sections/S5_weight_structure.tex').read_text(encoding='utf-8')
-    assert 'figures/new4bi/S6.pdf' in s5 and 'figures/new4t/S6.pdf' not in s5
+    assert ('figures/new4bi/S6.pdf' in s5 or NB.superseded('figures/new4bi/S6.pdf', s5)) and 'figures/new4t/S6.pdf' not in s5
     rec = json.loads((SRC.HERE / 'results/new4bi_notation.json').read_text(encoding='utf-8'))
     f = rec['figures']['fig:sup:phase-detail']
     assert f['reproduced_identical'] and f['current_pdf'] == 'paper/figures/new4t/S6.pdf'

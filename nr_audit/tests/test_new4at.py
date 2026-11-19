@@ -6,6 +6,7 @@ import re
 import pytest
 
 from conftest import SRC
+import new4bj_supersede as NB
 from text_identity import content_sha256
 
 ROOT = SRC.ROOT
@@ -68,7 +69,8 @@ def test_figure4_receipt(scope):
         assert v == old['checks']['laws'][key]
     for rel, out in rec['outputs'].items():
         assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == out['sha256']
-        assert rel.removeprefix('paper/') in text('paper/sections/06_numerics.tex')
+        nt = text('paper/sections/06_numerics.tex')
+        assert rel.removeprefix('paper/') in nt or NB.superseded(rel, nt)
     sup = rec['superseded']
     assert hashlib.sha256((ROOT / sup['path']).read_bytes()).hexdigest() == sup['sha256']
     assert rec['scientific_activity']['ode_solves'] == 0

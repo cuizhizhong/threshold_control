@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from conftest import SRC
+import new4bj_supersede as NB
 
 
 ROOT = SRC.HERE.parent
@@ -82,6 +83,13 @@ def test_approved_bytes_and_current_manuscript_use(adopted, name):
                    if f != 'paper/sections/09_conclusion.tex' or (ROOT / f).exists()]
         assert gone['archived_source']['path'] not in current
         assert all(f"\\label{{{rec['label']}}}" not in (ROOT / f).read_text(encoding='utf-8') for f in current)
+        return
+    # NEW-4bj（N64）：全套图件统一 Times New Roman／STIX 与纸面字号，正式引用改为 figures/new4bj/；以上历史字节校验保留。
+    bj_current = {'Main6': 'figures/new4t/Main6.pdf', 'Main8': 'figures/new4ap/Main8.pdf', 'S1': 'figures/new4al/S1.pdf',
+                  'S2': 'figures/new4al/S2.pdf', 'S3': 'figures/new4t/S3.pdf', 'S4': 'figures/new4t/S4.pdf',
+                  'S6': 'figures/new4bi/S6.pdf'}
+    if NB.superseded(bj_current.get(name, ''), text):
+        assert f"\\label{{{out['label']}}}" in text
         return
     new4w = SRC.HERE / 'results/new4w/figures.json'
     new4al = SRC.HERE / 'results/new4al_notation.json'

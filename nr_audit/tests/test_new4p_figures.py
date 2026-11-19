@@ -8,6 +8,7 @@ import re
 import pytest
 
 from conftest import SRC
+import new4bj_supersede as NB
 
 RES = SRC.HERE / 'results' / 'new4p_figures.json'
 ROOT = SRC.HERE.parent
@@ -31,6 +32,10 @@ SUPERSEDED_NEW4AL = {'joint_capacity_baseline': 'fig:joint:capacity', 'xian_join
 # NEW-4ap（N44）：删去能力约束，图 5 不再入稿，图 8 改为权重相图加剖面（figures/new4ap/）；NEW-4al 图件只读保留。
 NEW4AP = SRC.HERE / 'results' / 'new4ap_scope.json'
 SUPERSEDED_NEW4AP = SUPERSEDED_NEW4AL
+# NEW-4bj（N64）：全套图件统一 Times New Roman／STIX 与纸面字号，正式引用改为 figures/new4bj/；此前入稿版本只读保留。
+NEW4BJ_CURRENT = {'joint_phase_baseline': 'figures/new4t/Main6.pdf', 'xian_joint': 'figures/new4ap/Main8.pdf',
+                  'xian_observed_fit': 'figures/new4p/xian_observed_fit.pdf',
+                  'xian_strategy_process': 'figures/new4w/xian_strategy_process.pdf'}
 
 
 def xian_text():
@@ -72,6 +77,8 @@ def test_outputs_registered_and_used(receipt, name):
     tex, width, width_mm = USES[name]
     assert abs(out['size_mm'][0] - width_mm) < 0.05
     text = (ROOT / tex).read_text(encoding='utf-8')
+    if NB.superseded(NEW4BJ_CURRENT.get(name, ''), text):
+        return          # NEW-4bj（N64）：已由统一字体字号的图件取代，以上历史图件校验保留
     adopted = SRC.HERE / 'results/new4t_figures.json'
     if name in SUPERSEDED_NEW4AP and NEW4AP.exists():
         scope = json.loads(NEW4AP.read_text(encoding='utf-8'))

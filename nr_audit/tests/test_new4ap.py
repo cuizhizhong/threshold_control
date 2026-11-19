@@ -8,6 +8,7 @@ import pytest
 
 import params as PR
 from conftest import SRC
+import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
 RES = SRC.HERE / 'results'
@@ -67,7 +68,8 @@ def test_fig8_output_and_inputs(fig8, scope):
         assert got['sha256'] == reg[key]['sha256'] or got['content_sha256'] == reg[key]['content_sha256'], key
     npz = fig8['profiles_npz']
     assert hashlib.sha256((ROOT / npz['path']).read_bytes()).hexdigest() == npz['sha256']
-    assert '{figures/new4ap/Main8.pdf}' in text('paper/sections/07_xian.tex')
+    xt = text('paper/sections/07_xian.tex')
+    assert '{figures/new4ap/Main8.pdf}' in xt or NB.superseded('figures/new4ap/Main8.pdf', xt)
 
 
 def test_fig8_readings_and_structure(fig8):

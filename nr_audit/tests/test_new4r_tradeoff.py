@@ -8,6 +8,7 @@ import re
 import pytest
 
 from conftest import SRC
+import new4bj_supersede as NB
 
 RES = SRC.HERE / 'results' / 'new4r_tradeoff.json'
 ROOT = SRC.HERE.parent
@@ -37,7 +38,9 @@ def test_output_registered_and_used(receipt):
     assert abs(out['size_mm'][0] - WIDTH_MM) < 0.05
     assert out['fonts'] and all(re.search(r'Cm(r|mi|sy|ex)10', f) for f in out['fonts'])
     text = (ROOT / 'paper/sections/03_single_control.tex').read_text(encoding='utf-8')
-    assert r'\includegraphics[width=0.9\textwidth]{figures/new4r/threshold_tradeoff.pdf}' in text
+    # NEW-4bj（N64）：统一字体字号后正式引用改为 figures/new4bj/；本图件与收据只读保留
+    assert (r'\includegraphics[width=0.9\textwidth]{figures/new4r/threshold_tradeoff.pdf}' in text
+            or NB.superseded(FIG, text))
     sup = (ROOT / 'paper/supplement_sections/S2_single_control.tex').read_text(encoding='utf-8')
     assert r'\label{fig:sup:eta-summary}' in sup
     adopted = SRC.HERE / 'results/new4t_figures.json'
@@ -51,7 +54,8 @@ def test_output_registered_and_used(receipt):
             rec = json.loads(new4al.read_text(encoding='utf-8'))['figures']['fig:sup:eta-summary']
             assert rec['current_pdf'] == current_rel and rec['reproduced_sha256'] == current['sha256']
             assert sha(ROOT / rec['pdf']) == rec['pdf_sha256']
-            assert r'\includegraphics[width=\textwidth]{figures/new4al/S2.pdf}' in sup
+            assert (r'\includegraphics[width=\textwidth]{figures/new4al/S2.pdf}' in sup
+                    or NB.superseded('figures/new4al/S2.pdf', sup))      # NEW-4bj（N64）
         else:
             assert r'\includegraphics[width=\textwidth]{figures/new4t/S2.pdf}' in sup
     else:

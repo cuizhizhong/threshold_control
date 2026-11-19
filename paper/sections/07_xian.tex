@@ -48,7 +48,7 @@ $\eta$ & 阈值（人） & $0.001N=\num{13163}$ & 按重症监护床位与重症
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4p/xian_observed_fit.pdf}
+\includegraphics[width=\textwidth]{figures/new4bj/xian_observed_fit.pdf}
 \caption{西安疫情观测窗口内的日新增病例与模型拟合结果。(a) 社区发现病例；(b) 隔离发现病例。空心圆为观测值，绿色实线为采用拟合初值 $I_0$ 与 TDINN 控制的模型结果；观测窗口为 2021 年 12 月 9 日起的 40 个日区间。}
 \label{fig:xian:observed-fit}
 \end{figure}
@@ -88,7 +88,7 @@ $\eta$ & 阈值（人） & $0.001N=\num{13163}$ & 按重症监护床位与重症
 图~\ref{fig:xian:joint}(b)(c) 给出五个权重下的接触率与隔离比例，结构随权重的变化与基准算例相同（第~\ref{sec:joint:weights-numerics}~节）。$r=1,2$ 时，控制在 $S_{\rm sw}$ 处连续地转入两者并用；$r=2.63$ 介于 $r_*$ 与 $\hat r$ 之间，转入两者并用后又跳变一次。$r=4$ 时仅隔离段提前到 $S/S_c\approx\nrXianWtFourSwitch$ 处结束，接触率在此相对 $c_0$ 一次降低约 $\nrXianWtFourCutPct\%$。$r=10$ 时没有仅隔离段，启动时接触率相对 $c_0$ 即降低约 $\nrXianWtTenCutPct\%$，隔离比例升到约 $\nrXianWtTenStartQ$。隔离的相对代价越高，控制越偏重减少接触。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4ap/Main8.pdf}
+\includegraphics[width=\textwidth]{figures/new4bj/Main8.pdf}
 \caption{西安参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 颜色、红色点划等高线、实线与标记同图~\ref{fig:joint:phase}(a)，黑色数字标注等高线的 $y$ 值，彩色虚线为 (b)(c) 所用的权重。(b) 归一化接触率 $c_c^*/c_0$；(c) 隔离比例 $q_c^*$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，(c) 中点划线为 $q_0$。随时间推进，$S$ 从左向右减小。}
 \label{fig:xian:joint}
 \end{figure}
@@ -106,7 +106,7 @@ TDINN 控制强度高、清零快，阈值策略强度低、清零慢（图~\ref
 \renewcommand{\textfraction}{0.1}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=135mm]{figures/new4w/xian_strategy_process.pdf}
+\includegraphics[width=\textwidth]{figures/new4bj/xian_strategy_process.pdf}
 \caption{$\eta=0.001N$ 时四种策略的全过程比较。(a) 非隔离感染者人数 $I(t)$，对数纵轴，水平虚线为 $\eta$；(b) 接触率 $c(t)$；(c) 隔离比例 $q(t)$；(d) 总累计新增感染 $\Itcum(t)$，对称对数纵轴（线性区阈值为 $100$ 人），散点为观测累计病例数；(e) 有效再生数 $R_e(t)$，水平虚线为 $R_e=1$。各轨迹画至自身的清零时间，$t$ 以天计；黑色竖点线标记两种阈值控制共同的启动 $t_1$ 与仅隔离控制的退出 $t_2$，紫色竖点线标记成本最优控制的退出，灰色竖点线标记观测窗口结束。}
 \label{fig:xian:strategy-process}
 \end{figure}
