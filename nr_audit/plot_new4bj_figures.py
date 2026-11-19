@@ -207,6 +207,18 @@ def fig2():
 
 
 # ---------------------------------------------------------------- 图 5、图 7（权重相图与剖面）
+S_LABEL = r'$S/S_c$ ($\leftarrow$ time)'
+
+
+def s_increasing(*axes):
+    """作者 2026-11-19 要求：S/S_c 横轴改为自左向右增大（与图 1(b) 一致），随时间推进 S 从右向左减小。"""
+    for ax in axes:
+        lo, hi = sorted(ax.get_xlim())
+        ax.set_xlim(lo, hi)
+        if ax.get_xlabel():
+            ax.set_xlabel(S_LABEL)
+
+
 def finish_phase(fig, ax_a, cax, ax_b, ax_c):
     """NEW-4t 接收版的相图画法：parula、红色点划等高线、黑色数字、色柱不画辅助横线；标题只留编号。"""
     mesh = next(c for c in ax_a.collections if isinstance(c, QuadMesh))
@@ -224,6 +236,7 @@ def finish_phase(fig, ax_a, cax, ax_b, ax_c):
     for line in list(cax.lines):
         line.remove()
     cax.yaxis.label.set_size(F2.STYLE['label'])
+    s_increasing(ax_a, ax_c)
     ax_a.set_title('(a)')
     ax_b.set_title('(b)')
     ax_c.set_title('(c)')
@@ -261,10 +274,10 @@ def profiles_panels(ax_b, ax_c, zp, xs, jumps_list, rep, q0, c0, z_star, z_sw, y
     ax_b.set_ylim(*ylim_b)
     ax_c.set_ylim(*ylim_c)
     ax_b.axhline(c0, color=P.BLACK, lw=F2.STYLE['lw_vline'], ls='-.', alpha=F2.STYLE['ref_alpha'], zorder=0)
-    ax_b.text(z_star - .05, c0 + c0_dy, r'$c_0$', fontsize=F2.STYLE['note'], va='bottom' if c0_dy > 0 else 'top')
+    ax_b.text(z_star - .05, c0 + c0_dy, r'$c_0$', fontsize=F2.STYLE['note'], ha='right', va='bottom' if c0_dy > 0 else 'top')
     ax_c.axhline(q0, color=P.BLACK, lw=F2.STYLE['lw_vline'], ls='-.', alpha=F2.STYLE['ref_alpha'])
-    ax_c.text(z_star - .05, q0 + q0_dy, r'$q_0$', fontsize=F2.STYLE['note'], va='bottom' if q0_dy > 0 else 'top')
-    F2.frame_legend(ax_c.legend(loc='upper right', ncol=3, handlelength=1.5, columnspacing=.9))   # 上方留白放图例，不压曲线
+    ax_c.text(z_star - .05, q0 + q0_dy, r'$q_0$', fontsize=F2.STYLE['note'], ha='right', va='bottom' if q0_dy > 0 else 'top')
+    F2.frame_legend(ax_c.legend(loc='upper left', ncol=3, handlelength=1.5, columnspacing=.9))   # 上方留白放图例，不压曲线
 
 
 def fig5():
@@ -661,6 +674,7 @@ def s5():
                 h.set_markersize(5)
         F2.frame_legend(fig.legend(handles, labels, loc='lower center', ncol=3, bbox_to_anchor=(.5, .005),
                                    handlelength=1.8))
+        s_increasing(ax_a, ax_b)
         polish(fig)
         for ax in fig.axes:
             for t in ax.texts:

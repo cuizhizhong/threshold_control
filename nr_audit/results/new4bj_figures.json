@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-19T22:24:44",
- "git_head": "36c3c645067955b22da245fc0fe0b0bf1195200a",
+ "generated": "2026-11-19T22:28:25",
+ "git_head": "0553192daa26fe32cf08939fee7d76bc4ab6e438",
  "script": "nr_audit/plot_new4bj_figures.py",
  "authorization": "AGENTS.md N64（NEW-4bj）：作者 2026-11-19 授权全套图件统一字体、字号与线宽",
  "style": {
@@ -188,7 +188,7 @@
    },
    "output": {
     "pdf": "paper/figures/new4bj/Main6.pdf",
-    "sha256": "5f232df3a965058af2772e090a94f27e5e2fc7158658453b63fab790b880aa8a",
+    "sha256": "977dee95f1d69f52f88b8f70ca5768be0b47012f0d751e1fd74a3f919da66870",
     "size_mm": [
      159.79700916666667,
      96.0
@@ -237,7 +237,7 @@
    },
    "output": {
     "pdf": "paper/figures/new4bj/Main8.pdf",
-    "sha256": "dcf4a92f55d926c8b6bb0dcea8e1362994d4a1fdcca2bcd547769a9feff4dc49",
+    "sha256": "911f47d4ace36a7a9f39e809519fe2a5d23a913b7af98dc6dc830c55d9ba3784",
     "size_mm": [
      159.79700916666667,
      96.0
@@ -436,7 +436,7 @@
    "source": "preview_style_heatmaps.preview_s6（已登记缓存，不分类、不求解）",
    "output": {
     "pdf": "paper/figures/new4bj/S6.pdf",
-    "sha256": "645d8300c1100b3f3f5967caffe39df8ccc893029a1bb77748af9031f566bf81",
+    "sha256": "54e85e1ea0891a180b4efa9f12b79ee74e10f0bac26d49dca0709c705d22f758",
     "size_mm": [
      159.79700916666667,
      88.0
