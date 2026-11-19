@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-19T22:08:53",
- "git_head": "80808a2c9a9c635ebdc761383370ec1a26889f35",
+ "generated": "2026-11-19T22:24:44",
+ "git_head": "36c3c645067955b22da245fc0fe0b0bf1195200a",
  "script": "nr_audit/plot_new4bj_figures.py",
  "authorization": "AGENTS.md N64（NEW-4bj）：作者 2026-11-19 授权全套图件统一字体、字号与线宽",
  "style": {
@@ -188,7 +188,7 @@
    },
    "output": {
     "pdf": "paper/figures/new4bj/Main6.pdf",
-    "sha256": "0e93a239d9b040c6849d3eb4dddae3a2c53551e21ead2ade549e919a9e0adfc0",
+    "sha256": "5f232df3a965058af2772e090a94f27e5e2fc7158658453b63fab790b880aa8a",
     "size_mm": [
      159.79700916666667,
      96.0
@@ -199,7 +199,7 @@
      "FTXWZA+STIXGeneral-Italic"
     ],
     "text_sizes_pt": {
-     "8.5": 10,
+     "8.5": 11,
      "10": 9,
      "9": 11
     }
@@ -237,7 +237,7 @@
    },
    "output": {
     "pdf": "paper/figures/new4bj/Main8.pdf",
-    "sha256": "84e63858794facae29b79ffc9801a39414170e7ade6ebbd234ab3a19af6fc79d",
+    "sha256": "dcf4a92f55d926c8b6bb0dcea8e1362994d4a1fdcca2bcd547769a9feff4dc49",
     "size_mm": [
      159.79700916666667,
      96.0
@@ -248,7 +248,7 @@
      "FTXWZA+STIXGeneral-Italic"
     ],
     "text_sizes_pt": {
-     "8.5": 10,
+     "8.5": 11,
      "10": 9,
      "9": 11
     }

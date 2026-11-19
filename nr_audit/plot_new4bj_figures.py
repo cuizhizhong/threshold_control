@@ -231,7 +231,7 @@ def finish_phase(fig, ax_a, cax, ax_b, ax_c):
 
 def phase_layout():
     fig = plt.figure(figsize=(TW, 96 * MM))
-    outer = fig.add_gridspec(1, 2, width_ratios=[1.12, 1], left=.075, right=.985, bottom=.115, top=.945, wspace=.24)
+    outer = fig.add_gridspec(1, 2, width_ratios=[1.12, 1], left=.075, right=.985, bottom=.115, top=.945, wspace=.32)
     left = outer[0].subgridspec(1, 2, width_ratios=[1, .045], wspace=.06)
     right = outer[1].subgridspec(2, 1, hspace=.3)
     ax_a, cax = fig.add_subplot(left[0]), fig.add_subplot(left[1])
@@ -240,18 +240,19 @@ def phase_layout():
     return fig, ax_a, cax, ax_b, ax_c
 
 
-def profiles_panels(ax_b, ax_c, zp, xs, jumps_list, rep, q0, z_star, z_sw, ylim_b, ylim_c, q0_dy):
+def profiles_panels(ax_b, ax_c, zp, xs, jumps_list, rep, q0, c0, z_star, z_sw, ylim_b, ylim_c, q0_dy, c0_dy):
+    """(b) 画接触率 c_c^* = c0·x（作者 2026-11-19 要求不归一化），(c) 画隔离比例 q_c^*。"""
     q = lambda x, z: 1 - (1 - q0) / (x * z)
     for rv, col, x, jumps in zip(rep, P.REP_COLORS, xs, jumps_list):
         cuts = [int(np.searchsorted(zp, j['z'])) for j in jumps]
-        for ax, yv in ((ax_b, x), (ax_c, q(x, zp))):
+        for ax, yv in ((ax_b, c0 * x), (ax_c, q(x, zp))):
             for m, (a, e) in enumerate(zip([0] + cuts, cuts + [zp.size])):
                 ax.plot(zp[a:e], yv[a:e], color=col, lw=1.3, label=f'$r={rv:g}$' if m == 0 else None)
         for j in jumps:
-            ax_b.plot([j['z']] * 2, [j['x_left'], j['x_right']], color=col, lw=F2.STYLE['lw_vline'], ls=':')
+            ax_b.plot([j['z']] * 2, [c0 * j['x_left'], c0 * j['x_right']], color=col, lw=F2.STYLE['lw_vline'], ls=':')
             ax_c.plot([j['z']] * 2, [q(j['x_left'], j['z']), q(j['x_right'], j['z'])], color=col,
                       lw=F2.STYLE['lw_vline'], ls=':')
-    for ax, ylabel in ((ax_b, r'$c_c^*/c_0$'), (ax_c, r'$q_c^*$')):
+    for ax, ylabel in ((ax_b, r'$c_c^*$'), (ax_c, r'$q_c^*$')):
         ax.set_xlim(z_star, 1)
         ax.axvline(z_sw, color=P.GRAY, ls='--', lw=F2.STYLE['lw_vline'])
         ax.set_ylabel(ylabel)
@@ -259,6 +260,8 @@ def profiles_panels(ax_b, ax_c, zp, xs, jumps_list, rep, q0, z_star, z_sw, ylim_
     ax_c.set_xlabel(r'$S/S_c$ (time $\rightarrow$)')
     ax_b.set_ylim(*ylim_b)
     ax_c.set_ylim(*ylim_c)
+    ax_b.axhline(c0, color=P.BLACK, lw=F2.STYLE['lw_vline'], ls='-.', alpha=F2.STYLE['ref_alpha'], zorder=0)
+    ax_b.text(z_star - .05, c0 + c0_dy, r'$c_0$', fontsize=F2.STYLE['note'], va='bottom' if c0_dy > 0 else 'top')
     ax_c.axhline(q0, color=P.BLACK, lw=F2.STYLE['lw_vline'], ls='-.', alpha=F2.STYLE['ref_alpha'])
     ax_c.text(z_star - .05, q0 + q0_dy, r'$q_0$', fontsize=F2.STYLE['note'], va='bottom' if q0_dy > 0 else 'top')
     F2.frame_legend(ax_c.legend(loc='upper right', ncol=3, handlelength=1.5, columnspacing=.9))   # 上方留白放图例，不压曲线
@@ -276,7 +279,9 @@ def fig5():
         zp = arrays['profile_z']
         xs = [arrays[f'profile_{k}_x'] for k in range(len(P.REP))]
         jumps = [next(p['jumps'] for p in render['profile_jumps'] if p['r'] == rv) for rv in P.REP]
-        profiles_panels(ax_b, ax_c, zp, xs, jumps, P.REP, q0, c['z_star'], c['z_sw'], (.25, 1.04), (-.02, 1.2), .02)
+        c0 = json.loads((P.JX / 'input_manifest.json').read_text(encoding='utf-8'))['cases']['baseline']['parameters']['c0']
+        profiles_panels(ax_b, ax_c, zp, xs, jumps, P.REP, q0, c0, c['z_star'], c['z_sw'], (2.5, 10.4), (-.02, 1.2),
+                        .02, -.15)
         finish_phase(fig, ax_a, cax, ax_b, ax_c)
         out = save(fig, 'Main6')
     return dict(checks=chk, output=out)
@@ -301,8 +306,9 @@ def fig7():
         pc, chk = P.phase_panel(ax_a, dict(cases=dict(xian=case)), arrays, 'xian',
                                 [(rv, col, (0, (3, 1.6))) for rv, col in zip(A.REP, P.REP_COLORS)])
         P.colorbar(fig, pc, cax)
-        profiles_panels(ax_b, ax_c, zp, xs, jumps, A.REP, X.q0, case['z_star'], case['z_sw'], (.2, 1.04),
-                        (X.q0 - .09, 1.15), -.008)
+        profiles_panels(ax_b, ax_c, zp, xs, jumps, A.REP, X.q0, X.c0, case['z_star'], case['z_sw'],
+                        (.2 * X.c0, 1.04 * X.c0), (X.q0 - .09, 1.15), -.008, -.15 * X.c0 / 10)
+        ax_b.set_yticks([4, 6, 8, 10, 12])
         finish_phase(fig, ax_a, cax, ax_b, ax_c)
         out = save(fig, 'Main8')
     return dict(inputs=inputs, checks=chk, output=out)
