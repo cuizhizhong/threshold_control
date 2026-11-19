@@ -23,8 +23,8 @@
 | 图 3 | `plot_new4r_tradeoff` | 标记放大 |
 | 图 4 | `plot_new4s_figures.joint_compare`（去掉 $\alpha=0.5$） | 线型、配色不变（仅减少接触仍为绿色） |
 | 图 5、图 7 | `plot_new4p_figures.phase_panel` 与 NEW-4t 的相图画法 | 右列标题只留 (b)(c)；(c) 纵轴上方留白放三列图例；图 7 的 $q_0$ 标注移到参照线下方 |
-| 图 6 | `plot_new4p_figures.observed_fit` | 观测点放大 |
-| 图 8 | `plot_new4w_figures.strategy_process` | 图例 Routine control → Baseline control，移到整幅图上方；面板标题只留编号；(c) 的 $t_1,t_2$ 标注上移 |
+| 图 6 | `plot_new4p_figures.observed_fit` | 观测点放大；(b) 纵轴上端放宽到 170，图例落在观测峰值之上（作者看过后要求） |
+| 图 8 | `plot_new4w_figures.strategy_process` | 图例 Routine control → Baseline control，按作者要求放在 (a) 右上角（(a) 纵轴上端放宽到 $2	imes10^7$ 留出位置）；(b) 纵轴刻度取 4–12 的偶数；面板标题只留编号；(c) 的 $t_1,t_2$ 标注上移 |
 | S1、S2 | `preview_style_curves.metric_summaries` | (d) 纵轴沿用 NEW-4al 的 $q_1$ |
 | S3 | `preview_style_curves.quarantine_trajectories` | 标记放大 |
 | S4 | `preview_style_heatmaps.preview_s4` | 版心宽；(c) 中 180 的等高线数字改标在同一等值线上 $c_0=9$ 处，避免与 120 相叠 |

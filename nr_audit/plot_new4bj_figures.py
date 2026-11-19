@@ -318,12 +318,15 @@ def fig8():
         axes = fig.axes
         fig.set_size_inches(TW, 150 * MM)
         gs = axes[0].get_subplotspec().get_gridspec()
-        gs.update(left=.085, right=.985, bottom=.065, top=.875, wspace=.26, hspace=.42)
+        gs.update(left=.085, right=.985, bottom=.065, top=.965, wspace=.26, hspace=.42)
         leg = axes[0].get_legend()
         handles, labels = leg.legend_handles, [t.get_text() for t in leg.get_texts()]
         leg.remove()
-        F2.frame_legend(fig.legend(handles, labels, loc='upper center', ncol=3, bbox_to_anchor=(.535, .995),
-                                   frameon=True))
+        # 图例放在 (a) 右上角：阈值线以上、t > 120 d 一段没有曲线；(a) 纵轴上端放宽到 2e7 留出图例位置
+        axes[0].set_ylim(axes[0].get_ylim()[0], 2e7)
+        axes[1].set_yticks([4, 6, 8, 10, 12])
+        F2.frame_legend(axes[0].legend(handles, labels, loc='upper right', ncol=3, frameon=True,
+                                       borderaxespad=.4, columnspacing=1.2, handlelength=2.2))
         for ax, tag in zip(axes, 'abcde'):
             ax.set_title(f'({tag})')
         for ax in axes[3:]:
@@ -537,6 +540,8 @@ def fig6():
         handles = [Line2D([], [], ls='none', marker='o', ms=4, mfc='none', mec=P.BLACK, mew=.6, label='Observed data'),
                    Line2D([], [], color=P.GREEN, lw=F2.STYLE['lw_main'], label='Model (fitted $I_0$, TDINN control)')]
         leg.remove()
+        # (b) 纵轴上端放宽到 170，图例落在观测峰值之上，不压数据（刻度位置不变）
+        fig.axes[1].set_ylim(fig.axes[1].get_ylim()[0], 170)
         F2.frame_legend(fig.axes[1].legend(handles=handles, loc='upper right'))
         polish(fig)
         out = save(fig, 'xian_observed_fit')

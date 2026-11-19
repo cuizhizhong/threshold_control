@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-19T17:22:42",
- "git_head": "be9ccc0d960b026935ed3867165585321667042f",
+ "generated": "2026-11-19T22:08:53",
+ "git_head": "80808a2c9a9c635ebdc761383370ec1a26889f35",
  "script": "nr_audit/plot_new4bj_figures.py",
  "authorization": "AGENTS.md N64（NEW-4bj）：作者 2026-11-19 授权全套图件统一字体、字号与线宽",
  "style": {
@@ -109,11 +109,11 @@
      "t_end": 436.7900297871556,
      "c_min": 9.250144297170252
     },
-    "pdf_sha256": "711caacdff4cc80e815c07d3dfe7ef4b05458587612163d6be6df07719a059e3"
+    "pdf_sha256": "f1ccca4fcc0019f8dde3a68da5d9f724595fb1ca1eadb38e27414a9fd172d85d"
    },
    "output": {
     "pdf": "paper/figures/new4bj/xian_strategy_process.pdf",
-    "sha256": "711caacdff4cc80e815c07d3dfe7ef4b05458587612163d6be6df07719a059e3",
+    "sha256": "f1ccca4fcc0019f8dde3a68da5d9f724595fb1ca1eadb38e27414a9fd172d85d",
     "size_mm": [
      159.79700916666667,
      150.0
@@ -335,7 +335,7 @@
    "checks_equal_new4p": true,
    "output": {
     "pdf": "paper/figures/new4bj/xian_observed_fit.pdf",
-    "sha256": "7d78ac35cc2157f21f72f1619c00f7af613f6b7bc1827f186a7584281b05e78d",
+    "sha256": "44b6a7962fc46c19837b710f4f12ddb3396481fdb21eb4b1db70bd2341e50475",
     "size_mm": [
      159.79700916666667,
      64.0
