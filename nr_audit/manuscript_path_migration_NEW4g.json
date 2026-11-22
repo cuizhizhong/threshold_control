@@ -16,7 +16,7 @@
       "new4g_baseline_sha256": "4ada262f80854fc6a78bdc27ee133a5d035ec9025f629553f6a397bea8bad2b8",
       "current_path": "paper/sections/06_numerics.tex",
       "current_sha256": "c3bc8f0d35ab96db36723ffec28618d89ef8d8e68d60053a8ad9009d62a3f2a2",
-      "current_content_sha256": "c558d2a481caf4c17bfcb91b8c8c938aa805eae0c5f1c959a385854d756717d2"
+      "current_content_sha256": "cb8610f281fed84a3d2c20d738191c9082094491db1f3ae2f654b73f116d4a58"
     },
     "model_section": {
       "historical_path": "paper/sections/02_model.tex",
@@ -24,7 +24,7 @@
       "new4g_baseline_sha256": "2c43997a5715c83c9ca1cc591b48d9fd6302c3d0ffc9e7f0a5e983583a2eac03",
       "current_path": "paper/sections/02_model.tex",
       "current_sha256": "df71ee4ba2d4fcffb2616fbe86605dc9ce9ca51d9bb635244049f1d33ac764ff",
-      "current_content_sha256": "44e3cd427a73e1513a0e6322be98bad819fa85b8ff3d62663ca4e1b42f17da71"
+      "current_content_sha256": "b271fa84870c5e7a88d4675f8ffb140e896e06d08b738572506a9a365d347eff"
     },
     "numerics_S1": {
       "historical_path": "paper/supplement_sections/S1_baseline.tex",
@@ -64,7 +64,7 @@
       "new4g_baseline_sha256": "2f14f06ba1180d614865ce7786e4e1299549b922e951befb75c7466d810a7ea0",
       "current_path": "paper/supplement_sections/S8_numerics.tex",
       "current_sha256": "161321ea36559bfcda8e8b7f8fe3537fb580a79cd2414bac41e2bb2985642446",
-      "current_content_sha256": "f3b246a862d50fc3fa6466ad795345eefc5a2127cfa9043abe3e9825be81013e"
+      "current_content_sha256": "75a0e7e5586c344353837cdc05675560c5eb32fabd4f55f19a55b665e4a5e9db"
     },
     "xian_chapter": {
       "historical_path": "paper/sections/07_xian.tex",
@@ -72,7 +72,7 @@
       "new4g_baseline_sha256": "011979ea924660315492a0d2aaf120579f8cbc7f3821147f53b4158762a1c3a3",
       "current_path": "paper/sections/07_xian.tex",
       "current_sha256": "4952f88ad903d47e8adb831b47d1d1db6357765e06ea1ab6050eea24918f1210",
-      "current_content_sha256": "c6c89a1e733ca6b87669e35eb4b8340080746bb75eb86f85e1abc17015acd949"
+      "current_content_sha256": "7812c2d51451ab83f3206378b6f23f4e6acc0815a8433535075f68be9772deaf"
     }
   },
   "file_fragments": [
@@ -122,7 +122,7 @@
             "sec:sup:medical-link"
           ],
           "current_sha256": "2d61ee3eead7a8f1b0db4352376fe64781f43a007d6a9ba0ea91c344e4a15b36",
-          "current_content_sha256": "22c891378c40aa57a955c2076431cf048e32722174a69c1b43f8830abbe08093"
+          "current_content_sha256": "1df2ec36d801f3be0c3f14baca7a804f6d9795732107e59ae6237f0272e84a1d"
         },
         {
           "path": "paper/supplement_sections/S6_xian.tex",
@@ -185,7 +185,7 @@
             "tab:sup:convergence"
           ],
           "current_sha256": "161321ea36559bfcda8e8b7f8fe3537fb580a79cd2414bac41e2bb2985642446",
-          "current_content_sha256": "f3b246a862d50fc3fa6466ad795345eefc5a2127cfa9043abe3e9825be81013e"
+          "current_content_sha256": "75a0e7e5586c344353837cdc05675560c5eb32fabd4f55f19a55b665e4a5e9db"
         }
       ]
     },

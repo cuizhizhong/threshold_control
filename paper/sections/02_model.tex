@@ -104,7 +104,7 @@ S_0>S_c,\qquad 0<I_0<\eta<I_{\max}^{0},
 此时 $S$ 在该区间上严格递减。
 \end{lemma}
 
-称式\eqref{eq:model:balance}为平衡条件：进入 $I$ 的新增感染流量等于移出流量 $\gamma\eta$，即有效再生数保持为 $1$。随着易感者减少，式\eqref{eq:model:balance}要求的 $c(1-q)$ 增大，所需的传播削减随之减小。维持阈值只约束乘积 $c(1-q)$，两种措施各自如何调整取决于控制组合。固定 $c=c_0$ 时，式\eqref{eq:model:balance}唯一确定隔离比例，所得控制称为仅隔离控制（第~\ref{sec:s1}~节）；固定 $q=q_0$ 时，它唯一确定接触率 $c=c_0S_c/S$，所得控制称为仅减少接触。两者之间还有无穷多种控制组合，因此阈值策略对应一族控制。
+称式\eqref{eq:model:balance}为平衡条件：进入 $I$ 的新增感染速率等于移出速率 $\gamma\eta$，即有效再生数保持为 $1$。随着易感者减少，式\eqref{eq:model:balance}要求的 $c(1-q)$ 增大，所需的传播削减随之减小。维持阈值只约束乘积 $c(1-q)$，两种措施各自如何调整取决于控制组合。固定 $c=c_0$ 时，式\eqref{eq:model:balance}唯一确定隔离比例，所得控制称为仅隔离控制（第~\ref{sec:s1}~节）；固定 $q=q_0$ 时，它唯一确定接触率 $c=c_0S_c/S$，所得控制称为仅减少接触。两者之间还有无穷多种控制组合，因此阈值策略对应一族控制。
 
 \begin{definition}[阈值策略]
 \label{def:model:threshold-strategy}
@@ -132,7 +132,7 @@ $\mathcal A(\eta)$ 中的任一控制使 $I(t)\le\eta$ 对一切 $t\ge0$ 成立�
 $t<t_1$ 时由 $t_1$ 的定义，在 $[t_1,t_2]$ 上由定义~\ref{def:model:threshold-strategy}(ii)，$t>t_2$ 时由 $S(t_2)=S_c$ 与命题~\ref{prop:model:threshold-rationale}(ii)。
 \end{proof}
 
-阈值 $\eta$ 约束仍在社区中传播的 $I$，而不是 $I+I_q$，因为社区传播只来自非隔离感染者。阈值策略下始终有 $c\le c_0$、$I\le\eta$（定义~\ref{def:model:threshold-strategy}与推论~\ref{cor:model:below-threshold}），又 $S\le S_0$，所以进入 $I$ 与 $I_q$ 的新增感染总流量 $\beta cSI/N$ 不超过 $\beta c_0S_0\eta/N$，限制 $I$ 也就限制了新增感染的速率。补充材料第~\ref{sec:sup:medical-link}~节据此并参照 Angulo 等的比例近似，给出使重症监护需求不超过床位数的一个充分条件。
+阈值 $\eta$ 约束仍在社区中传播的 $I$，而不是 $I+I_q$，因为社区传播只来自非隔离感染者。阈值策略下始终有 $c\le c_0$、$I\le\eta$（定义~\ref{def:model:threshold-strategy}与推论~\ref{cor:model:below-threshold}），又 $S\le S_0$，所以进入 $I$ 与 $I_q$ 的新增感染总速率 $\beta cSI/N$ 不超过 $\beta c_0S_0\eta/N$，限制 $I$ 也就限制了新增感染的速率。补充材料第~\ref{sec:sup:medical-link}~节据此并参照 Angulo 等的比例近似，给出使重症监护需求不超过床位数的一个充分条件。
 
 \subsection{评价指标}
 \label{sec:cost}

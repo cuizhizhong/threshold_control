@@ -16,7 +16,7 @@ I(t)+I_q(t)\le\kappa_I\eta .
 \]
 \end{lemma}
 \begin{proof}
-对 $\mathcal A(\eta)$ 中的控制，始终有 $I\le\eta$（退出后由定理~\ref{thm:s1:tend}）、$c\le c_0$ 与 $S\le S_0$，故单位时间的新增感染 $F=\beta cSI/N$ 满足 $F\le\beta c_0S_0\eta/N$，其中比例 $q$ 进入 $I_q$，其余进入 $I$。阈值控制期内，由式\eqref{eq:model:balance}，进入 $I$ 的流量为 $\gamma\eta$，进入 $I_q$ 的流量为 $F-\gamma\eta$。其余时段控制为 $(c_0,q_0)$，进入 $I_q$ 的流量为 $q_0F$，而 $S_0>S_c$ 给出 $q_0\beta c_0S_0/N\le\beta c_0S_0/N-\gamma$。两种情形下进入 $I_q$ 的流量都不超过 $\delta_q(\kappa_I-1)\eta$，于是几乎处处有
+对 $\mathcal A(\eta)$ 中的控制，始终有 $I\le\eta$（退出后由定理~\ref{thm:s1:tend}）、$c\le c_0$ 与 $S\le S_0$，故单位时间的新增感染 $F=\beta cSI/N$ 满足 $F\le\beta c_0S_0\eta/N$，其中比例 $q$ 进入 $I_q$，其余进入 $I$。阈值控制期内，由式\eqref{eq:model:balance}，进入 $I$ 的速率为 $\gamma\eta$，进入 $I_q$ 的速率为 $F-\gamma\eta$。其余时段控制为 $(c_0,q_0)$，进入 $I_q$ 的速率为 $q_0F$，而 $S_0>S_c$ 给出 $q_0\beta c_0S_0/N\le\beta c_0S_0/N-\gamma$。两种情形下进入 $I_q$ 的速率都不超过 $\delta_q(\kappa_I-1)\eta$，于是几乎处处有
 \[
 \dot I_q\le\delta_q\bigl[(\kappa_I-1)\eta-I_q\bigr],
 \]
@@ -27,6 +27,6 @@ I(t)+I_q(t)\le\kappa_I\eta .
 \[
 \eta\le\frac{C_{\rm ICU}}{p_{\rm ICU}\kappa_I}
 \]
-时，阈值策略的各控制在所有时刻都满足 $p_{\rm ICU}(I+I_q)\le C_{\rm ICU}$。$(\kappa_I-1)\eta$ 是隔离感染者人数对各控制和各时刻都成立的上界，等于进入 $I_q$ 的流量上界乘以感染者在该仓室中的平均停留时间 $1/\delta_q$。
+时，阈值策略的各控制在所有时刻都满足 $p_{\rm ICU}(I+I_q)\le C_{\rm ICU}$。$(\kappa_I-1)\eta$ 是隔离感染者人数对各控制和各时刻都成立的上界，等于进入 $I_q$ 的速率上界乘以感染者在该仓室中的平均停留时间 $1/\delta_q$。
 
-正文表~\ref{tab:joint:compare}与表~\ref{tab:xian:joint-compare}末列的 $\max_t(I+I_q)/\eta$ 即名义重症监护需求峰值与 $p_{\rm ICU}\eta$ 之比，由引理~\ref{lem:sup:infected-bound}，它不超过 $\kappa_I$。这一上界在西安情景中接近取到，在基准算例中偏宽。西安情景中，仅隔离控制的阈值控制期远长于感染者在 $I_q$ 中的平均停留时间 $1/\delta_q$，$I_q$ 来得及接近进入流量与 $\delta_q$ 之比。基准算例中，仅隔离控制的控制时长只有数天，所得峰值与上界 $\kappa_I\approx4.42$ 相距较大。基准算例的阈值 $0.05N$ 只用于演示机制，不由这一条件换算而来；西安情景的取值见第~\ref{sec:sup:threshold-scale}~节。
+正文表~\ref{tab:joint:compare}与表~\ref{tab:xian:joint-compare}末列的 $\max_t(I+I_q)/\eta$ 即名义重症监护需求峰值与 $p_{\rm ICU}\eta$ 之比，由引理~\ref{lem:sup:infected-bound}，它不超过 $\kappa_I$。这一上界在西安情景中接近取到，在基准算例中偏宽。西安情景中，仅隔离控制的阈值控制期远长于感染者在 $I_q$ 中的平均停留时间 $1/\delta_q$，$I_q$ 来得及接近进入速率与 $\delta_q$ 之比。基准算例中，仅隔离控制的控制时长只有数天，所得峰值与上界 $\kappa_I\approx4.42$ 相距较大。基准算例的阈值 $0.05N$ 只用于演示机制，不由这一条件换算而来；西安情景的取值见第~\ref{sec:sup:threshold-scale}~节。
