@@ -4,6 +4,9 @@ import re
 from conftest import SRC
 
 ROOT = SRC.ROOT
+# NEW-4au 追加第 16 节（N49）：第 4、5 章、附录 A.6–A.10 与补充权重结构一节的证明精简
+AU16 = '## 16 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+AU16_GONE = {'可以在共同经过的状态上取相同的'}
 
 
 def text(rel):
@@ -30,7 +33,7 @@ def test_ch5_wording():
         '一阶比较不能判定 $c_0$ 是否局部最优',
         '随权重与随时间的单调性对任意正权重都成立',
     ):
-        assert s in ch5, s
+        assert s in ch5 or (AU16 and s in AU16_GONE), s
     for gone in ('累计预算', 'sec:dom:limits', '高阶小量', '兼容', '阈值只通过系数', '启动状态是否高于',
                  '退出附近的组合则由权重直接决定',
                  '成本单峰', '不作分类', '不需要单峰性', '不依赖 $r\\le r_{\\rm cont}$ 的部分'):
@@ -39,7 +42,10 @@ def test_ch5_wording():
     d = text('paper/sections/08_discussion.tex')
     assert ('逐状态最小化' if (ROOT / 'paper/revision_notes/NEW_4bc_ch8.md').exists() else '逐状态分离') in d
     # 命题 5.5 的证明仍给出阈值经 N/eta 与 S^* 进入成本
-    assert re.search(r'有 \$N/\\eta_1>N/\\eta_2\$ 与 \$S\^\*\(\\eta_1\)>S\^\*\(\\eta_2\)\$', ch5)
+    if AU16:   # NEW-4au 第 16 节：两项比较压成一句
+        assert '$\\eta$ 增大时 $N/\\eta$ 减小' in ch5 and '$S^*(\\eta)$ 也减小' in ch5
+    else:
+        assert re.search(r'有 \$N/\\eta_1>N/\\eta_2\$ 与 \$S\^\*\(\\eta_1\)>S\^\*\(\\eta_2\)\$', ch5)
     # 定理类陈述的列表项不再以分号收尾
     for env in re.findall(r'\\begin\{(?:theorem|proposition)\}(.*?)\\end\{(?:theorem|proposition)\}', ch5, re.S):
         items = [i.strip() for i in env.split('\\item')[1:]]

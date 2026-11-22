@@ -87,14 +87,14 @@ n'(c)(cS-c_0\bar S)-S n(c)
 -2w_c\left(1-\frac{S_c}{S}\right)(S_c-\bar S)
 -Sw_c\left(1-\frac{S_c}{S}\right)^2<0,
 \]
-故从左端点向允许区间内部略微增大 $c$ 可减小 $f(S,c)$，该端点不是局部最小点，得到 (i)。在右端点 $c=c_0$，该量为
+故左端点不是局部最小点，得 (i)。在右端点 $c=c_0$，该量为
 \[
 -\frac{w_q}{S}\left(1-\frac{S_c}{S}\right)
-\bigl(S^2-3S_cS+2S_c\bar S\bigr).
+\bigl(S^2-3S_cS+2S_c\bar S\bigr),
 \]
-由 $\bar S<S_c$，括号内二次式的较小根小于 $S_c$，较大根为 $S_{\rm sw}$。当 $S>S_{\rm sw}$ 时，该量为负，故 $f(S,\cdot)$ 在 $c_0$ 左侧附近严格递减，$c_0$ 是严格局部最小点。当 $S_c<S<S_{\rm sw}$ 时，该量为正，故 $f(S,\cdot)$ 在 $c_0$ 左侧附近严格递增，$c_0$ 不是局部最小点，得到 (ii)。
+括号内二次式的较小根小于 $S_c$，较大根为 $S_{\rm sw}$。所以该量在 $S>S_{\rm sw}$ 时为负，$c_0$ 是严格局部最小点；在 $S_c<S<S_{\rm sw}$ 时为正，$c_0$ 不是局部最小点，得 (ii)。
 
-(iii) 由定理~\ref{thm:joint:cost-minimum}(ii)，成本最优控制取逐状态最小点；由 (i)(ii)，它不取左端点，在 $S_c<S<\min\{S_{\rm sw},S^*\}$ 上也不取右端点，故得 (iii) 的两条结论。
+(iii) 由定理~\ref{thm:joint:cost-minimum}(ii) 与 (i)(ii) 即得。
 \end{proof}
 前述两个一阶效应都与 $w_q$ 成正比，所以 $S_{\rm sw}$ 与权重无关；$S=S_{\rm sw}$ 时二者相抵，一阶比较不能判定 $c_0$ 是否局部最优。(i) 的原因与此对称：在仅减少接触处，隔离项的成本及其导数都为零，略微加强隔离既减轻了接触限制，又加快 $S$ 的下降，总是降低成本。(ii) 只是局部结论，定理~\ref{thm:joint:cost-structure}在 $r\le r_*$ 时把它加强为全局最优。
 
@@ -136,11 +136,11 @@ n'(c)(cS-c_0\bar S)-S n(c)
 固定 $N,S_0,I_0,\beta,\gamma,c_0,q_0$，记 $J_{\min}(\eta)$ 为阈值 $\eta$ 下式\eqref{eq:joint:minimum-cost}的最小值。则在控制被触发的阈值范围内，$J_{\min}$ 随 $\eta$ 严格下降；对其中任意两个阈值，可以选取成本最优控制，使二者在共同经过的易感者状态上取相同的 $c_c^*(S)$ 与 $q_c^*(S)$。
 \end{proposition}
 \begin{proof}
-记 $m(S)=\min_{c_0S_c/S\le c\le c_0}f(S,c)$。被积函数与允许区间都不含 $\eta$，因此 $m$ 与 $\eta$ 无关。由 $f$ 连续且允许区间的端点随 $S$ 连续变化，$m$ 连续。对 $S>S_c$，两项强度不能同时为零，故 $m(S)>0$。因此
+记 $m(S)=\min_{c_0S_c/S\le c\le c_0}f(S,c)$。它不含 $\eta$，且对 $S>S_c$ 为正，因为两项强度不能同时为零。于是
 \[
 J_{\min}(\eta)=\frac{N}{\eta}\int_{S_c}^{S^*(\eta)}m(S)\,dS.
 \]
-由引理~\ref{lem:s1:Sstar-sensitivity}，$S^*$ 随 $\eta$ 严格减。对两个触发控制的阈值 $\eta_1<\eta_2$，有 $N/\eta_1>N/\eta_2$ 与 $S^*(\eta_1)>S^*(\eta_2)$，又 $m>0$，故 $J_{\min}(\eta_1)>J_{\min}(\eta_2)$。把较低阈值下的逐状态最小化选择限制到较高阈值经过的区间上，它在每个状态仍达到 $m(S)$。因此，两种阈值下的成本最优控制可以在共同经过的状态上取相同的 $c_c^*(S)$ 与 $q_c^*(S)$。
+$\eta$ 增大时 $N/\eta$ 减小，由引理~\ref{lem:s1:Sstar-sensitivity}，$S^*(\eta)$ 也减小，故 $J_{\min}$ 严格下降。较低阈值下的逐状态最小化选择在较高阈值经过的状态上仍取得 $m(S)$，即得后一结论。
 \end{proof}
 
 最优组合随权重与随时间的单调性对任意正权重都成立。

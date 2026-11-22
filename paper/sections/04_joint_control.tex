@@ -69,26 +69,16 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) 由式\eqref{eq:joint:contact-range}，式\eqref{eq:joint:duration}被积函数的分母 $c_c(S)S-c_0\bar S\ge c_0(S_c-\bar S)>0$，所以被积函数关于 $c_c(S)$ 严格递减。$c_c^{(1)}\ge c_c^{(2)}$ 时，两被积函数之差非负，积分即得 $\Delta t[c_c^{(1)}]\le\Delta t[c_c^{(2)}]$；差在正测度集合上为正时，不等式严格。由式\eqref{eq:joint:contact-range}又有
-\[
-\frac1{c_0(S-\bar S)}\le
-\frac1{c_c(S)S-c_0\bar S}\le
-\frac1{c_0(S_c-\bar S)},
-\]
-积分即得两界。等号成立要求相应的非负被积函数之差的积分为零，即 $c_c$ 与相应端点相等。左界即仅隔离控制的控制时长\eqref{eq:s1:t2}。
+(i) 式\eqref{eq:joint:duration}的被积函数分母为正，被积函数关于 $c_c(S)$ 严格递减，由此即得第一个结论。式\eqref{eq:joint:duration-bounds}的两界是 $c_c$ 分别取允许区间上下端时的控制时长，左界即式\eqref{eq:s1:t2}；等号成立当且仅当 $c_c$ 等于相应端点。
 
 (ii) 积分式\eqref{eq:joint:Sdot}，得
 \[
 S^*-S_c=\frac{\eta}{N}\int_{t_1}^{t_2}c(t)S(t)\,dt
 -\frac{c_0\eta\bar S}{N}\Delta t.
 \]
-右端积分项乘以 $\beta$ 即为阈值控制期的累计新增感染 $\Itcum(t_2)-\Itcum(t_1)$；由 $\beta c_0\bar S/N=\gamma(1-\beta)$，得到式\eqref{eq:joint:cumulative}。阈值控制期离开 $S$ 的人群分为新感染者与未感染的隔离者，故
-\[
-S^*-S_c=\Itcum(t_2)-\Itcum(t_1)+\Delta S_q,
-\]
-代入前式得到式\eqref{eq:joint:quarantine}。
+右端积分项乘以 $\beta$ 就是阈值控制期的累计新增感染，再用 $\beta c_0\bar S/N=\gamma(1-\beta)$ 即得式\eqref{eq:joint:cumulative}。离开 $S$ 的人不是新感染者就是被隔离的未感染者，所以 $S^*-S_c$ 等于二者之和，由此得式\eqref{eq:joint:quarantine}。
 
-(iii) 由 $0<\beta<1$，式\eqref{eq:joint:cumulative}中 $\Delta t$ 的系数 $\gamma\eta(1-\beta)$ 为正，式\eqref{eq:joint:quarantine}中的系数 $-\gamma\eta(1-\beta)$ 为负，其余各项对所有控制相同。
+(iii) 由 $0<\beta<1$，式\eqref{eq:joint:cumulative}与\eqref{eq:joint:quarantine}中 $\Delta t$ 的系数分别为正和负。
 \end{proof}
 被追踪的接触者中比例 $\beta$ 已被感染（进入 $I_q$），$1-\beta$ 未感染（进入 $S_q$），追踪隔离因而也把未感染者移出社区，加快 $S$ 的下降。控制时长越短，$S$ 的同一减少量中未被追踪的感染越少、被追踪的接触者越多，因而累计新增感染越少、被隔离的未感染者越多。定理~\ref{thm:joint:comparison}(iii) 的两个单调关系依赖于两点。一是各控制在同一状态 $(S^*,\eta)$ 进入、在 $(S_c,\eta)$ 退出，$S$ 的总减少量因而相同；二是隔离易感者不返回社区，这一减少量因而只分为新感染者与被隔离的未感染者。
 
@@ -111,7 +101,7 @@ t_{\rm end}^{(1)}-t_{\rm end}^{(2)}
 \end{enumerate}
 \end{corollaryn}
 \begin{proof}
-(i) 由 $t_1$ 的定义与定义~\ref{def:model:threshold-strategy}，两个控制在 $t_1$ 之前都沿常规轨迹运行，在 $t_1$ 都处于 $(S^*,\eta)$，并都在 $(S_c,\eta)$ 退出。常规控制下 $(S,I)$ 的方程是自治的，由解的唯一性，退出后两条 $(S,I)$ 轨迹只相差时间平移；因此两者从退出到 $I=1$ 所需的时间相同，退出后的新增感染积分也相同。消去两者共同的前后两段，再用式\eqref{eq:joint:cumulative}，即得所列等式。
+(i) 由定义~\ref{def:model:threshold-strategy}，两个控制在 $t_1$ 之前都沿常规轨迹运行，并都在 $(S_c,\eta)$ 退出。常规控制下 $(S,I)$ 的方程是自治的，退出后的两条轨迹只差一个时间平移，所以启动前与退出后两段的时长和新增感染都相同。再由式\eqref{eq:joint:cumulative}即得。
 
 (ii) 由定理~\ref{thm:joint:comparison}(i)，仅隔离控制的控制时长最短，仅减少接触的最长，再由 (i) 即得。
 \end{proof}

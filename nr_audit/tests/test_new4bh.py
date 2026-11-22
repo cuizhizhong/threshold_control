@@ -2,6 +2,9 @@
 from conftest import SRC
 
 ROOT = SRC.ROOT
+# NEW-4au 追加第 16 节（N49）：第 4、5 章、附录 A.6–A.10 与补充权重结构一节的证明精简
+AU16 = '## 16 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+AU16_GONE = {'先由归一化后的被积函数的一致收敛确定'}
 # NEW-4au 追加第 14 节（N49）：证明与叙述中的“几乎处处”由第 2.3 节的约定承担
 AU14 = '## 14 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 # NEW-4au 追加第 15 节（N49）：引理 2.2 的证明不再推 c>0 与 S 递减
@@ -36,7 +39,7 @@ def test_terms_round():
         (b, '闭式表达式中有相近的量相减'),
     ]
     for src, s in present:
-        assert s in src, s
+        assert s in src or (AU16 and s in AU16_GONE), s
     gone = [
         (s2, '前置系数'), (s2, '相应的隔离比例轨迹与二维扫描见'), (s3, '并列，$p=a$ 对应'),
         (s3, '取全局最小的最小状态'), (s3, '内部分支'), (s3, '都落在'),

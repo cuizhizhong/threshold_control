@@ -2,6 +2,9 @@
 from conftest import SRC
 
 ROOT = SRC.ROOT
+# NEW-4au 追加第 16 节（N49）：第 4、5 章、附录 A.6–A.10 与补充权重结构一节的证明精简
+AU16 = '## 16 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+AU16_GONE = {'$f$ 在允许区域上连续。', '得到相应的允许控制，其成本达到上述下界', '长度为正的区间', '两种单控制对应的 $f(S,c)$ 均严格大于该状态上的最小值', '因此两者的最优取值均随 $r$ 不增'}
 # NEW-4au 追加第 13 节（N49）：A.6 证明重写，不再用“速度界”
 AU13 = '## 13 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 # NEW-4au 追加第 14 节（N49）：A.6 证明压缩
@@ -28,7 +31,7 @@ def test_appendix_terms():
               '两种单控制对应的 $f(S,c)$ 均严格大于该状态上的最小值',
               '$\\zeta_s$ 在两种情形下都是 $(1,\\zeta_{\\rm sw})$ 到自身的严格递增连续双射',
               '因此两者的最优取值均随 $r$ 不增', '$p_1$、$p_2$ 均属于两个状态的允许区间'):
-        assert s in a, s
+        assert s in a or (AU16 and s in AU16_GONE), s
     for gone in ('只有流入，流入', '完整表达', '初等表达', '可测对应', '两个方向的复合', '再证 (i) 的反方向',
                  '连续有限', '产生可行时间控制', '正长度区间', '成本密度', '即得逐状态结论', '在两个状态上都允许'):
         assert gone not in a, gone

@@ -6,6 +6,8 @@ from conftest import SRC
 import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
+# NEW-4au 追加第 16 节（N49）：第 4、5 章、附录 A.6–A.10 与补充权重结构一节的证明精简
+AU16 = '## 16 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 
 
 def sha(p):
@@ -23,7 +25,7 @@ def active_tex():
 def test_notation():
     tex = active_tex()
     allt = ''.join(tex.values())
-    assert 'r_{\\rm cont}' not in allt and allt.count('r_*') >= 38
+    assert 'r_{\\rm cont}' not in allt and allt.count('r_*') >= (37 if AU16 else 38)
     assert '_{\\rm TDINN}' not in allt
     xt = tex['07_xian.tex']
     assert '（这里记为 $c_{\\rm D}(t),q_{\\rm D}(t)$）' in xt
@@ -31,7 +33,7 @@ def test_notation():
     assert 'q_{\\rm D}(t)&=(0.3230-0.9844)e^{-(0.0452t)^2}+0.9844' in xt
     assert 'r_*(b)=\\frac{16}{\\bigl(b+\\sqrt{b^2-8b+8}\\bigr)^2}' in tex['05_quadratic_cost.tex']
     # S_sw、zeta_sw 不改
-    assert allt.count('S_{\\rm sw}') >= 70 and 'zeta_{\\rm sw}' in allt
+    assert allt.count('S_{\\rm sw}') >= (69 if AU16 else 70) and 'zeta_{\\rm sw}' in allt
 
 
 def test_figure_s5_relabel():

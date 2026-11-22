@@ -4,6 +4,9 @@ import sympy as sp
 from conftest import SRC
 
 ROOT = SRC.ROOT
+# NEW-4au 追加第 16 节（N49）：第 4、5 章、附录 A.6–A.10 与补充权重结构一节的证明精简
+AU16 = '## 16 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+AU16_GONE = {'每个状态上的最小点集均为非空紧集', '$f(S,c_c(S))-m(S)\\ge0$', '$g_S$ 的分母一致远离零', '由 $g_{S_n}(x_n)\\le g_{S_n}(x^*)$ 及一致收敛', "$\\zeta_s(p_2)-\\zeta_s(p_1)=\\int_{p_1}^{p_2}\\zeta_s'(p)\\,dp>0$", '其斜率为 $\\int_{t_1}^{t_2}u_q(t)^2\\,dt\\ge0$'}
 BF = (ROOT / 'paper/revision_notes/NEW_4bf_terms.md').exists()   # NEW-4bf（N60）附录措辞一轮
 # NEW-4au 追加第 13 节（N49）：A.6 证明重写，速度不等式编号为式 eq:proof:Sdot-bounds
 AU13 = '## 13 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
@@ -50,7 +53,7 @@ def test_appendix_wording():
         '补充命题~\\ref{prop:contact-effects}(i)(ii)；命题~\\ref{prop:threshold-tradeoff}(i)',
         '内部拐点条件\\eqref{eq:s1:inflection-condition}成立',
     ):
-        assert s in a, s
+        assert s in a or (AU16 and s in AU16_GONE), s
     for gone in ('本小节证明', '\\kappa=2(1-b)^2', '若 $F$ 无实根', '单峰性', '控制与逐状态最小值之差',
                  '以 $\\theta=\\eta/N$ 替换 $\\eta$ 不改变符号', '因此 (i) 成立，且 (ii) 对一切',
                  '$c_c$ 的可测性在 (ii) 之后证明'):

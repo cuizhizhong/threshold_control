@@ -8,7 +8,7 @@
 设 $w_c,w_q>0$ 且 $S>S_c$。若 $c=c_0$ 是 $f(S,\cdot)$ 在 $[c_0S_c/S,c_0]$ 上的全局最小点，则对任意 $S'>S$，$c=c_0$ 是 $f(S',\cdot)$ 在 $[c_0S_c/S',c_0]$ 上的唯一全局最小点。
 \end{lemma}
 \begin{proof}
-沿用正文附录~\ref{sec:proof:cost-structure}的记号 $\zeta,p,G=A+rB$，并记 $\zeta=S/S_c$、$\zeta'=S'/S_c$。由正文命题~\ref{prop:joint:global-structure}证明中的右端点导数公式，$1<\zeta<\zeta_{\rm sw}$ 时右端点不是局部最小点，故 $\zeta\ge\zeta_{\rm sw}$。对固定 $p<\zeta$，$A$ 关于 $\zeta$ 严格增；$B$ 与 $\zeta$ 无关，且 $B'(p)=-(p-1)(p^2-3p+2b)/[p^3(p-b)^2]$，故 $B$ 在 $[\zeta_{\rm sw},\infty)$ 上严格减。$p\le\zeta$ 时，$G(p;\zeta')>G(p;\zeta)\ge rB(\zeta)\ge rB(\zeta')=G(\zeta';\zeta')$；$\zeta<p<\zeta'$ 时，$G(p;\zeta')\ge rB(p)>rB(\zeta')$。故 $p=\zeta'$，即 $c=c_0$，是 $G(\cdot;\zeta')$ 在 $[1,\zeta']$ 上的唯一全局最小点。
+沿用正文附录~\ref{sec:proof:cost-structure}的记号，记 $\zeta=S/S_c$、$\zeta'=S'/S_c$。由正文命题~\ref{prop:joint:global-structure}证明中的右端点导数公式，$\zeta\ge\zeta_{\rm sw}$。对固定 $p<\zeta$，$A$ 关于 $\zeta$ 严格增；$B$ 与 $\zeta$ 无关，且 $B'(p)=-(p-1)(p^2-3p+2b)/[p^3(p-b)^2]$，故 $B$ 在 $[\zeta_{\rm sw},\infty)$ 上严格减。$p\le\zeta$ 时，$G(p;\zeta')>G(p;\zeta)\ge rB(\zeta)\ge rB(\zeta')=G(\zeta';\zeta')$；$\zeta<p<\zeta'$ 时，$G(p;\zeta')\ge rB(p)>rB(\zeta')$。故 $p=\zeta'$，即 $c=c_0$，是 $G(\cdot;\zeta')$ 在 $[1,\zeta']$ 上的唯一全局最小点。
 \end{proof}
 记
 \[
@@ -25,7 +25,7 @@
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-沿用正文附录~\ref{sec:proof:cost-structure}的记号 $\zeta=S/S_c$、$p=cS/(c_0S_c)\in[1,\zeta]$ 与 $G(p;\zeta)$，仅隔离控制对应 $p=\zeta$。先看 $S_{\rm sw}$ 处，记 $\zeta=\zeta_{\rm sw}$、$a=\zeta/(\zeta-1)=\sqrt{\hat r}$。由 $\zeta_{\rm sw}^2-3\zeta_{\rm sw}+2b=0$，即 $2(\zeta-b)=\zeta(\zeta-1)$，直接计算得
+沿用正文附录~\ref{sec:proof:cost-structure}的记号，仅隔离控制对应 $p=\zeta$。先看 $S_{\rm sw}$ 处，记 $\zeta=\zeta_{\rm sw}$、$a=\zeta/(\zeta-1)=\sqrt{\hat r}$。由 $\zeta_{\rm sw}^2-3\zeta_{\rm sw}+2b=0$，即 $2(\zeta-b)=\zeta(\zeta-1)$，直接计算得
 \[
 G(p;\zeta)-G(\zeta;\zeta)=\frac{(\zeta-p)^2}{\zeta^2p^2(p-b)}\Bigl[(p-a)^2+(\hat r-r)\Bigl(\frac{2(\zeta-1)p}{\zeta}-1\Bigr)\Bigr].
 \]
@@ -109,7 +109,7 @@ r+\frac{2\sqrt r}{\zeta}=1+r+\frac{2b(\sqrt r-1)}{\zeta},
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-沿用正文附录~\ref{sec:proof:cost-structure}的记号，先列三个事实。第一，左端点 $p=1$ 从不是局部最小点；$1<\zeta<\zeta_{\rm sw}$ 时右端点 $p=\zeta$ 也不是（正文命题~\ref{prop:joint:global-structure}证明中的端点导数公式）。第二，若 $\zeta<\zeta'$，则 $\zeta$ 上的任一最小点不大于 $\zeta'$ 上的任一最小点（正文命题~\ref{prop:joint:weight-monotone}(ii) 的证明）。第三，把允许区间写成 $p=1+x(\zeta-1)$、$x\in[0,1]$，由 $G$ 连续与 $[0,1]$ 紧，若 $\lim_{n\to\infty}\zeta_n=\zeta$，则 $\zeta_n$ 上最小点的任一极限点都是 $\zeta$ 上的最小点；所以在最小点唯一的状态上，最小点随 $\zeta$ 连续。(i) 即正文定理~\ref{thm:joint:cost-structure}。
+沿用正文附录~\ref{sec:proof:cost-structure}的记号，先列三个事实。第一，左端点 $p=1$ 从不是局部最小点；$1<\zeta<\zeta_{\rm sw}$ 时右端点 $p=\zeta$ 也不是（正文命题~\ref{prop:joint:global-structure}证明中的端点导数公式）。第二，若 $\zeta<\zeta'$，则 $\zeta$ 上的任一最小点不大于 $\zeta'$ 上的任一最小点（正文命题~\ref{prop:joint:weight-monotone}(ii) 的证明）。第三，由 $G$ 连续，$\zeta_n\to\zeta$ 时 $\zeta_n$ 上最小点的任一极限点都是 $\zeta$ 上的最小点，所以在最小点唯一的状态上，最小点随 $\zeta$ 连续。(i) 即正文定理~\ref{thm:joint:cost-structure}。
 
 (ii) 由式\eqref{eq:joint:rcont}，$\sqrt{r_*}$ 是 $(1-b)\sigma^2+b\sigma=2$ 的正根，而 $k=2[(1-b)\sigma^2+b\sigma]$，故 $r>r_*$ 等价于 $k>4$。二次式 $p^2-kp+k$ 在 $p=1,2$ 处的值分别为 $1$ 与 $4-k<0$，所以两根满足 $1<p_-<2<p_+$。该二次式在 $\zeta_{\rm j}$ 处的值为 $\zeta_{\rm j}[\sigma-(\sigma-1)\zeta_{\rm j}]$；利用 $b=\zeta_{\rm sw}(3-\zeta_{\rm sw})/2$ 可得
 \begin{equation}

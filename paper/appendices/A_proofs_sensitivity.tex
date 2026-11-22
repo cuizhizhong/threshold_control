@@ -189,26 +189,23 @@ c(1-q)S=\frac{\gamma N}{\beta}=c_0(1-q_0)S_c,
 \subsection{最小值的存在性}
 \label{sec:proof:cost-minimum}
 \begin{proof}[\normalfont\bfseries 定理~\ref{thm:joint:cost-minimum}的证明]
-(i) 允许区间上 $c\ge c_0S_c/S$，故式\eqref{eq:joint:cost-integrand}的分母满足
-$cS-c_0\bar S\ge c_0(S_c-\bar S)>0$，$f$ 在允许区域上连续。每个状态上的允许区间紧且非空，故逐状态最小值存在，任意允许控制的成本均不小于式\eqref{eq:joint:minimum-cost}右侧。为证明这一下界可以达到，将允许区间写为
+(i) 允许区间上 $f$ 的分母为正，$f$ 连续，所以逐状态最小值存在，任一允许控制的成本不小于式\eqref{eq:joint:minimum-cost}右端。为说明这一下界可以达到，把允许区间写为
 $c=c_0[S_c/S+x(1-S_c/S)]$，$x\in[0,1]$，并记
 \[
 H(S,x)=f\!\left(S,c_0\Bigl[\frac{S_c}{S}+x\Bigl(1-\frac{S_c}{S}\Bigr)\Bigr]\right),
 \quad m(S)=\min_{0\le x\le1}H(S,x).
 \]
-$H$ 在紧集 $[S_c,S^*]\times[0,1]$ 上连续，因而一致连续；对 $x$ 取最小值后，$m$ 关于 $S$ 连续。每个状态上的最小点集均为非空紧集，取其最小元素 $x_*(S)$。对任意 $0<a\le1$，
+$H$ 在 $[S_c,S^*]\times[0,1]$ 上连续，所以 $m$ 连续，每个状态上的最小点集非空且紧，取其最小元素 $x_*(S)$。对 $0<a\le1$，
 \[
 \{S:x_*(S)<a\}
 =\bigcup_{\substack{a'\in\mathbb Q\\0\le a'<a}}
 \left\{S:\min_{0\le x\le a'}H(S,x)=m(S)\right\}.
 \]
-对每个固定的 $a'$，函数 $S\mapsto\min_{0\le x\le a'}H(S,x)$ 连续，故右侧为可数个闭集的并，$x_*$ 因而可测。于是
-$c_c^*(S)=c_0[S_c/S+x_*(S)(1-S_c/S)]$
-是可测的逐状态最小化选择。由定理~\ref{thm:joint:representation}得到相应的允许控制，其成本达到上述下界。
+右端每个集合都是两个连续函数相等的点集，因而是闭集，故 $x_*$ 可测，相应的 $c_c^*$ 是可测的逐状态最小化选择。由定理~\ref{thm:joint:representation}，它对应一个允许控制，成本达到下界。
 
-(ii) 对任意允许控制，$f(S,c_c(S))-m(S)\ge0$。因此 $J[c_c]-J_{\min}=0$，当且仅当 $f(S,c_c(S))=m(S)$ 对几乎所有 $S$ 成立。
+(ii) 任一允许控制都有 $f(S,c_c(S))\ge m(S)$，所以 $J[c_c]=J_{\min}$ 当且仅当等号对几乎所有 $S$ 成立。
 
-(iii) 固定 $S$，对式\eqref{eq:joint:cost-integrand}关于 $c$ 求偏导，并乘以正数
+(iii) 固定 $S$，对 $f$ 关于 $c$ 求导并乘以正数
 $c^3(cS-c_0\bar S)^2/S$，驻点方程化为
 \begin{equation}
 \begin{split}
@@ -220,16 +217,14 @@ $c^3(cS-c_0\bar S)^2/S$，驻点方程化为
 \end{split}
 \label{eq:joint:stationary}
 \end{equation}
-该多项式最高次系数为 $w_c/c_0^2>0$，至多有五个实根。连续可微函数在闭区间上的最小点只能是端点或内部驻点。
+这是首项系数为 $w_c/c_0^2$ 的五次多项式，至多有五个实根。
 \end{proof}
 
 \subsection{退出附近的控制组合}
 \label{sec:proof:terminal-allocation}
 \begin{proof}[\normalfont\bfseries 命题~\ref{prop:joint:terminal-allocation}的证明]
-先由归一化后的被积函数的一致收敛确定退出附近的最优组合，再比较两种单控制的成本。
-
-(i) 令 $\epsilon=1-S_c/S$，则 $S>S_c$ 时 $0<\epsilon<1$，且 $\lim_{S\to S_c^{+}}\epsilon=0$。把允许接触率写为
-$c=c_0(1-\epsilon x)$、$0\le x\le1$，于是
+(i) 令 $\epsilon=1-S_c/S\in(0,1)$，把允许接触率写为
+$c=c_0(1-\epsilon x)$、$0\le x\le1$，则
 \[
 \frac{q_c-q_0}{1-q_0}=\frac{\epsilon(1-x)}{1-\epsilon x},\qquad
 \frac{f(S,c_0(1-\epsilon x))}{\epsilon^2}
@@ -240,13 +235,9 @@ $c=c_0(1-\epsilon x)$、$0\le x\le1$，于是
 \[
 g(x)=\frac{w_cx^2+w_q(1-x)^2}{c_0(S_c-\bar S)},
 \]
-由 $1-\epsilon x\ge S_c/S$ 与 $S(1-\epsilon x)-\bar S\ge S_c-\bar S>0$，$g_S$ 的分母一致远离零，因而 $\lim_{S\to S_c^{+}}\sup_{0\le x\le1}|g_S(x)-g(x)|=0$。$g$ 严格凸，唯一最小点为 $x^*=w_q/(w_c+w_q)$。记 $X(S)$ 为 $g_S$ 在 $[0,1]$ 上的最小点集合，下证
-\[
-\lim_{S\to S_c^{+}}\sup_{x\in X(S)}|x-x^*|=0.
-\]
-否则存在 $S_n>S_c$ 与 $x_n\in X(S_n)$，使 $\lim_{n\to\infty}S_n=S_c$，而 $|x_n-x^*|$ 有正下界。取子列使 $x_n\to\bar x$，则 $\bar x\ne x^*$。由 $g_{S_n}(x_n)\le g_{S_n}(x^*)$ 及一致收敛，得 $g(\bar x)\le g(x^*)$，与最小点的唯一性矛盾。因此存在 $\delta>0$，使 $S_c<S<S_c+\delta$ 时所有最小点都位于 $x\in(0,1)$，即得式\eqref{eq:joint:terminal-interior}。又由 $(c_0-c)/c_0=\epsilon x$ 与上面第一式，式\eqref{eq:joint:terminal-ratio}中的两个比值分别等于 $x$ 与 $(1-x)/(1-\epsilon x)$，令 $S$ 从右侧趋于 $S_c$ 即得式\eqref{eq:joint:terminal-ratio}。
+$g_S$ 的分母不小于 $c_0(S_c-\bar S)>0$，所以 $S\to S_c^{+}$ 时 $g_S$ 在 $[0,1]$ 上一致收敛于 $g$。$g$ 严格凸，唯一最小点为 $x^*=w_q/(w_c+w_q)$，因此 $g_S$ 的全部最小点一致趋于 $x^*$：否则有 $S_n\to S_c^{+}$ 与 $g_{S_n}$ 的最小点 $x_n\to\bar x\ne x^*$，由 $g_{S_n}(x_n)\le g_{S_n}(x^*)$ 取极限得 $g(\bar x)\le g(x^*)$，矛盾。于是存在 $\delta>0$，使 $S_c<S<S_c+\delta$ 时最小点都在 $(0,1)$ 内，即得式\eqref{eq:joint:terminal-interior}。式\eqref{eq:joint:terminal-ratio}中的两个比值分别等于 $x$ 与 $(1-x)/(1-\epsilon x)$，令 $S\to S_c^{+}$ 即得。
 
-(ii) 在长度为正的区间 $(S_c,\min\{S_c+\delta,S^*\})$ 上，两种单控制分别对应 $x=0$ 和 $x=1$，两种单控制对应的 $f(S,c)$ 均严格大于该状态上的最小值；在其余状态上，成本差非负。因此，两种单控制的总成本均严格大于最小成本。
+(ii) 在 $(S_c,\min\{S_c+\delta,S^*\})$ 上，两种单控制分别对应 $x=0$ 与 $x=1$，被积函数严格大于最小值；在其余状态上不小于最小值。所以两种单控制的成本都严格大于最小成本。
 \end{proof}
 
 \subsection{连续结构}
@@ -278,8 +269,6 @@ F(p;\sigma)=\sigma^2X(p)-2\sigma bp\sqrt{2p-3}+p^3,\qquad X(p)=p^3-6p^2+6p+2b(3p
 则 $0<\sigma<\sigma_c$ 时 $F(p;\sigma)>0$；$\sigma=\sigma_c$ 时 $F(p;\sigma_c)\ge0$，且等号仅在 $p=2$ 成立。
 \end{lemma}
 \begin{proof}
-先证 $\sigma=\sigma_c$ 时的非负性与等号条件，再由 $F/\sigma^2$ 关于 $\sigma$ 的单调性得到 $0<\sigma<\sigma_c$ 时的严格正性。
-
 由式\eqref{eq:joint:rcont}，$\sigma_c=4/(b+\sqrt{b^2-8b+8})\in(\sqrt2,2)$ 满足 $(1-b)\sigma_c^2+b\sigma_c-2=0$，即 $b=(\sigma_c^2-2)/[\sigma_c(\sigma_c-1)]$。令 $w=\sqrt{2p-3}$，代入并展开得
 \[
 F(p;\sigma_c)=\frac{(w-1)^2\,Q(w,\sigma_c)}{8(\sigma_c-1)},
@@ -290,9 +279,9 @@ Q(w,\sigma)={}&(\sigma-1)(\sigma^2+1)w^3(w+2)+12(\sigma-1)w^2\\
 &-2(\sigma^3+3\sigma^2-11\sigma+3)w+(9\sigma^2+11\sigma-\sigma^3-27).
 \end{split}
 \]
-在 $\sigma\in(\sqrt2,2)$ 上逐项估计 $Q$ 的系数。常数项 $9\sigma^2+11\sigma-\sigma^3-27$ 的导数 $18\sigma+11-3\sigma^2$ 为正，故常数项随 $\sigma$ 增，不小于其在 $\sigma=\sqrt2$ 处的值 $9(\sqrt2-1)$。一次项系数为 $-2(\sigma^3+3\sigma^2-11\sigma+3)$，括号内的导数 $3\sigma^2+6\sigma-11$ 为正，故该系数随 $\sigma$ 减，不小于其在 $\sigma=2$ 处的值 $-2$。二次项系数 $12(\sigma-1)$ 大于 $12(\sqrt2-1)$，三、四次项非负。所以对 $w\ge0$ 有 $Q\ge9(\sqrt2-1)-2w+12(\sqrt2-1)w^2>0$（判别式为负），从而 $F(p;\sigma_c)\ge0$，等号仅在 $w=1$ 即 $p=2$ 成立。
+在 $\sigma\in(\sqrt2,2)$ 上，$Q$ 的常数项随 $\sigma$ 增，不小于 $9(\sqrt2-1)$；一次项系数随 $\sigma$ 减，不小于 $-2$；二次项系数大于 $12(\sqrt2-1)$；三、四次项非负。所以 $w\ge0$ 时 $Q\ge9(\sqrt2-1)-2w+12(\sqrt2-1)w^2>0$，从而 $F(p;\sigma_c)\ge0$，等号仅在 $w=1$ 即 $p=2$ 成立。
 
-下证 $0<\sigma<\sigma_c$ 的情形。由 $p^4-16(2p-3)=(p-2)^2(p^2+4p+12)\ge0$，$p^2\ge4w$；又 $0<b<1$、$\sigma_c<2$，故 $0<\sigma\le\sigma_c$ 时 $bw\sigma<p^2$，从而
+再看 $0<\sigma<\sigma_c$。由 $p^4-16(2p-3)=(p-2)^2(p^2+4p+12)\ge0$，$p^2\ge4w$；又 $0<b<1$、$\sigma_c<2$，故 $0<\sigma\le\sigma_c$ 时 $bw\sigma<p^2$，从而
 \[
 \frac{\partial}{\partial\sigma}\frac{F(p;\sigma)}{\sigma^2}
 =\frac{2p(bw\sigma-p^2)}{\sigma^3}<0.
@@ -301,25 +290,18 @@ Q(w,\sigma)={}&(\sigma-1)(\sigma^2+1)w^3(w+2)+12(\sigma-1)w^2\\
 \end{proof}
 
 \begin{proof}[\normalfont\bfseries 定理~\ref{thm:joint:cost-structure}的证明]
-先刻画内部驻点曲线 $\zeta=\zeta_s(p)$，再由引理~\ref{lem:proof:fold-free}证明它严格递增，最后确定各状态上的唯一最小点及其连续性。
-
-\emph{第一步：内部驻点曲线。}由 $\varphi'(p)=-2(2p-3)(p-b)/p^4$，$\varphi$ 在 $(1,\zeta_{\rm sw})$ 上为正，最大值为 $\varphi(3/2)=(9-8b)/27$，在 $p\ge\zeta_{\rm sw}$ 时不为正。又 $b^2-8b+8=2(2-b)^2-b^2$，展开得 $(b+\sqrt{b^2-8b+8})^2=2(2-b)^2+2b\sqrt{b^2-8b+8}\ge2(2-b)^2$，故 $r_*\le8/(2-b)^2$；而 $27(2-b)^2-8(9-8b)=27b^2-44b+36>0$（判别式为负），故 $r_*<27/(9-8b)$。设 $r\le r_*$，则对所有 $p>1$ 有 $r\varphi(p)<1$。固定 $p>1$，由式\eqref{eq:proof:cost-E}，$E(p,\cdot)$ 在 $[p,\infty)$ 上严格减，且
+\emph{第一步：内部驻点曲线。}由 $\varphi'(p)=-2(2p-3)(p-b)/p^4$，$\varphi$ 在 $(1,\zeta_{\rm sw})$ 上为正，最大值为 $\varphi(3/2)=(9-8b)/27$，在 $p\ge\zeta_{\rm sw}$ 时不为正。又 $(b+\sqrt{b^2-8b+8})^2\ge2(2-b)^2$，故 $r_*\le8/(2-b)^2<27/(9-8b)$，后一不等式即 $27b^2-44b+36>0$。所以 $r\le r_*$ 时，对所有 $p>1$ 有 $r\varphi(p)<1$。固定 $p>1$，由式\eqref{eq:proof:cost-E}，$E(p,\cdot)$ 在 $[p,\infty)$ 上严格减，且
 \[
 E(p,p)=r\varphi(p),\qquad
 \lim_{\zeta\to\infty}E(p,\zeta)=r\varphi(p)-1<0.
 \]
-因此满足 $1<p<\zeta$、$E(p,\zeta)=0$ 的点恰好组成一条曲线 $\zeta=\zeta_s(p)$，$p\in(1,\zeta_{\rm sw})$。由隐函数定理，$\zeta_s$ 连续可微，且 $\zeta_s'=-E_p/E_\zeta$，所以沿曲线 $\zeta_s'$ 与 $E_p$ 同号。再求曲线的端点极限。$E(1,1)=E(\zeta_{\rm sw},\zeta_{\rm sw})=0$，且
-\[
-E_\zeta(1,1)=-2(1-b)<0,\qquad
-E_\zeta(\zeta_{\rm sw},\zeta_{\rm sw})=-\frac{2(\zeta_{\rm sw}-b)}{\zeta_{\rm sw}^2}<0.
-\]
-由隐函数定理，在这两点附近 $E=0$ 的解构成连续曲线 $\zeta=g(p)$，分别满足 $g(1)=1$ 与 $g(\zeta_{\rm sw})=\zeta_{\rm sw}$。对端点附近的 $p\in(1,\zeta_{\rm sw})$，$E(p,p)=r\varphi(p)>0$ 而 $E(p,\cdot)$ 严格减，故 $g(p)>p$；由 $(p,\infty)$ 内零点的唯一性，$g(p)=\zeta_s(p)$。因此
+因此满足 $1<p<\zeta$、$E(p,\zeta)=0$ 的点恰好组成一条曲线 $\zeta=\zeta_s(p)$，$p\in(1,\zeta_{\rm sw})$。由隐函数定理，$\zeta_s$ 连续可微，且 $\zeta_s'=-E_p/E_\zeta$，所以沿曲线 $\zeta_s'$ 与 $E_p$ 同号。在两个端点，$E(1,1)=E(\zeta_{\rm sw},\zeta_{\rm sw})=0$，且 $E_\zeta(1,1)=-2(1-b)<0$、$E_\zeta(\zeta_{\rm sw},\zeta_{\rm sw})=-2(\zeta_{\rm sw}-b)/\zeta_{\rm sw}^2<0$。由隐函数定理，这两点附近 $E=0$ 的解是连续曲线；它在 $1<p<\zeta_{\rm sw}$ 时位于 $\zeta>p$ 一侧，由零点的唯一性就是 $\zeta_s$。因此
 \[
 \lim_{p\to1^{+}}\zeta_s(p)=1,\qquad
 \lim_{p\to\zeta_{\rm sw}^{-}}\zeta_s(p)=\zeta_{\rm sw}.
 \]
 
-\emph{第二步：曲线单调。}$p\le3/2$ 时 $\psi(p)\le0$，故 $E_p>0$。若曲线上某点 $p>3/2$ 处 $E_p=0$，则 $1/\zeta=\sqrt{r\psi(p)}$；代入 $E=0$ 并乘以 $-p^3$，得 $F(p;\sqrt r)=0$。先设 $r<r_*$。由引理~\ref{lem:proof:fold-free}，曲线上处处 $E_p\ne0$；而 $p\le3/2$ 时 $E_p>0$，由 $E_p$ 沿曲线连续，曲线上处处 $E_p>0$。再设 $r=r_*$。由引理~\ref{lem:proof:fold-free}，曲线上 $E_p$ 的零点只可能在 $p=2$。由隐函数定理及 $E_\zeta<0$，对每个固定的 $p$，$\zeta_s(p)$ 随 $r$ 连续变化；在 $r<r_*$ 时的不等式 $E_p(p,\zeta_s(p))>0$ 中令 $r$ 从左侧趋于 $r_*$，得曲线上 $E_p\ge0$，因而 $\zeta_s'\ge0$，且至多在 $p=2$ 处为零。于是对 $1<p_1<p_2<\zeta_{\rm sw}$，$\zeta_s(p_2)-\zeta_s(p_1)=\int_{p_1}^{p_2}\zeta_s'(p)\,dp>0$。结合第一步的两个端点极限，$\zeta_s$ 在两种情形下都是 $(1,\zeta_{\rm sw})$ 到自身的严格递增连续双射。
+\emph{第二步：曲线单调。}$p\le3/2$ 时 $\psi(p)\le0$，故 $E_p>0$。若曲线上某点 $p>3/2$ 处 $E_p=0$，则 $1/\zeta=\sqrt{r\psi(p)}$；代入 $E=0$ 并乘以 $-p^3$，得 $F(p;\sqrt r)=0$。先设 $r<r_*$。由引理~\ref{lem:proof:fold-free}，曲线上处处 $E_p\ne0$；而 $p\le3/2$ 时 $E_p>0$，由 $E_p$ 沿曲线连续，曲线上处处 $E_p>0$。再设 $r=r_*$。由引理~\ref{lem:proof:fold-free}，曲线上 $E_p$ 的零点只可能在 $p=2$。由隐函数定理及 $E_\zeta<0$，对每个固定的 $p$，$\zeta_s(p)$ 随 $r$ 连续变化；在 $r<r_*$ 时的不等式 $E_p(p,\zeta_s(p))>0$ 中令 $r$ 从左侧趋于 $r_*$，得曲线上 $E_p\ge0$，因而 $\zeta_s'\ge0$，且至多在 $p=2$ 处为零，$\zeta_s$ 仍严格递增。结合第一步的两个端点极限，$\zeta_s$ 在两种情形下都是 $(1,\zeta_{\rm sw})$ 到自身的严格递增连续双射。
 
 \emph{第三步：最小点及其连续性。}对 $1<\zeta<\zeta_{\rm sw}$，$E(\cdot,\zeta)$ 在 $(1,\zeta)$ 内恰有一个零点 $p^*(\zeta)=\zeta_s^{-1}(\zeta)$；又 $E(1,\zeta)<0<E(\zeta,\zeta)$，所以 $E$ 在 $p^*$ 处由负变正，$G(\cdot;\zeta)$ 先严格减、后严格增，最小点唯一且在内部。对 $\zeta\ge\zeta_{\rm sw}$，$E(\cdot,\zeta)$ 在 $(1,\zeta)$ 内没有零点且 $E(1,\zeta)<0$，故在整个内部区间上 $G_p<0$。因此，$G$ 在 $[1,\zeta]$ 上严格递减，唯一最小点为 $p=\zeta$。由第二步，$p^*$ 是 $(1,\zeta_{\rm sw})$ 到自身的严格增连续双射，故
 \[
@@ -344,17 +326,15 @@ A(p_1)+r_1B(p_1)&\le A(p_2)+r_1B(p_2),\\
 A(p_2)+r_2B(p_2)&\le A(p_1)+r_2B(p_1).
 \end{aligned}
 \]
-两式相加得 $(r_2-r_1)[B(p_2)-B(p_1)]\le0$，即 $B(p_2)\le B(p_1)$。若 $p_2>p_1$，则 $A(p_2)<A(p_1)$，于是 $A(p_2)+r_1B(p_2)<A(p_1)+r_1B(p_1)$，与 $p_1$ 在 $r_1$ 下最优矛盾。故 $p_2\le p_1$。固定 $S$ 时，$c$ 与 $q$ 均随 $p$ 严格递增，因此两者的最优取值均随 $r$ 不增。
+两式相加得 $B(p_2)\le B(p_1)$。若 $p_2>p_1$，则 $A(p_2)<A(p_1)$，与 $p_1$ 在 $r_1$ 下最优矛盾，故 $p_2\le p_1$。固定 $S$ 时 $c$ 与 $q$ 都随 $p$ 严格递增，所以两者的最优取值随 $r$ 不增。
 
-由式\eqref{eq:joint:duration}，$c_{r_2}^*\le c_{r_1}^*$ 给出相应的控制时长不减。式\eqref{eq:joint:cumulative}与式\eqref{eq:joint:quarantine}中 $\Delta t$ 的系数分别为正和负，故阈值控制期累计新增感染不减，新增隔离易感者人数不增。
-
-对任一允许控制，$J/w_c$ 是 $r$ 的仿射函数，其斜率为 $\int_{t_1}^{t_2}u_q(t)^2\,dt\ge0$。仿射函数族的下确界为凹函数，而这族函数都不减，故 $J_{\min}/w_c$ 关于 $r$ 为凹函数且不减。
+由定理~\ref{thm:joint:comparison}，控制时长与阈值控制期累计新增感染随之不减，新增隔离易感者人数不增。对任一允许控制，$J/w_c$ 是 $r$ 的不减仿射函数，斜率为 $\int_{t_1}^{t_2}u_q^2\,dt$；$J_{\min}/w_c$ 是这族函数的下确界，因而凹且不减。
 
 (ii) 由式\eqref{eq:proof:cost-E}，$G_{p\zeta}=E_\zeta/(p-b)^2<0$。设 $\zeta_1<\zeta_2$，任取 $\zeta_i$ 下的最小点 $p_i$，$i=1,2$。反设 $p_2<p_1$。由 $1\le p_2<p_1\le\zeta_1<\zeta_2$，$p_1$、$p_2$ 均属于两个状态的允许区间。由最优性，
 \[
 [G(p_1;\zeta_2)-G(p_2;\zeta_2)]-[G(p_1;\zeta_1)-G(p_2;\zeta_1)]\ge0,
 \]
-而左侧等于 $\int_{\zeta_1}^{\zeta_2}\int_{p_2}^{p_1}G_{p\zeta}\,dp\,d\zeta<0$，矛盾。上述比较对任意两个最小点成立，故任一逐状态最小化选择对应的 $p$ 随 $\zeta$ 不减。由 $q=1-(1-q_0)/p$，相应的隔离比例随 $S$ 不减；又 $S(t)$ 严格递减，故 $q_r^*(S(t))$ 随时间不增。
+而左侧等于 $\int_{\zeta_1}^{\zeta_2}\int_{p_2}^{p_1}G_{p\zeta}\,dp\,d\zeta<0$，矛盾。所以最优的 $p$ 随 $\zeta$ 不减，由 $q=1-(1-q_0)/p$，隔离比例随 $S$ 不减，即随时间不增。
 \end{proof}
 
 \Needspace{12\baselineskip}
