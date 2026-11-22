@@ -1,10 +1,10 @@
 \section{联合控制}
 \label{sec:joint}
-第~\ref{sec:s1}~节固定接触率、只调整隔离比例。本节同时调整两种干预，研究它们在阈值控制期内应如何组合。阈值控制期内 $S$ 严格下降（引理~\ref{lem:model:balance}），因此可以用易感者人数代替时间。由平衡式\eqref{eq:model:balance}，隔离比例由接触率与 $S$ 确定，所以每个控制组合对应接触率关于 $S$ 的一个函数，控制时长化为对 $S$ 的积分；阈值控制期的累计新增感染与新增隔离易感者人数又由控制时长决定（第~\ref{sec:joint:objectives}~节）。本节及后文的最优控制都指阈值策略下的最优控制，即在 $\mathcal A(\eta)$ 中取最优。
+第~\ref{sec:s1}~节固定接触率、只调整隔离比例。本节同时调整两种干预，研究它们在阈值控制期内应如何组合。阈值控制期内 $S$ 严格下降（引理~\ref{lem:model:balance}），因此可以用易感者人数代替时间。由平衡条件\eqref{eq:model:balance}，隔离比例由接触率与 $S$ 确定，所以每个控制组合对应接触率关于 $S$ 的一个函数，控制时长化为对 $S$ 的积分；阈值控制期的累计新增感染与新增隔离易感者人数又由控制时长决定（第~\ref{sec:joint:objectives}~节）。本节及后文的最优控制都指阈值策略下的最优控制，即在 $\mathcal A(\eta)$ 中取最优。
 
 \subsection{状态参数化}
 \label{sec:joint:state}
-阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡式\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S$，易感者方程因而化为只含接触率的形式
+阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡条件\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S$，易感者方程因而化为只含接触率的形式
 \begin{equation}
 \dot S=-\frac{\eta}{N}\bigl[c_c(S)S-c_0\bar S\bigr],
 \label{eq:joint:Sdot}
