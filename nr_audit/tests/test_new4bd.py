@@ -7,6 +7,8 @@ ROOT = SRC.ROOT
 BF = (ROOT / 'paper/revision_notes/NEW_4bf_terms.md').exists()   # NEW-4bf（N60）附录措辞一轮
 # NEW-4au 追加第 13 节（N49）：A.6 证明重写，速度不等式编号为式 eq:proof:Sdot-bounds
 AU13 = '## 13 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+# NEW-4au 追加第 14 节（N49）：A.6 证明压缩，“几乎处处”由第 2.3 节的约定承担
+AU14 = '## 14 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 
 
 def text(rel):
@@ -25,7 +27,8 @@ def test_appendix_wording():
         '方括号严格为负',
         '\\partial S_\\infty/\\partial\\eta=-[\\rho_1(1/S_\\infty-1/S_c)]^{-1}<0',
         # NEW-4bf（N60）改写的三句
-        *(('(i) 的另一方向要用到式', '几乎处处有 $q<1$ 与', '(i) 的另一方向。设 $c_c$ 可测') if AU13 else
+        *(('结合 $q\\ge q_0$、$c\\le c_0$ 得', '令 $c_c=c\\circ t$，即得式', '反之，设 $c_c$ 可测并满足式') if AU14 else
+          ('(i) 的另一方向要用到式', '几乎处处有 $q<1$ 与', '(i) 的另一方向。设 $c_c$ 可测') if AU13 else
           ('先由速度界建立时间控制与状态反馈函数的对应', '阈值控制期内几乎处处有 $q<1$ 和', '反过来，给定满足式')
           if BF else ('先由速度界建立时间与状态之间的可测对应', '因此在阈值控制期上几乎处处有 $q<1$', '再证 (i) 的反方向')),
         '(iii) 取处处满足式\\eqref{eq:joint:contact-range}的代表',

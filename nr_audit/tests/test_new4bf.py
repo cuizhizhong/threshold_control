@@ -4,6 +4,8 @@ from conftest import SRC
 ROOT = SRC.ROOT
 # NEW-4au 追加第 13 节（N49）：A.6 证明重写，不再用“速度界”
 AU13 = '## 13 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+# NEW-4au 追加第 14 节（N49）：A.6 证明压缩
+AU14 = '## 14 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 
 
 def text(rel):
@@ -15,7 +17,9 @@ def test_appendix_terms():
     b = text('paper/appendices/B_control_cost.tex')
     for s in ('$S_q$ 的流入项 $(1-\\beta)cqSI/N$ 与初值均非负', '另外两个偏导数为',
               '上述积分的闭式表达式见附录',
-              *(('(i) 的另一方向要用到式', '与它们复合保持可测性和几乎处处相等', '右端满足式\\eqref{eq:proof:Sdot-bounds}',
+              *(('与它们复合保持可测性。', '$t\'(S)=1/\\dot S(t(S))$', '由 (ii)，两个方向互逆。',
+                 '反之，设 $c_c$ 可测并满足式\\eqref{eq:joint:contact-range}，以式\\eqref{eq:joint:time}定义 $S(t)$') if AU14 else
+                ('(i) 的另一方向要用到式', '与它们复合保持可测性和几乎处处相等', '右端满足式\\eqref{eq:proof:Sdot-bounds}',
                  '(i) 的另一方向。设 $c_c$ 可测并满足式\\eqref{eq:joint:contact-range}') if AU13 else
                 ('先由速度界建立时间控制与状态反馈函数的对应，再求时间积分公式和退出时的控制极限',
                  '阈值控制期内几乎处处有 $q<1$ 和', '与 $S(t)$ 或 $t(S)$ 复合均保持可测性',

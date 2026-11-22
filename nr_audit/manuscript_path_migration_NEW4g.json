@@ -24,7 +24,7 @@
       "new4g_baseline_sha256": "2c43997a5715c83c9ca1cc591b48d9fd6302c3d0ffc9e7f0a5e983583a2eac03",
       "current_path": "paper/sections/02_model.tex",
       "current_sha256": "df71ee4ba2d4fcffb2616fbe86605dc9ce9ca51d9bb635244049f1d33ac764ff",
-      "current_content_sha256": "b271fa84870c5e7a88d4675f8ffb140e896e06d08b738572506a9a365d347eff"
+      "current_content_sha256": "e490b36aa70ae87ae86d54b585af8a37604b2bd6f0e1736c591430ba19253d05"
     },
     "numerics_S1": {
       "historical_path": "paper/supplement_sections/S1_baseline.tex",
@@ -122,7 +122,7 @@
             "sec:sup:medical-link"
           ],
           "current_sha256": "2d61ee3eead7a8f1b0db4352376fe64781f43a007d6a9ba0ea91c344e4a15b36",
-          "current_content_sha256": "1df2ec36d801f3be0c3f14baca7a804f6d9795732107e59ae6237f0272e84a1d"
+          "current_content_sha256": "82c0776a93f562db3c5e09794f1c24be45f3a536e4a547178827c5c606bfcee2"
         },
         {
           "path": "paper/supplement_sections/S6_xian.tex",

@@ -68,11 +68,11 @@ q_0,&t>t_2.
 \end{equation}
 \end{theorem}
 \begin{proof}
-先设 $(c_0,q)\in\mathcal A(\eta)$。由引理~\ref{lem:model:balance}，阈值控制期内几乎处处有式\eqref{eq:model:balance}，取 $c=c_0$ 即得 $q=q_c(S)$。由式\eqref{eq:s1:q-control}与\eqref{eq:s1:barS}，$\beta+(1-\beta)q_c(S)=1-\bar S/S$，代入 $S$ 的方程得
+先设 $(c_0,q)\in\mathcal A(\eta)$。由引理~\ref{lem:model:balance}，阈值控制期内有式\eqref{eq:model:balance}，取 $c=c_0$ 即得 $q=q_c(S)$。由式\eqref{eq:s1:q-control}与\eqref{eq:s1:barS}，$\beta+(1-\beta)q_c(S)=1-\bar S/S$，代入 $S$ 的方程得
 \[
 \dot S=-\frac{c_0\eta}{N}(S-\bar S),\qquad S(t_1)=S^*,
 \]
-解此初值问题得式\eqref{eq:s1:S-analytic}。由定理~\ref{thm:s1:start}与式\eqref{eq:s1:barS}，$S^*>S_c>\bar S$，故 $S$ 严格递减，首次降到 $S_c$ 的时刻 $t_2$ 由 $S(t_2)=S_c$ 确定，即得式\eqref{eq:s1:t2}。再由定义~\ref{def:model:threshold-strategy}，$t_1$ 之前与 $t_2$ 之后 $q=q_0$，故 $q$ 几乎处处等于式\eqref{eq:s1:q-piecewise}。
+解此初值问题得式\eqref{eq:s1:S-analytic}。由定理~\ref{thm:s1:start}与式\eqref{eq:s1:barS}，$S^*>S_c>\bar S$，故 $S$ 严格递减，首次降到 $S_c$ 的时刻 $t_2$ 由 $S(t_2)=S_c$ 确定，即得式\eqref{eq:s1:t2}。再由定义~\ref{def:model:threshold-strategy}，$t_1$ 之前与 $t_2$ 之后 $q=q_0$，故 $q$ 等于式\eqref{eq:s1:q-piecewise}。
 
 反过来验证式\eqref{eq:s1:q-piecewise}给出的控制属于 $\mathcal A(\eta)$。由式\eqref{eq:s1:q-control}，$q_c$ 关于 $S$ 严格递增，且 $q_c(S_c)=q_0$，故在 $[t_1,t_2]$ 上 $q_0\le q_c(S(t))<1$，该控制有界可测并满足条件\eqref{eq:model:plateau-requirement}。把它代回原方程，式\eqref{eq:s1:S-analytic}与 $I=\eta$ 满足前两个方程及启动初值，其余仓室由线性方程或积分确定；由命题~\ref{prop:model:positive}中解的唯一性，$[t_1,t_2]$ 上 $I\equiv\eta$。由上一段，$t_2$ 是 $S$ 首次降到 $S_c$ 的时刻。因此该控制属于 $\mathcal A(\eta)$，阈值控制期为 $[t_1,t_2]$。
 \end{proof}

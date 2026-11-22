@@ -69,13 +69,13 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) 由式\eqref{eq:joint:contact-range}，式\eqref{eq:joint:duration}被积函数的分母 $c_c(S)S-c_0\bar S\ge c_0(S_c-\bar S)>0$，所以被积函数关于 $c_c(S)$ 严格递减。$c_c^{(1)}\ge c_c^{(2)}$ 几乎处处成立时，两被积函数之差几乎处处非负，积分即得 $\Delta t[c_c^{(1)}]\le\Delta t[c_c^{(2)}]$；差在正测度集合上为正时，不等式严格。由式\eqref{eq:joint:contact-range}又有
+(i) 由式\eqref{eq:joint:contact-range}，式\eqref{eq:joint:duration}被积函数的分母 $c_c(S)S-c_0\bar S\ge c_0(S_c-\bar S)>0$，所以被积函数关于 $c_c(S)$ 严格递减。$c_c^{(1)}\ge c_c^{(2)}$ 时，两被积函数之差非负，积分即得 $\Delta t[c_c^{(1)}]\le\Delta t[c_c^{(2)}]$；差在正测度集合上为正时，不等式严格。由式\eqref{eq:joint:contact-range}又有
 \[
 \frac1{c_0(S-\bar S)}\le
 \frac1{c_c(S)S-c_0\bar S}\le
 \frac1{c_0(S_c-\bar S)},
 \]
-积分即得两界。等号成立要求相应的非负被积函数之差的积分为零，即 $c_c$ 与相应端点几乎处处相等。左界即仅隔离控制的控制时长\eqref{eq:s1:t2}。
+积分即得两界。等号成立要求相应的非负被积函数之差的积分为零，即 $c_c$ 与相应端点相等。左界即仅隔离控制的控制时长\eqref{eq:s1:t2}。
 
 (ii) 积分式\eqref{eq:joint:Sdot}，得
 \[
@@ -115,4 +115,4 @@ t_{\rm end}^{(1)}-t_{\rm end}^{(2)}
 
 (ii) 由定理~\ref{thm:joint:comparison}(i)，仅隔离控制的控制时长最短，仅减少接触的最长，再由 (i) 即得。
 \end{proof}
-因此，以控制时长、清零时间或累计新增感染为目标的最优控制都是仅隔离控制，由定理~\ref{thm:joint:comparison}(i) 的等号条件，它在几乎处处相等的意义下唯一。它的代价是被隔离的未感染者最多（式\eqref{eq:joint:quarantine}）；仅减少接触正相反，被隔离的未感染者最少，感染最多。两端之间的每个控制时长都能实现：对 $\alpha\in[0,1]$ 取 $c_c=\alpha c_0+(1-\alpha)c_0S_c/S$，式\eqref{eq:joint:duration}的被积函数在 $[0,1]\times[S_c,S^*]$ 上连续，所以 $\Delta t[c_c]$ 随 $\alpha$ 连续变化；由定理~\ref{thm:joint:comparison}(i)，它随 $\alpha$ 严格递减，因而取遍式\eqref{eq:joint:duration-bounds}两界之间的每个值。再由式\eqref{eq:joint:cumulative}与\eqref{eq:joint:quarantine}，累计新增感染与被隔离的未感染者之间的每一种取舍都有控制可以实现，第~\ref{sec:joint:cost}~节按干预成本在其中选择。
+因此，以控制时长、清零时间或累计新增感染为目标的最优控制都是仅隔离控制，由定理~\ref{thm:joint:comparison}(i) 的等号条件，它是唯一的。它的代价是被隔离的未感染者最多（式\eqref{eq:joint:quarantine}）；仅减少接触正相反，被隔离的未感染者最少，感染最多。两端之间的每个控制时长都能实现：对 $\alpha\in[0,1]$ 取 $c_c=\alpha c_0+(1-\alpha)c_0S_c/S$，式\eqref{eq:joint:duration}的被积函数在 $[0,1]\times[S_c,S^*]$ 上连续，所以 $\Delta t[c_c]$ 随 $\alpha$ 连续变化；由定理~\ref{thm:joint:comparison}(i)，它随 $\alpha$ 严格递减，因而取遍式\eqref{eq:joint:duration-bounds}两界之间的每个值。再由式\eqref{eq:joint:cumulative}与\eqref{eq:joint:quarantine}，累计新增感染与被隔离的未感染者之间的每一种取舍都有控制可以实现，第~\ref{sec:joint:cost}~节按干预成本在其中选择。

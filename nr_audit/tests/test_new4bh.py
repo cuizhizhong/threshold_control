@@ -2,6 +2,8 @@
 from conftest import SRC
 
 ROOT = SRC.ROOT
+# NEW-4au 追加第 14 节（N49）：证明与叙述中的“几乎处处”由第 2.3 节的约定承担
+AU14 = '## 14 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 
 
 def text(rel):
@@ -27,7 +29,7 @@ def test_terms_round():
         (s6, '再与求根法得到的最小值比较'), (s6, '网格搜索所得最小值低于求根法结果的最大相对差约为 $\\nrConvNxMaxGap$'),
         (s6, '阈值策略各指标'), (s6, '新增隔离易感者人数、'), (s6, '$N_x$ 只核对求根法'),
         (s6, '的向上穿越事件确定。退出按'),
-        (a, '先由归一化后的被积函数的一致收敛确定'), (a, '此时，在该区间上几乎处处有 $c(1-q)'),
+        (a, '先由归一化后的被积函数的一致收敛确定'), (a, '此时 $c(1-q)' if AU14 else '此时，在该区间上几乎处处有 $c(1-q)'),
         (b, '闭式表达式中有相近的量相减'),
     ]
     for src, s in present:
