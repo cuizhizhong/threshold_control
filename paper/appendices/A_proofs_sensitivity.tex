@@ -34,12 +34,7 @@ I(t)&=I_0\exp\!\left[\int_0^t\left(\frac{\beta c(s)(1-q(s))}{N}S(s)-\gamma\right
 \]
 故继续采用 $(c_0,q_0)$ 时，存在 $\varepsilon>0$，使 $I$ 在 $(t_1,t_1+\varepsilon)$ 上大于 $\eta$。
 
-(ii) 自 $t_a$ 起实施常规控制，由 $S,I>0$（命题~\ref{prop:model:positive}）得
-\[
-\dot I=\gamma I\left(\frac{S}{S_c}-1\right),\qquad
-\dot S=-\frac{c_0[\beta+(1-\beta)q_0]}{N}SI<0.
-\]
-若 $S(t_a)\le S_c$，则 $S$ 此后严格下降，$t>t_a$ 时都有 $S<S_c$ 与 $\dot I<0$，$I$ 不再超过 $\eta$。若 $S(t_a)>S_c$，则由连续性，$t_a$ 的某个右邻域内仍有 $S>S_c$，从而 $\dot I>0$，$I$ 立即超过 $\eta$。故等价性成立。
+(ii) 自 $t_a$ 起实施常规控制，则 $\dot I=\gamma I(S/S_c-1)$，且 $S$ 严格递减（第~\ref{sec:model:equations}~节）。若 $S(t_a)\le S_c$，则 $t>t_a$ 时都有 $S<S_c$ 与 $\dot I<0$，$I$ 不再超过 $\eta$。若 $S(t_a)>S_c$，则由连续性，$t_a$ 的某个右邻域内仍有 $S>S_c$，从而 $\dot I>0$，$I$ 立即超过 $\eta$。故等价性成立。
 \end{proof}
 
 \begin{proof}[\normalfont\bfseries 引理~\ref{lem:model:balance}的证明]
@@ -47,13 +42,13 @@ I(t)&=I_0\exp\!\left[\int_0^t\left(\frac{\beta c(s)(1-q(s))}{N}S(s)-\gamma\right
 \[
 \dot I=I\left[\frac{\beta c(1-q)S}{N}-\gamma\right].
 \]
-$I$ 绝对连续且 $I(\tau)=\eta$，故 $I$ 在 $[\tau,\tau']$ 上恒等于 $\eta$，当且仅当 $\dot I$ 在该区间上为零。由 $I>0$，这又等价于方括号为零，即式\eqref{eq:model:balance}成立。此时 $c(1-q)=\gamma N/(\beta S)>0$，从而 $c>0$ 且 $\dot S=-c[\beta+(1-\beta)q]S\eta/N<0$。任取 $\tau\le u<v\le\tau'$，由 $S$ 的绝对连续性，$S(v)-S(u)=\int_u^v\dot S(t)\,dt<0$，故 $S$ 在该区间上严格递减。
+$I$ 绝对连续且 $I(\tau)=\eta$，故 $I$ 在 $[\tau,\tau']$ 上恒等于 $\eta$，当且仅当 $\dot I$ 在该区间上为零。由 $I>0$，这又等价于方括号为零，即式\eqref{eq:model:balance}成立。
 \end{proof}
 
 \subsection{退出后的动态}
 \label{sec:proof:post-dynamics}
 \begin{proof}[\normalfont\bfseries 定理~\ref{thm:s1:tend}的证明]
-(i) 由命题~\ref{prop:model:positive}，$S,I>0$，故恢复常规控制后 $\dot S=-\beta_1^0SI<0$。又由 $S_c=\gamma/\beta_2^0$，$\dot I=\gamma I(S/S_c-1)$，而 $S(t_2)=S_c$，所以对一切 $t>t_2$ 有 $S<S_c$ 和 $\dot I<0$。任取 $t_a>t_2$，令 $\varepsilon=\gamma-\beta_2^0S(t_a)$。由 $S(t_a)<S_c$，$\varepsilon>0$；又 $S$ 递减，故 $t\ge t_a$ 时 $\dot I\le-\varepsilon I$，从而
+(i) 恢复常规控制后 $S$ 严格递减（第~\ref{sec:model:equations}~节）。由 $S_c=\gamma/\beta_2^0$，$\dot I=\gamma I(S/S_c-1)$，而 $S(t_2)=S_c$，所以对一切 $t>t_2$ 有 $S<S_c$ 和 $\dot I<0$。任取 $t_a>t_2$，令 $\varepsilon=\gamma-\beta_2^0S(t_a)$。由 $S(t_a)<S_c$，$\varepsilon>0$；又 $S$ 递减，故 $t\ge t_a$ 时 $\dot I\le-\varepsilon I$，从而
 \[
 I(t)\le I(t_a)e^{-\varepsilon(t-t_a)},\qquad t\ge t_a.
 \]
@@ -171,7 +166,7 @@ J=\frac{w_qN}{c_0\eta}\int_{S_c}^{S^*}\frac{(1-S_c/S)^2}{S-\bar S}\,dS.
 \subsection{状态参数化}
 \label{sec:proof:representation}
 \begin{proof}[\normalfont\bfseries 定理~\ref{thm:joint:representation}的证明]
-(i) 设 $(c,q)\in\mathcal A(\eta)$。由引理~\ref{lem:model:balance}，$S$ 在 $[t_1,t_2]$ 上从 $S^*$ 严格递减到 $S_c$，且
+(i) 设 $(c,q)\in\mathcal A(\eta)$。$S$ 在 $[t_1,t_2]$ 上从 $S^*$ 严格递减到 $S_c$，由引理~\ref{lem:model:balance}，
 \begin{equation}
 c(1-q)S=\frac{\gamma N}{\beta}=c_0(1-q_0)S_c,
 \label{eq:joint:balance}

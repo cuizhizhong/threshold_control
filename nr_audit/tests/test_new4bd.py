@@ -9,6 +9,8 @@ BF = (ROOT / 'paper/revision_notes/NEW_4bf_terms.md').exists()   # NEW-4bf（N60
 AU13 = '## 13 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 # NEW-4au 追加第 14 节（N49）：A.6 证明压缩，“几乎处处”由第 2.3 节的约定承担
 AU14 = '## 14 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+# NEW-4au 追加第 15 节（N49）：S 的单调性统一在第 2.1、2.3 节说明，引理 2.2 的证明不再证 S 递减
+AU15 = '## 15 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 
 
 def text(rel):
@@ -20,7 +22,7 @@ def test_appendix_wording():
     b = text('paper/appendices/B_control_cost.tex')
     for s in (
         '沿局部解分别积分 $S$ 与 $I$ 的线性方程',
-        '$S(v)-S(u)=\\int_u^v\\dot S(t)\\,dt<0$',
+        '恢复常规控制后 $S$ 严格递减' if AU15 else '$S(v)-S(u)=\\int_u^v\\dot S(t)\\,dt<0$',
         '又 $S(t_{\\rm end})<S_c$，故 $\\dot I(t_{\\rm end})<0$',
         '固定 $S$ 对各参数求偏导，再在 $S=S^*$ 处取值',
         '对式\\eqref{eq:cost:state}应用 Leibniz 公式',
