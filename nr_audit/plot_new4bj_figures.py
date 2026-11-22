@@ -657,23 +657,18 @@ def s5():
 
     def post(fig):
         relabel(fig, r'$r_{\rm cont}$', r'$r_*$')     # NEW-4bi 的记号
-        fig.set_size_inches(TW, 88 * MM)
+        # 作者 2026-11-22 决定删去图例（线型与标记由图注说明，同正文图 5、图 7(a)）；面板高度保持约 58 mm
+        H_MM = 74
+        fig.set_size_inches(TW, H_MM * MM)
         ax_a, ax_b, cax = fig.axes[:3]
-        # 版面直接给定：两幅面板等宽，色柱紧贴 (b)，间隙比例同 tighten_colorbars；图例移到图下方，不压边界与标记
-        left, right, bottom, top, gap_ab, cw = .075, .945, .27, .93, .075, .018
+        # 版面直接给定：两幅面板等宽，色柱紧贴 (b)，间隙比例同 tighten_colorbars
+        left, right, bottom, top, gap_ab, cw = .075, .945, 12.5 / H_MM, 1 - 5.5 / H_MM, .075, .018
         w = (right - left - gap_ab - cw - .03 * .5) / 2
         ax_a.set_position([left, bottom, w, top - bottom])
         ax_b.set_position([left + w + gap_ab, bottom, w, top - bottom])
         cg = w * .06 * (1 + .045) / 2
         cax.set_position([left + 2 * w + gap_ab + cg, bottom, cw, top - bottom])
-        leg = ax_b.get_legend()
-        handles, labels = leg.legend_handles, [t.get_text() for t in leg.get_texts()]
-        leg.remove()
-        for h in handles:
-            if hasattr(h, 'set_markersize') and h.get_marker() not in (None, 'None', ''):
-                h.set_markersize(5)
-        F2.frame_legend(fig.legend(handles, labels, loc='lower center', ncol=3, bbox_to_anchor=(.5, .005),
-                                   handlelength=1.8))
+        ax_b.get_legend().remove()
         s_increasing(ax_a, ax_b)
         polish(fig)
         for ax in fig.axes:

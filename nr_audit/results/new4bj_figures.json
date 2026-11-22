@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-22T19:35:11",
- "git_head": "0a96cfee0916cf890c1c707c71eecd8e8c6f2d04",
+ "generated": "2026-11-22T19:52:11",
+ "git_head": "dfeac10a3dcc491fa64f0c0e709910fce00644c6",
  "script": "nr_audit/plot_new4bj_figures.py",
  "authorization": "AGENTS.md N64（NEW-4bj）：作者 2026-11-19 授权全套图件统一字体、字号与线宽",
  "style": {
@@ -436,10 +436,10 @@
    "source": "preview_style_heatmaps.preview_s6（已登记缓存，不分类、不求解）",
    "output": {
     "pdf": "paper/figures/new4bj/S6.pdf",
-    "sha256": "d9154474199b03323ce385f460f40bae58f3d8450e78520f4ffc0259d04c5c15",
+    "sha256": "ccd1532e0fca399fab94cfc2b15beb3085e55b11639eeeefcc99b5938ccb1a8a",
     "size_mm": [
      159.79700916666667,
-     88.0
+     74.0
     ],
     "fonts": [
      "BIWFUN+TimesNewRomanPSMT",
@@ -448,7 +448,7 @@
     ],
     "text_sizes_pt": {
      "10": 6,
-     "9": 35
+     "9": 30
     }
    }
   }

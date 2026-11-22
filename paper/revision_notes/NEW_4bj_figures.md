@@ -29,7 +29,7 @@
 | S1、S2 | `preview_style_curves.metric_summaries` | (d) 纵轴沿用 NEW-4al 的 $q_1$ |
 | S3 | `preview_style_curves.quarantine_trajectories` | 标记放大 |
 | S4 | `preview_style_heatmaps.preview_s4` | 版心宽；(c) 中 180 的等高线数字改标在同一等值线上 $c_0=9$ 处，避免与 120 相叠 |
-| S5 | `preview_style_heatmaps.preview_s6` | 图例沿用 NEW-4bi 的 $r_*$，移到图下方，不压边界与标记 |
+| S5 | `preview_style_heatmaps.preview_s6` | 作者 2026-11-22 决定删去图例（线型与标记由图注说明，与正文图 5、图 7(a) 一致；图注不改），图高 88→74 mm，面板尺寸不变 |
 
 ## 稿件与核验
 
