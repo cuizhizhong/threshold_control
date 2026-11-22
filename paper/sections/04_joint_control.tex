@@ -4,7 +4,7 @@
 
 \subsection{状态参数化}
 \label{sec:joint:state}
-阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。由平衡式\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}，$(1-\beta)c(1-q)S=c_0\bar S$，所以 $c[\beta+(1-\beta)q]S=cS-c_0\bar S$，易感者方程化为
+阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡式\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S$，易感者方程因而化为只含接触率的形式
 \begin{equation}
 \dot S=-\frac{\eta}{N}\bigl[c_c(S)S-c_0\bar S\bigr],
 \label{eq:joint:Sdot}
