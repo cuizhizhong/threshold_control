@@ -167,28 +167,30 @@ J=\frac{w_qN}{c_0\eta}\int_{S_c}^{S^*}\frac{(1-S_c/S)^2}{S-\bar S}\,dS.
 由 $\beta S_c/(S_c-\bar S)=\beta/[\beta+q_0(1-\beta)]$，方括号等于 $\beta[S^*/(S^*-\bar S)-S_c/(S_c-\bar S)]$。由 $\frac{d}{dS}\frac{S}{S-\bar S}=-\frac{\bar S}{(S-\bar S)^2}<0$ 及 $S^*>S_c$，方括号严格为负；再由 $\partial S^*/\partial\eta<0$ 与 $\partial S_{\rm end}/\partial\eta<0$，式\eqref{eq:cumulative-eta}右端的两项均严格为正。计算至无限时刻时，终点条件改为式\eqref{eq:s1:post-orbit}中 $I=0$。隐式微分给出 $\partial S_\infty/\partial\eta=-[\rho_1(1/S_\infty-1/S_c)]^{-1}<0$；把式\eqref{eq:cumulative-eta}中的 $S_{\rm end}$ 换成 $S_\infty$ 后，右端仍严格为正。
 \end{proof}
 
+\Needspace{8\baselineskip}
 \subsection{状态参数化}
 \label{sec:proof:representation}
 \begin{proof}[\normalfont\bfseries 定理~\ref{thm:joint:representation}的证明]
-先由速度界建立时间控制与状态反馈函数的对应，再求时间积分公式和退出时的控制极限。
+(i) 的另一方向要用到式\eqref{eq:joint:time}，放在 (ii) 之后。
 
-(i) 由引理~\ref{lem:model:balance}，在阈值控制期上几乎处处有
+(i) 设 $(c,q)\in\mathcal A(\eta)$。由引理~\ref{lem:model:balance}，阈值控制期上几乎处处有
 \begin{equation}
 c(t)(1-q(t))S(t)=\frac{\gamma N}{\beta}
 =c_0(1-q_0)S_c.
 \label{eq:joint:balance}
 \end{equation}
-由式\eqref{eq:joint:balance}与式\eqref{eq:model:plateau-requirement}中的 $q\ge q_0$、$c\le c_0$，阈值控制期内几乎处处有 $q<1$ 和 $c_0S_c/S(t)\le c(t)\le c_0$。由式\eqref{eq:joint:balance}，易感者方程化为 $\dot S=-(\eta/N)[c(t)S(t)-c_0\bar S]$，于是几乎处处有
-\[
-\frac{\eta c_0}{N}(S_c-\bar S)\le-\dot S(t)\le\frac{\eta c_0}{N}(S^*-\bar S),
-\]
-左端为正。由此，$S$ 在阈值控制期上严格递减，$S(t)$ 与其反函数 $t(S)$ 均为 Lipschitz 函数，零测集在两个变量之间的变换下仍为零测集。因此，与 $S(t)$ 或 $t(S)$ 复合均保持可测性及几乎处处相等关系。令 $c_c(S)=c(t(S))$，则 $c_c$ 可测，$c(t)=c_c(S(t))$，$c_c$ 满足式\eqref{eq:joint:contact-range}，式\eqref{eq:joint:balance}给出式\eqref{eq:joint:q}。
+再由式\eqref{eq:model:plateau-requirement}中的 $q\ge q_0$、$c\le c_0$，几乎处处有 $q<1$ 与 $c_0S_c/S(t)\le c(t)\le c_0$。与式\eqref{eq:joint:Sdot}的推导相同，$\dot S=-(\eta/N)[c(t)S(t)-c_0\bar S]$，所以几乎处处有
+\begin{equation}
+\frac{\eta c_0}{N}(S_c-\bar S)\le-\dot S(t)\le\frac{\eta c_0}{N}(S^*-\bar S).
+\label{eq:proof:Sdot-bounds}
+\end{equation}
+由 $S_c>\bar S$，式\eqref{eq:proof:Sdot-bounds}两端为正。$S$ 的严格递减由引理~\ref{lem:model:balance}给出，记其反函数为 $t(S)$。由式\eqref{eq:proof:Sdot-bounds}，$S(t)$ 与 $t(S)$ 都是 Lipschitz 函数，都把零测集映为零测集，与它们复合保持可测性和几乎处处相等。令 $c_c(S)=c(t(S))$，则 $c_c$ 可测，$c(t)=c_c(S(t))$，$c_c$ 满足式\eqref{eq:joint:contact-range}，由式\eqref{eq:joint:balance}得式\eqref{eq:joint:q}。
 
-(ii) 由式\eqref{eq:joint:contact-range}，$c_c(S)S\in[c_0S_c,c_0S]$，式\eqref{eq:joint:Sdot}满足 (i) 中的速度界。因此 $S$ 在有限时间内从 $S^*$ 降至 $S_c$；分离变量即得式\eqref{eq:joint:time}和\eqref{eq:joint:duration}。
+(ii) 由 (i)，$\dot S=-(\eta/N)[c_c(S)S-c_0\bar S]$，右端满足式\eqref{eq:proof:Sdot-bounds}，所以 $S$ 在有限时间内从 $S^*$ 降到 $S_c$，分离变量即得式\eqref{eq:joint:time}与\eqref{eq:joint:duration}。
 
-反过来，给定满足式\eqref{eq:joint:contact-range}的可测函数 $c_c$，可在零测集上修改使界限处处成立，经式\eqref{eq:joint:q}给出的 $q_c$ 满足 $q_0\le q_c<1$。式\eqref{eq:joint:time}右侧随积分下限严格递减，由速度界，它唯一确定绝对连续、严格递减的 $S(t)$。用式\eqref{eq:joint:q}构造时间控制 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，令 $I\equiv\eta$，则 $S$ 与 $I$ 的方程几乎处处成立，其余仓室由原模型的方程确定；由命题~\ref{prop:model:positive}中解的唯一性，这就是该控制下的解。$S$ 在 $t_2$ 首次降到 $S_c$，该控制满足定义~\ref{def:model:threshold-strategy}，属于 $\mathcal A(\eta)$。因此 (i) 中的对应在几乎处处相等的意义下成立。
+(i) 的另一方向。设 $c_c$ 可测并满足式\eqref{eq:joint:contact-range}。在零测集上修改后，可设界限处处成立，此时式\eqref{eq:joint:q}给出 $q_0\le q_c<1$。式\eqref{eq:joint:time}的被积函数介于两个正数之间，所以右端作为下限 $S$ 的函数严格递减，它与它的反函数都是 Lipschitz 函数，这个反函数就是唯一的绝对连续、严格递减的 $S(t)$。令 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$、$I\equiv\eta$，它们可测，$S$ 与 $I$ 的方程几乎处处成立，其余仓室由原模型的方程确定。由命题~\ref{prop:model:positive}中解的唯一性，这就是该控制下的解。$S$ 在 $t_2$ 首次降到 $S_c$，所以该控制满足定义~\ref{def:model:threshold-strategy}，属于 $\mathcal A(\eta)$。两个方向合起来，即得 (i) 中几乎处处相等意义下的一一对应。
 
-(iii) 取处处满足式\eqref{eq:joint:contact-range}的代表。由 (ii)，$S$ 连续且严格递减，$S(t_2)=S_c$，故 $t_1\le t<t_2$ 时 $S(t)>S_c$，且 $\lim_{t\to t_2^{-}}S(t)=S_c$。又 $c_0S_c/S(t)\le c(t)\le c_0$，由夹逼得 $\lim_{t\to t_2^{-}}c(t)=c_0$；再由式\eqref{eq:joint:q}，$\lim_{t\to t_2^{-}}q(t)=q_0$。若 $c_c$ 连续，则 $c(t)=c_c(S(t))$ 与由式\eqref{eq:joint:q}给出的 $q(t)$ 都是连续函数的复合，在 $(t_1,t_2)$ 上连续。
+(iii) 取处处满足式\eqref{eq:joint:contact-range}的代表。由 (ii)，$S$ 连续、严格递减，且 $S(t_2)=S_c$，故 $\lim_{t\to t_2^{-}}S(t)=S_c$。由 $c_0S_c/S(t)\le c(t)\le c_0$ 与夹逼，$\lim_{t\to t_2^{-}}c(t)=c_0$；再由式\eqref{eq:joint:q}，$\lim_{t\to t_2^{-}}q(t)=q_0$。若 $c_c$ 连续，则 $c$ 与 $q$ 都是连续函数的复合，在 $(t_1,t_2)$ 上连续。
 \end{proof}
 
 \Needspace{8\baselineskip}
