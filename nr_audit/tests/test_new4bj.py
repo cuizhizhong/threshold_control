@@ -49,6 +49,8 @@ def test_output_fonts_sizes_and_use(rec, name):
         sizes = out['text_sizes_pt']
     assert min(float(s) for s in sizes) >= 8.5, sizes
     text = (ROOT / USES[name]).read_text(encoding='utf-8')
+    if name == 'joint_compare_baseline' and NB.fig4_superseded_by_new4bl(text):     # NEW-4bl（N66）
+        return
     assert f'\\includegraphics[width=\\textwidth]{{figures/new4bj/{name}.pdf}}' in text
 
 

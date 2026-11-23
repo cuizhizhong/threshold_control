@@ -16,7 +16,7 @@
       "new4g_baseline_sha256": "4ada262f80854fc6a78bdc27ee133a5d035ec9025f629553f6a397bea8bad2b8",
       "current_path": "paper/sections/06_numerics.tex",
       "current_sha256": "c3bc8f0d35ab96db36723ffec28618d89ef8d8e68d60053a8ad9009d62a3f2a2",
-      "current_content_sha256": "ce5a1430d05bf7fb51f0149802a14ce9cd51d12a93cbb68e3e9f1224185cd4d9"
+      "current_content_sha256": "0efd3e03c70b31d4fe01a6d42ab4d561ef6d0d416eac7ff92675ae9f0c55bab3"
     },
     "model_section": {
       "historical_path": "paper/sections/02_model.tex",
@@ -64,7 +64,7 @@
       "new4g_baseline_sha256": "2f14f06ba1180d614865ce7786e4e1299549b922e951befb75c7466d810a7ea0",
       "current_path": "paper/supplement_sections/S8_numerics.tex",
       "current_sha256": "161321ea36559bfcda8e8b7f8fe3537fb580a79cd2414bac41e2bb2985642446",
-      "current_content_sha256": "7f985788a1675a81ed2294b5c04a54e50e414bc6917b21f936aec21d00e2add0"
+      "current_content_sha256": "0f5847c8405fa0963bd8448e04490534d57eed64f1b9ad87335fdaf160c0d532"
     },
     "xian_chapter": {
       "historical_path": "paper/sections/07_xian.tex",
@@ -72,7 +72,7 @@
       "new4g_baseline_sha256": "011979ea924660315492a0d2aaf120579f8cbc7f3821147f53b4158762a1c3a3",
       "current_path": "paper/sections/07_xian.tex",
       "current_sha256": "4952f88ad903d47e8adb831b47d1d1db6357765e06ea1ab6050eea24918f1210",
-      "current_content_sha256": "7812c2d51451ab83f3206378b6f23f4e6acc0815a8433535075f68be9772deaf"
+      "current_content_sha256": "6057c41eaee4e442a2350c718177df3759f1545150dcc3d9febaafa5f4c9763d"
     }
   },
   "file_fragments": [
@@ -122,7 +122,7 @@
             "sec:sup:medical-link"
           ],
           "current_sha256": "2d61ee3eead7a8f1b0db4352376fe64781f43a007d6a9ba0ea91c344e4a15b36",
-          "current_content_sha256": "82c0776a93f562db3c5e09794f1c24be45f3a536e4a547178827c5c606bfcee2"
+          "current_content_sha256": "2fdc6f403595ebf7fe81b2b3fd523de9213a72d66aa899401671010f2bb57a8b"
         },
         {
           "path": "paper/supplement_sections/S6_xian.tex",
@@ -185,7 +185,7 @@
             "tab:sup:convergence"
           ],
           "current_sha256": "161321ea36559bfcda8e8b7f8fe3537fb580a79cd2414bac41e2bb2985642446",
-          "current_content_sha256": "7f985788a1675a81ed2294b5c04a54e50e414bc6917b21f936aec21d00e2add0"
+          "current_content_sha256": "0f5847c8405fa0963bd8448e04490534d57eed64f1b9ad87335fdaf160c0d532"
         }
       ]
     },

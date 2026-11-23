@@ -52,7 +52,9 @@ def test_ch7_wording():
     # 第 7.2 节保留单控制的放松（对单控制成立），第 7.3 节不再泛指
     assert '此后两者都随易感者减少而放松' in s72
     # 表值不变
-    for v in ('621.97 & 840.66', '170.63 & 389.32', '218.10 & 436.79', '& 5.06\\\\'):
+    # NEW-4bl（N66）：表 3 删峰值列，5.06 移到补充 S1
+    peak = () if (ROOT / 'nr_audit/results/new4bl_fig4.json').exists() else ('& 5.06\\\\',)
+    for v in ('621.97 & 840.66', '170.63 & 389.32', '218.10 & 436.79', *peak):
         assert v in xt, v
     s6 = text('paper/supplement_sections/S6_xian.tex')
     assert '据此说明' not in s6

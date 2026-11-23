@@ -1,0 +1,67 @@
+{
+ "generated": "2026-11-23T16:35:03",
+ "git_head": "e68504f1faa4b3708edefb1bbb4996275da5da68",
+ "script": "nr_audit/plot_new4bl_fig4.py",
+ "authorization": "AGENTS.md N66（NEW-4bl）：作者 2026-11-23 决定图 4(c) 换成 I(t)",
+ "reuses": "plot_new4s_figures.joint_compare；样式与版面同 plot_new4bj_figures.fig4",
+ "inputs_sha256": {
+  "reproducibility/results/20261005_sec7_v2_refinement/joint_extra/trajectories_baseline.csv": "919241c537662145ad9e3f38a736b7d2b8a8e698bc7f61a3de58af98c3cdeed7",
+  "reproducibility/results/20261005_sec7_v2_refinement/joint_extra/compare_baseline.csv": "9b4ae23be6bbbca4f912a6c060e07dd7da0c81144ad191a0dfaa2f9b3c2abbf3",
+  "reproducibility/results/20261005_sec7_v2_refinement/joint_extra/input_manifest.json": "33d2edd859ed11d364e523ebd4542ee368faca5bad97c51b9e89d1c1959d1835"
+ },
+ "superseded": {
+  "path": "paper/figures/new4bj/joint_compare_baseline.pdf",
+  "sha256": "0ef6712535a46f57cdc980446f18e20fdc8300fb1ffcfed5843958a001208a6d"
+ },
+ "output": {
+  "pdf": "paper/figures/new4bl/joint_compare_baseline.pdf",
+  "sha256": "560895eb8b53fdeba12fbcf2fd478807f4ac2aae62020f2c3845ba03117a9e4d",
+  "size_mm": [
+   159.79700916666667,
+   112.0
+  ],
+  "fonts": [
+   "BIWFUN+TimesNewRomanPSMT",
+   "CZRBLR+STIXGeneral-Regular",
+   "FTXWZA+STIXGeneral-Italic"
+  ],
+  "text_sizes_pt": {
+   "10": 12,
+   "8.5": 3,
+   "9": 3
+  }
+ },
+ "panel_c": {
+  "contact_only": {
+   "points": 3937,
+   "I_max": 38.150000000000155,
+   "max_dev_on_threshold": 2.6290081223123707e-13,
+   "duration": 36.260770645190206,
+   "duration_table": 36.26077064519019,
+   "max_increase_after_exit": -3.2515289213552734e-05
+  },
+  "quarantine_only": {
+   "points": 3785,
+   "I_max": 38.15000000000053,
+   "max_dev_on_threshold": 5.329070518200751e-13,
+   "duration": 5.902555851140026,
+   "duration_table": 5.9025558511400265,
+   "max_increase_after_exit": -5.8044052209993424e-05
+  },
+  "minimum_cost": {
+   "points": 5003,
+   "I_max": 38.150000000001874,
+   "max_dev_on_threshold": 1.0335554634366417e-10,
+   "duration": 7.753597909818277,
+   "duration_table": 7.753597909815872,
+   "max_increase_after_exit": -5.823715234720694e-06
+  }
+ },
+ "eta": 38.15,
+ "checks_equal_new4at": true,
+ "scientific_activity": {
+  "ode_solves": 0,
+  "optimization_solves": 0,
+  "fits": 0
+ }
+}

@@ -25,7 +25,8 @@ def test_supplement_wording():
     s4, s5, s6 = text('S6_xian.tex'), text('S7_return.tex'), text('S8_numerics.tex')
     main3 = (ROOT / 'paper/sections/03_single_control.tex').read_text(encoding='utf-8')
     checks = [
-        (s1, '乘以感染者在该仓室中的平均停留时间 $1/\\delta_q$'), (s1, '所得峰值与上界 $\\kappa_I\\approx4.42$ 相距较大'),
+        (s1, '乘以感染者在该仓室中的平均停留时间 $1/\\delta_q$'), (s1, '在基准算例中偏宽，因为仅隔离控制的控制时长只有数天' if (ROOT / 'nr_audit/results/new4bl_fig4.json').exists()      # NEW-4bl（N66）
+         else '所得峰值与上界 $\\kappa_I\\approx4.42$ 相距较大'),
         (s2, '常规峰值趋于 $\\eta$'), (s2, '左侧至少一处为正、右侧至少一处为负'), (s2, '黑色数字标注相应的指标值'),
         (s3, '设 $w_c,w_q>0$ 且 $S>S_c$。'), (s3, '证明中的右端点导数公式'), (s3, 'a=\\zeta/(\\zeta-1)=\\sqrt{\\hat r}'),
         (s3, '临界情形 $r=\\hat r$ 时'), (s3, '未取整的区间宽度均小于 $10^{-3}$'), (s3, '解析值 & 数值区间'),

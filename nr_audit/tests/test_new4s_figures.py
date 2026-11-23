@@ -13,6 +13,7 @@ RES = SRC.HERE / 'results' / 'new4s_figures.json'
 ROOT = SRC.HERE.parent
 FIG = 'paper/figures/new4s/joint_compare_baseline.pdf'
 WIDTH_MM = 0.85 * 452.9679 / 72 * 25.4
+NEW4BL = SRC.HERE / 'results' / 'new4bl_fig4.json'   # NEW-4bl（N66）：图 4(c) 换成 I(t)，表 1、3 删峰值列
 NEW4AT = SRC.HERE / 'results' / 'new4at_fig4.json'   # NEW-4at（N48）：删去显式族后图 4 改用三种控制的新图
 
 
@@ -54,4 +55,9 @@ def test_trajectories_match_table(receipt):
             continue
         row = next(line for line in text.splitlines() if line.startswith(name + ' &'))
         assert row.split('&')[2].strip() == f"{law['t_end']:.2f}"                  # 表 1 的清零时间
-        assert row.rstrip('\\ ').split('&')[-1].strip() == f"{law['peak_ratio_table']:.2f}"
+        peak = f"{law['peak_ratio_table']:.2f}"
+        if NEW4BL.exists():          # NEW-4bl（N66）：表 1 删去峰值列，峰值移到补充 S1，数值不变
+            s1 = (ROOT / 'paper/supplement_sections/S1_medical.tex').read_text(encoding='utf-8')
+            assert len(row.split('&')) == 6 and f'${peak}$' in s1
+            continue
+        assert row.rstrip('\\ ').split('&')[-1].strip() == peak

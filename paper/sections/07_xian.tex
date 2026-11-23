@@ -60,7 +60,7 @@ $\eta$ & 阈值（人） & $0.001N=\num{13163}$ & 按重症监护床位与重症
 
 与仅减少接触相比，仅隔离控制截至清零时的总累计新增感染减少约 $\nrXianSingleDiffM\times10^6$ 人，阈值控制期内的新增隔离易感者人数则增加同样多。两个数相等，是因为阈值控制期离开社区的易感者总数不随控制组合改变，少一例感染就多隔离一名未感染者（式\eqref{eq:joint:cumulative}、\eqref{eq:joint:quarantine}）。仅减少接触仍保留常规的追踪隔离，同样隔离大量未感染者：被追踪的接触者中只有比例 $\beta$ 是感染者，平均每隔离一名感染者，就同时隔离 $(1-\beta)/\beta\approx5.7$ 名未感染者，所以追踪隔离涉及的人群远多于感染者本身。
 
-与仅隔离控制相比，成本最优控制使 $J$ 降低约 $6.7\%$，控制时长与总累计新增感染分别增加约 $27.8\%$ 与 $6.8\%$。启动时的易感者人数 $S^*$ 大于 $S_{\rm sw}$（比值见表~\ref{tab:xian:joint-compare}注），由定理~\ref{thm:joint:cost-structure}，成本最优控制先仅隔离约 $51.41$ d，再两者并用，后段接触率相对 $c_0$ 的最大降幅约为 $28.2\%$。仅隔离控制与成本最优控制的两感染仓室人数之和都在启动后约 $9.36$ d 达到峰值，此时后者仍在仅隔离段，两条轨迹相同，因此峰值相同。
+与仅隔离控制相比，成本最优控制使 $J$ 降低约 $6.7\%$，控制时长与总累计新增感染分别增加约 $27.8\%$ 与 $6.8\%$。启动时的易感者人数 $S^*$ 大于 $S_{\rm sw}$（比值见表~\ref{tab:xian:joint-compare}注），由定理~\ref{thm:joint:cost-structure}，成本最优控制先仅隔离约 $51.41$ d，再两者并用，后段接触率相对 $c_0$ 的最大降幅约为 $28.2\%$。
 \begin{table}[htbp]
 \centering\small
 \setlength{\tabcolsep}{3pt}
@@ -68,17 +68,17 @@ $\eta$ & 阈值（人） & $0.001N=\num{13163}$ & 按重症监护床位与重症
 \begin{threeparttable}
 \caption{西安参数下三种控制的比较（$w_c=1,w_q=2$）}
 \label{tab:xian:joint-compare}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-控制 & $\Delta t$（d） & $t_{\rm end}$（d） & $\Itcum(t_{\rm end})$ & $\Delta S_q$ & $J$（d） & $\max_t(I+I_q)/\eta$\\
+控制 & $\Delta t$（d） & $t_{\rm end}$（d） & $\Itcum(t_{\rm end})$ & $\Delta S_q$ & $J$（d）\\
 \midrule
-仅减少接触 & 621.97 & 840.66 & 3.786 & 6.547 & 221.34 & 1.46\\
-仅隔离控制 & 170.63 & 389.32 & 2.294 & 8.038 & 82.12 & 5.06\\
-成本最优控制 & 218.10 & 436.79 & 2.451 & 7.881 & 76.62 & 5.06\\
+仅减少接触 & 621.97 & 840.66 & 3.786 & 6.547 & 221.34\\
+仅隔离控制 & 170.63 & 389.32 & 2.294 & 8.038 & 82.12\\
+成本最优控制 & 218.10 & 436.79 & 2.451 & 7.881 & 76.62\\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item 注：$\eta=0.001N$；$\Itcum(t_{\rm end})$ 与 $\Delta S_q$ 以 $10^6$ 人计，峰值统计至 $t_{\rm end}$。三种控制采用同一完整初值（表~\ref{tab:xian_initial_fit}）。$S^*/S_c\approx 4.402$，$S_{\rm sw}/S_c\approx 2.548$。
+\item 注：$\eta=0.001N$；$\Itcum(t_{\rm end})$ 与 $\Delta S_q$ 以 $10^6$ 人计。三种控制采用同一完整初值（表~\ref{tab:xian_initial_fit}）。$S^*/S_c\approx 4.402$，$S_{\rm sw}/S_c\approx 2.548$。
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

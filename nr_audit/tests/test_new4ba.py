@@ -10,6 +10,9 @@ def text(rel):
 
 def test_ch6_wording():
     ch6 = text('paper/sections/06_numerics.tex')
+    # NEW-4bl（N66）：图 4(c) 换成 I(t)，表 1 删峰值列，峰值移到补充 S1
+    BL = (ROOT / 'nr_audit/results/new4bl_fig4.json').exists()
+    s1 = text('paper/supplement_sections/S1_medical.tex')
     for s in (
         '计算采用无回流模型',
         '比较三种控制时，成本权重取默认值',
@@ -21,8 +24,7 @@ def test_ch6_wording():
         '启动时的易感者人数 $S^*$ 大于 $S_{\\rm sw}$',
         '该段 $c=c_0$，$S$ 越大，下降越快',
         '接触率相对 $c_0$ 的最大降幅约为 $19.8\\%$',
-        '被追踪的新感染者直接进入 $I_q$',
-        '成本最优控制的峰值出现在转入两者并用后不久',
+        *(() if BL else ('被追踪的新感染者直接进入 $I_q$', '成本最优控制的峰值出现在转入两者并用后不久')),
         '各控制共用的 $I+I_q$ 上界',
         '(b)、(c)、(d) 中的红色虚线分别为',
         '成本也接近最小成本',
@@ -40,11 +42,14 @@ def test_ch6_wording():
                  '可以直接判断', '几乎不损失成本', 'r\\le\\hat r$（', '闭式、各转折的括区', '趋于水平线'):
         assert gone not in ch6, gone
     # 表值不变
-    for v in ('1.92\\\\', '1.89\\\\', '1.02\\\\', '& 2.12 &', '& 7.75 &'):
+    for v in ('& 7.75 &',) + (('& 2.12\\\\',) if BL else ('1.92\\\\', '1.89\\\\', '1.02\\\\', '& 2.12 &')):
         assert v in ch6, v
+    if BL:
+        assert '$1.02$、$1.92$ 与 $1.89$' in s1
+        assert 'max_t(I+I_q)' not in ch6 and '重症床位' not in ch6
     # 术语一轮
     for s in ('表~\\ref{tab:joint:compare}中 $\\Delta t$', '维持阈值所需的隔离比例降低',
-              '这些感染者不参与社区传播', '两种权重只通过其比值 $r=w_q/w_c$ 影响最优控制',
+              *(() if BL else ('这些感染者不参与社区传播',)), '两种权重只通过其比值 $r=w_q/w_c$ 影响最优控制',
               '允许区间内部另一个局部最小点上的 $f(S,c)$ 更低', '跳到该点',
               '接触率随时间的变化则依赖权重', '黑色数字标注等高线的 $y$ 值'):
         assert s in ch6, s

@@ -8,7 +8,7 @@
 \label{sec:num:methods}
 本节采用基准参数（图~\ref{fig:scenario1:single-sim}），这是一个小人口算例。计算采用无回流模型\eqref{eq:model:full}，各指标的统计时段见第~\ref{sec:cost}~节；比较三种控制时，成本权重取默认值。
 
-控制时长、累计新增感染、新增隔离易感者人数与成本由第~\ref{sec:s1}--\ref{sec:joint:cost}~节的闭式解或对 $S$ 的一维积分（式\eqref{eq:joint:duration}、\eqref{eq:joint:cost}）得到，成本最优控制按定理~\ref{thm:joint:cost-minimum}逐状态选取。两感染仓室人数之和的峰值由完整仓室方程的数值积分得到，积分时控制作为预先算出的时间函数输入；求解器与核验见补充材料第~\ref{sec:sup:numerics}~节。第~\ref{sec:joint:weights-numerics}~节的相图在 $(r,S)$ 网格上计算。$\delta_q$ 只出现在 $I_q$ 与 $R$ 的方程中，不影响闭合的 $(S,I)$ 子系统，因而不改变控制律、控制时长、累计新增感染与 $J$；表中只有 $\max(I+I_q)/\eta$ 一列依赖 $\delta_q$。
+控制时长、累计新增感染、新增隔离易感者人数与成本由第~\ref{sec:s1}--\ref{sec:joint:cost}~节的闭式解或对 $S$ 的一维积分（式\eqref{eq:joint:duration}、\eqref{eq:joint:cost}）得到，成本最优控制按定理~\ref{thm:joint:cost-minimum}逐状态选取。图~\ref{fig:joint:compare}的时间轨迹由完整仓室方程的数值积分得到，积分时控制作为预先算出的时间函数输入；求解器与核验见补充材料第~\ref{sec:sup:numerics}~节。第~\ref{sec:joint:weights-numerics}~节的相图在 $(r,S)$ 网格上计算。$\delta_q$ 只出现在 $I_q$ 与 $R$ 的方程中，不影响闭合的 $(S,I)$ 子系统，因而不改变控制律、图~\ref{fig:joint:compare}的轨迹与表~\ref{tab:joint:compare}的各项指标。
 
 \FloatBarrier
 \subsection{三种控制的比较}
@@ -23,17 +23,17 @@
 \begin{threeparttable}
 \caption{基准参数下三种控制的比较（$w_c=1,w_q=2$）}
 \label{tab:joint:compare}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-控制 & $\Delta t$（d） & $t_{\rm end}$（d） & $\Itcum(t_{\rm end})$ & $\Delta S_q$ & $J$（d） & $\max_t(I+I_q)/\eta$\\
+控制 & $\Delta t$（d） & $t_{\rm end}$（d） & $\Itcum(t_{\rm end})$ & $\Delta S_q$ & $J$（d）\\
 \midrule
-仅减少接触 & 36.26 & 64.13 & 628.6 & 40.9 & 11.94 & 1.02\\
-仅隔离控制 & 5.90 & 33.77 & 285.7 & 383.9 & 2.22 & 1.92\\
-成本最优控制 & 7.75 & 35.62 & 306.6 & 363.0 & 2.12 & 1.89\\
+仅减少接触 & 36.26 & 64.13 & 628.6 & 40.9 & 11.94\\
+仅隔离控制 & 5.90 & 33.77 & 285.7 & 383.9 & 2.22\\
+成本最优控制 & 7.75 & 35.62 & 306.6 & 363.0 & 2.12\\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item 注：$\Delta S_q=S_q(t_2)-S_q(t_1)$；$\Itcum(t_{\rm end})$ 与 $\Delta S_q$ 以人计，峰值统计至 $t_{\rm end}$。三种控制采用同一完整初值（图~\ref{fig:scenario1:single-sim}）。$S^*/S_c\approx 4.044$，$S_{\rm sw}/S_c$（式\eqref{eq:joint:ssw}）$\approx 2.265$。
+\item 注：$\Delta S_q=S_q(t_2)-S_q(t_1)$；$\Itcum(t_{\rm end})$ 与 $\Delta S_q$ 以人计。三种控制采用同一完整初值（图~\ref{fig:scenario1:single-sim}）。$S^*/S_c\approx 4.044$，$S_{\rm sw}/S_c$（式\eqref{eq:joint:ssw}）$\approx 2.265$。
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -41,14 +41,14 @@
 
 启动时的易感者人数 $S^*$ 大于 $S_{\rm sw}$（比值见表~\ref{tab:joint:compare}注），由定理~\ref{thm:joint:cost-structure}，成本最优控制先仅隔离、后两者并用。前段较短，约 $1.61$ d，却完成了阈值控制期 $S$ 下降的一半以上：该段 $c=c_0$，$S$ 越大，下降越快，所以控制期的大部分时间落在两者并用的后段。
 
-成本最优控制与仅隔离控制在 $S\ge S_{\rm sw}$ 上相同，$J$ 与 $\Delta t$ 的差别全部来自 $S<S_{\rm sw}$ 一段。在这一段，成本最优控制略减接触：$S$ 下降变慢，控制期延长；维持阈值所需的隔离比例降低，$J$ 因而下降（机制见第~\ref{sec:joint:cost-structure}~节）。接触率相对 $c_0$ 的最大降幅约为 $19.8\%$。
+成本最优控制与仅隔离控制在 $S\ge S_{\rm sw}$ 上相同，$J$ 与 $\Delta t$ 的差别全部来自 $S<S_{\rm sw}$ 一段。在这一段，成本最优控制略减接触：$S$ 下降变慢，控制期延长；维持阈值所需的隔离比例降低，$J$ 因而下降（机制见第~\ref{sec:joint:cost-structure}~节）。接触率相对 $c_0$ 的最大降幅约为 $19.8\%$（图~\ref{fig:joint:compare}(a)(b)）。
 
-追踪隔离越强的控制，两感染仓室人数之和 $I+I_q$ 的峰值在这组参数下越高（表~\ref{tab:joint:compare}，图~\ref{fig:joint:compare}(c)）：$I$ 维持在 $\eta$，被追踪的新感染者直接进入 $I_q$。这些感染者不参与社区传播，隔离点的负荷则随之增加。成本最优控制的峰值出现在转入两者并用后不久，此时它的隔离比例低于仅隔离控制，进入 $I_q$ 的速率较低，峰值因而略低。按补充材料第~\ref{sec:sup:medical-link}~节的比例近似，重症监护需求与 $I+I_q$ 成正比，偏重隔离的控制因而需要更多重症床位。补充引理~\ref*{lem:sup:infected-bound}给出各控制共用的 $I+I_q$ 上界，阈值可按这一上界选取，因此本节在同一阈值下比较各控制。
+三种控制都把 $I$ 维持在 $\eta$，退出后 $I$ 不再上升，差别在于维持多久，即 $S$ 以多快的速度降到 $S_c$（图~\ref{fig:joint:compare}(c)(d)）。阈值约束的是 $I$，被追踪的感染者进入 $I_q$；补充引理~\ref*{lem:sup:infected-bound}给出各控制共用的 $I+I_q$ 上界，按医疗容量选取阈值时可计入这一上界，因此本节在同一阈值下比较各控制。
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4bj/joint_compare_baseline.pdf}
-\caption{基准参数下三种控制的时间轨迹（$w_c=1,w_q=2$）。(a) 接触率；(b) 隔离比例；(c) 两感染仓室人数之和与阈值之比 $(I+I_q)/\eta$；(d) 社区易感者比例。(b)、(c)、(d) 中的红色虚线分别为 $q_0$、$1$ 与 $S_c/N$。各轨迹画至自身的清零时间，$t$ 以天计。}
+\includegraphics[width=\textwidth]{figures/new4bl/joint_compare_baseline.pdf}
+\caption{基准参数下三种控制的时间轨迹（$w_c=1,w_q=2$）。(a) 接触率；(b) 隔离比例；(c) 非隔离感染者人数 $I$；(d) 社区易感者比例。(b)、(c)、(d) 中的红色虚线分别为 $q_0$、$\eta$ 与 $S_c/N$。各轨迹画至自身的清零时间，$t$ 以天计。}
 \label{fig:joint:compare}
 \end{figure}
 
