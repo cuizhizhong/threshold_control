@@ -63,7 +63,10 @@ def test_text_fixes():
     xt = text('paper/sections/07_xian.tex')
     d = text('paper/sections/08_discussion.tex')
     j = text('paper/sections/04_joint_control.tex')
-    assert '两种措施的最大强度都出现在启动时' not in j and '两种措施的强度有共同的上界' in j
+    # NEW-4au 追加第 20 节（N49）：上界改为直接写隔离比例的上界与接触率的下界
+    au20 = '## 20 ' in text('paper/revision_notes/NEW_4au_ch4.md')
+    bound = '接触率都不低于仅减少接触启动时的 $c_0S_c/S^*$' if au20 else '两种措施的强度有共同的上界'
+    assert '两种措施的最大强度都出现在启动时' not in j and bound in j
     # NEW-4bi（N63）：r_cont 改记 r_*
     rc = '$r_*$' if (ROOT / 'paper/revision_notes/NEW_4bi_notation.md').exists() else '$r_{\\rm cont}$'
     assert '隔离的相对权重不超过 ' + rc + ' 且启动时易感者多于 $S_{\\rm sw}$ 时' in d
