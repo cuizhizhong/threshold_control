@@ -30,7 +30,9 @@ def test_state_feedback_term_unified():
 def test_admissible_interval_defined_once_in_ch4():
     ch4 = text('paper/sections/04_joint_control.tex')
     ch5 = text('paper/sections/05_quadratic_cost.tex')
-    defn = '称 $[c_0S_c/S,c_0]$ 为状态 $S$ 上的允许区间'
+    # NEW-4bk 追加第 4 节（N65）：定义处写明是接触率的允许区间
+    bk4 = (ROOT / 'paper/revision_notes/NEW_4bk_ch5.md').exists() and '## 4 ' in text('paper/revision_notes/NEW_4bk_ch5.md')
+    defn = '称 $[c_0S_c/S,c_0]$ 为状态 $S$ 上' + ('接触率的允许区间，简称允许区间' if bk4 else '的允许区间')
     assert defn in ch4 and defn not in ch5
     # 定义出现在定理 thm:joint:representation 之后、第一次使用之前
     assert ch4.index(r'\end{theorem}') < ch4.index(defn)

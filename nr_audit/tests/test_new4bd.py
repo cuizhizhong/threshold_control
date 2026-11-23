@@ -14,6 +14,10 @@ AU13 = '## 13 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(enco
 AU14 = '## 14 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 # NEW-4au 追加第 15 节（N49）：S 的单调性统一在第 2.1、2.3 节说明，引理 2.2 的证明不再证 S 递减
 AU15 = '## 15 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+# NEW-4ai 第 39 节（N37）：A.3 的证明改为由首次积分化成标量自治方程
+AI39 = '## 39 ' in (ROOT / 'paper/revision_notes/NEW_4ai_ch3.md').read_text(encoding='utf-8')
+# NEW-4ai 第 40 节（N37）：A.5 合并三个求导，(iii) 的符号直接由 q_1>q_0 得到
+AI40 = '## 40 ' in (ROOT / 'paper/revision_notes/NEW_4ai_ch3.md').read_text(encoding='utf-8')
 
 
 def text(rel):
@@ -25,12 +29,14 @@ def test_appendix_wording():
     b = text('paper/appendices/B_control_cost.tex')
     for s in (
         '沿局部解分别积分 $S$ 与 $I$ 的线性方程',
-        '恢复常规控制后 $S$ 严格递减' if AU15 else '$S(v)-S(u)=\\int_u^v\\dot S(t)\\,dt<0$',
-        '又 $S(t_{\\rm end})<S_c$，故 $\\dot I(t_{\\rm end})<0$',
+        *(('代入 $\\dot S=-\\beta_1^0SI$，得自治方程', '又 $S_{\\rm end}<S_c$，故 $\\dot I(t_{\\rm end})<0$') if AI39 else
+          ('恢复常规控制后 $S$ 严格递减' if AU15 else '$S(v)-S(u)=\\int_u^v\\dot S(t)\\,dt<0$',
+           '又 $S(t_{\\rm end})<S_c$，故 $\\dot I(t_{\\rm end})<0$')),
         '固定 $S$ 对各参数求偏导，再在 $S=S^*$ 处取值',
-        '对式\\eqref{eq:cost:state}应用 Leibniz 公式',
-        '方括号严格为负',
-        '\\partial S_\\infty/\\partial\\eta=-[\\rho_1(1/S_\\infty-1/S_c)]^{-1}<0',
+        *(('$g$ 依次为 $\\frac1{S-\\bar S}$', '由 $q_1>q_0$（推论~\\ref{cor:s1:qc-structure}），方括号为负',
+           '同样得 $\\partial S_\\infty/\\partial\\eta<0$') if AI40 else
+          ('对式\\eqref{eq:cost:state}应用 Leibniz 公式', '方括号严格为负',
+           '\\partial S_\\infty/\\partial\\eta=-[\\rho_1(1/S_\\infty-1/S_c)]^{-1}<0')),
         # NEW-4bf（N60）改写的三句
         *(('结合 $q\\ge q_0$、$c\\le c_0$ 得', ('令 $c_c(S)=c(t(S))$，即得式' if '## 17 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
           else '令 $c_c=c\\circ t$，即得式'), '反之，设 $c_c$ 可测并满足式') if AU14 else

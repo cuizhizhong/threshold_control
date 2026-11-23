@@ -48,20 +48,16 @@ $I$ 绝对连续且 $I(\tau)=\eta$，故 $I$ 在 $[\tau,\tau']$ 上恒等于 $\e
 \subsection{退出后的动态}
 \label{sec:proof:post-dynamics}
 \begin{proof}[\normalfont\bfseries 定理~\ref{thm:s1:tend}的证明]
-(i) 恢复常规控制后 $S$ 严格递减（第~\ref{sec:model:equations}~节）。由 $S_c=\gamma/\beta_2^0$，$\dot I=\gamma I(S/S_c-1)$，而 $S(t_2)=S_c$，所以对一切 $t>t_2$ 有 $S<S_c$ 和 $\dot I<0$。任取 $t_a>t_2$，令 $\varepsilon=\gamma-\beta_2^0S(t_a)$。由 $S(t_a)<S_c$，$\varepsilon>0$；又 $S$ 递减，故 $t\ge t_a$ 时 $\dot I\le-\varepsilon I$，从而
-\[
-I(t)\le I(t_a)e^{-\varepsilon(t-t_a)},\qquad t\ge t_a.
-\]
-因此 $\lim_{t\to\infty}I(t)=0$，且 $\int_{t_a}^{\infty}I(t)\,dt<\infty$。$S$ 单调递减且有下界，极限 $S_\infty$ 存在，且 $S_\infty\le S(t_a)<S_c$。由 $S(t)=S(t_a)\exp[-\beta_1^0\int_{t_a}^tI(s)\,ds]$，得 $S_\infty=S(t_a)\exp[-\beta_1^0\int_{t_a}^{\infty}I(s)\,ds]>0$，故 $S_\infty\in(0,S_c)$。
-
-由常规控制下的首次积分\eqref{eq:model:first-integral}，以 $t_2$ 时的 $(S_c,\eta)$ 为初值，退出后有
+恢复常规控制后，由首次积分\eqref{eq:model:first-integral}，以 $(S_c,\eta)$ 为初值，得 $I(t)=I(S(t))$，其中
 \begin{equation}
-I(t)=\eta+\frac{\beta_2^0}{\beta_1^0}(S_c-S(t))+\rho_1\ln\frac{S(t)}{S_c}.
+I(S)=\eta+\frac{\beta_2^0}{\beta_1^0}(S_c-S)+\rho_1\ln\frac{S}{S_c}.
 \label{eq:s1:post-orbit}
 \end{equation}
-令 $t\to\infty$，并利用 $\beta_2^0/\beta_1^0=\rho_1/S_c$，得 $x=S_\infty/S_c$ 满足 $(-x)e^{-x}=-e^{-1-\eta/\rho_1}$。由 $0<x<1$，取 $W_0$ 分支，即得式\eqref{eq:s1:Sinfty}。
+代入 $\dot S=-\beta_1^0SI$，得自治方程 $\dot S=-\beta_1^0S\,I(S)$。由式\eqref{eq:model:beta12-baseline}，$I'(S)=\rho_1(1/S-1/S_c)$，故 $I(S)$ 在 $(0,S_c]$ 上严格增加；又 $\lim_{S\to0^+}I(S)=-\infty$，$I(S_c)=\eta>0$，所以 $I(S)$ 在 $(0,S_c)$ 内有唯一零点，记为 $S_\infty$，它也是自治方程在 $(0,S_c]$ 上的唯一平衡点。
 
-(ii) 由 (i)，$I$ 连续且从 $\eta>1$ 严格下降至零，故恰有一个 $t_{\rm end}>t_2$ 满足 $I(t_{\rm end})=1$；又 $S(t_{\rm end})<S_c$，故 $\dot I(t_{\rm end})<0$。在式\eqref{eq:s1:post-orbit}中令 $I=1$，同样得 $x=S_{\rm end}/S_c\in(0,1)$ 满足 $(-x)e^{-x}=-e^{-1-(\eta-1)/\rho_1}$，取 $W_0$ 分支即得式\eqref{eq:s1:Send}。最后，由 $\dot S=-\beta_1^0SI$，$t_{\rm end}-t_2=\frac1{\beta_1^0}\int_{S_{\rm end}}^{S_c}\frac{dS}{S\,I(S)}$，其中 $I(S)$ 由式\eqref{eq:s1:post-orbit}给出，即得式\eqref{eq:s1:tend}。
+(i) 在 $(S_\infty,S_c]$ 上 $I(S)>0$，故 $\dot S<0$。由 $S(t_2)=S_c$，$S$ 在 $(t_2,\infty)$ 上严格递减并收敛于 $S_\infty$；$I=I(S)$ 随之严格递减，且 $\lim_{t\to\infty}I(t)=I(S_\infty)=0$。令 $x=S_\infty/S_c\in(0,1)$，由 $\beta_2^0/\beta_1^0=\rho_1/S_c$，$I(S_\infty)=0$ 化为 $(-x)e^{-x}=-e^{-1-\eta/\rho_1}$，取 $W_0$ 分支即得式\eqref{eq:s1:Sinfty}。
+
+(ii) 由 (i)，$I$ 从 $\eta>1$ 严格递减至零，故恰有一个 $t_{\rm end}>t_2$ 满足 $I(t_{\rm end})=1$；又 $S_{\rm end}<S_c$，故 $\dot I(t_{\rm end})<0$。$S_{\rm end}$ 满足 $I(S_{\rm end})=1$，与 (i) 同理，只需把 $\eta$ 换成 $\eta-1$，即得式\eqref{eq:s1:Send}。将 $\dot S=-\beta_1^0S\,I(S)$ 分离变量，从 $S_c$ 积分到 $S_{\rm end}$，即得式\eqref{eq:s1:tend}。
 \end{proof}
 
 \subsection{启动状态的导数}
@@ -112,7 +108,7 @@ $\partial S^*/\partial\kappa=-(\partial F/\partial\kappa)/(\partial F/\partial S
 \subsection{阈值的取舍}
 \label{sec:proof:threshold-tradeoff}
 \begin{proof}[\normalfont\bfseries 命题~\ref{prop:threshold-tradeoff}的证明]
-利用引理~\ref{lem:s1:Sstar-sensitivity}中的 $\partial S^*/\partial\eta<0$，依次确定时间、成本与累计感染对阈值的导数符号。
+由引理~\ref{lem:s1:Sstar-sensitivity}，$\partial S^*/\partial\eta<0$。
 
 (i) 式\eqref{eq:s1:t1}的被积函数不含 $\eta$，$\eta$ 只通过下限 $S^*$ 进入。由 $I(S^*)=\eta$，
 \[
@@ -120,46 +116,36 @@ $\partial S^*/\partial\kappa=-(\partial F/\partial\kappa)/(\partial F/\partial S
 =-\frac1{\beta_1^0 S^*\eta}\frac{\partial S^*}{\partial\eta}>0.
 \]
 对式\eqref{eq:s1:qmax}求导，得
-$\partial q_1/\partial\eta=\gamma N[\beta c_0(S^*)^2]^{-1}\partial S^*/\partial\eta<0$。
-对式\eqref{eq:s1:t2}求导，得
-\[
-\frac{\partial\Delta t}{\partial\eta}
-=-\frac{\Delta t}{\eta}
-+\frac{N}{c_0\eta(S^*-\bar S)}\frac{\partial S^*}{\partial\eta}<0,
-\]
-其中两项都为负。
+$\partial q_1/\partial\eta=\gamma N[\beta c_0(S^*)^2]^{-1}\partial S^*/\partial\eta<0$。$\Delta t$ 的符号与 (ii) 一并证明。
 
-(ii) 仅隔离控制下 $(q_c(S)-q_0)/(1-q_0)=1-S_c/S$，$c=c_0$ 时接触项为零，且由式\eqref{eq:s1:S-analytic}，$dt=-N\,dS/[c_0\eta(S-\bar S)]$，故
+(ii) 由式\eqref{eq:s1:S-analytic}，$dt=-N\,dS/[c_0\eta(S-\bar S)]$。仅隔离控制下接触项为零，$(q_c(S)-q_0)/(1-q_0)=1-S_c/S$，故
 \begin{equation}
 J_q=\frac{N}{c_0\eta}\int_{S_c}^{S^*}\frac{1-S_c/S}{S-\bar S}\,dS,
 \qquad
 J=\frac{w_qN}{c_0\eta}\int_{S_c}^{S^*}\frac{(1-S_c/S)^2}{S-\bar S}\,dS.
 \label{eq:cost:state}
 \end{equation}
-被积函数不含 $\eta$ 且在区间内部为正。对式\eqref{eq:cost:state}应用 Leibniz 公式，得
-\begin{align*}
-\frac{\partial J_q}{\partial\eta}
-&=-\frac{J_q}{\eta}
-+\frac{N}{c_0\eta}\,\frac{1-S_c/S^*}{S^*-\bar S}\,\frac{\partial S^*}{\partial\eta},\\
-\frac{\partial J}{\partial\eta}
-&=-\frac{J}{\eta}
-+\frac{w_qN}{c_0\eta}\,\frac{(1-S_c/S^*)^2}{S^*-\bar S}\,\frac{\partial S^*}{\partial\eta}.
-\end{align*}
-由 $J_q,J>0$、$S^*>S_c>\bar S$ 与 $\partial S^*/\partial\eta<0$，每式的两项均严格为负。上述积分的闭式表达式见附录~\ref{app:cost}。
+上述积分的闭式表达式见附录~\ref{app:cost}。$\Delta t$、$J_q$、$J$ 都有 $\frac{N}{c_0\eta}\int_{S_c}^{S^*}g(S)\,dS$ 的形式，$g$ 依次为 $\frac1{S-\bar S}$、$\frac{1-S_c/S}{S-\bar S}$、$\frac{w_q(1-S_c/S)^2}{S-\bar S}$，都不含 $\eta$，且在 $(S_c,S^*]$ 上为正。求导得
+\[
+\frac{\partial}{\partial\eta}\left[\frac{N}{c_0\eta}\int_{S_c}^{S^*}g(S)\,dS\right]
+=-\frac{N}{c_0\eta^2}\int_{S_c}^{S^*}g(S)\,dS
++\frac{N}{c_0\eta}\,g(S^*)\frac{\partial S^*}{\partial\eta}<0,
+\]
+其中两项都为负。
 
-(iii) 对累计新增感染，把式\eqref{eq:s1:post-orbit}中 $I=1$ 的条件对 $\eta$ 求导得
+(iii) 对 $I(S_{\rm end})=1$（式\eqref{eq:s1:post-orbit}）关于 $\eta$ 求导，由 $I'(S)=\rho_1(1/S-1/S_c)$，得
 \[
 \frac{\partial S_{\rm end}}{\partial\eta}
 =-\frac1{\rho_1(1/S_{\rm end}-1/S_c)}<0.
 \]
-对式\eqref{eq:s1:cumulative}求导，
+由定理~\ref{thm:s1:qc-structure}的证明，$\beta+(1-\beta)q_c(S)=1-\bar S/S$，故 $\beta S^*/(S^*-\bar S)=\beta/[\beta+(1-\beta)q_1]$。对式\eqref{eq:s1:cumulative}求导，得
 \begin{equation}
 \frac{\partial\Itcum(t_{\rm end})}{\partial\eta}
-=\left[\frac{\beta S^*}{S^*-\bar S}-\frac{\beta}{\beta+q_0(1-\beta)}\right]\frac{\partial S^*}{\partial\eta}
--\frac{\beta}{\beta+q_0(1-\beta)}\frac{\partial S_{\rm end}}{\partial\eta}>0.
+=\left[\frac{\beta}{\beta+(1-\beta)q_1}-\frac{\beta}{\beta+(1-\beta)q_0}\right]\frac{\partial S^*}{\partial\eta}
+-\frac{\beta}{\beta+(1-\beta)q_0}\frac{\partial S_{\rm end}}{\partial\eta}.
 \label{eq:cumulative-eta}
 \end{equation}
-由 $\beta S_c/(S_c-\bar S)=\beta/[\beta+q_0(1-\beta)]$，方括号等于 $\beta[S^*/(S^*-\bar S)-S_c/(S_c-\bar S)]$。由 $\frac{d}{dS}\frac{S}{S-\bar S}=-\frac{\bar S}{(S-\bar S)^2}<0$ 及 $S^*>S_c$，方括号严格为负；再由 $\partial S^*/\partial\eta<0$ 与 $\partial S_{\rm end}/\partial\eta<0$，式\eqref{eq:cumulative-eta}右端的两项均严格为正。计算至无限时刻时，终点条件改为式\eqref{eq:s1:post-orbit}中 $I=0$。隐式微分给出 $\partial S_\infty/\partial\eta=-[\rho_1(1/S_\infty-1/S_c)]^{-1}<0$；把式\eqref{eq:cumulative-eta}中的 $S_{\rm end}$ 换成 $S_\infty$ 后，右端仍严格为正。
+由 $q_1>q_0$（推论~\ref{cor:s1:qc-structure}），方括号为负；又 $\partial S^*/\partial\eta<0$、$\partial S_{\rm end}/\partial\eta<0$，右端两项都为正。计算至无限时刻时，终点条件改为 $I(S_\infty)=0$，同样得 $\partial S_\infty/\partial\eta<0$，把式\eqref{eq:cumulative-eta}中的 $S_{\rm end}$ 换成 $S_\infty$ 即可。
 \end{proof}
 
 \Needspace{8\baselineskip}
