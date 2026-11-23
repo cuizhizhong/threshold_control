@@ -54,9 +54,14 @@ def test_ch4_statements_and_corollary_lead():
     thm = ch4[ch4.index(r'\label{thm:joint:comparison}'):]
     assert thm.startswith(r'\label{thm:joint:comparison}' + '\n设条件\\eqref{eq:model:trigger}成立')
     cor = ch4[ch4.index(r'\label{cor:joint:whole-epidemic}'):]
-    assert '$\\mathcal A(\\eta)$ 中两个控制的各量分别记上标 (1)、(2)' in cor
+    # 追加第 22 节：上标只标在控制上
+    au22 = '推论 4.4（陈述变化，作者决定）' in text('paper/revision_notes/NEW_4au_ch4.md')
+    assert ('$c_c^{(1)}$、$c_c^{(2)}$ 是 $\\mathcal A(\\eta)$ 中控制的状态反馈函数' if au22
+            else '$\\mathcal A(\\eta)$ 中两个控制的各量分别记上标 (1)、(2)') in cor
     assert '两个允许控制' not in ch4
     lead = '下面的推论说明这两段对各控制相同，整个疫情的差别就是阈值控制期的差别。'
     assert ch4.index(lead) < ch4.index(r'\label{cor:joint:whole-epidemic}')
-    # 章末凸组合一句写出表达式与依据
-    assert '$c_c=\\alpha c_0+(1-\\alpha)c_0S_c/S$' in ch4 and '凸组合' not in ch4
+    # 章末凸组合一句写出表达式；追加第 22 节：同时写明是接触率的凸组合
+    expr = '$c_c=\\alpha c_0+(1-\\alpha)c_0S_c/S$'
+    assert ('取两种单控制接触率的凸组合 ' + expr if au22 else expr) in ch4
+    assert ch4.count('凸组合') == (1 if au22 else 0)

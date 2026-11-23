@@ -47,7 +47,9 @@ def test_comparison_theorem_items():
     num = text('paper/sections/06_numerics.tex')
     # NEW-4ba（N55）把回指句的“与推论”改为“及推论”
     link = '及推论' if (ROOT / 'paper/revision_notes/NEW_4ba_ch6.md').exists() else '与推论'
-    assert r'\ref{thm:joint:comparison}(iii)' + link in num and r'\ref{thm:joint:comparison}(iv)' not in num
+    # NEW-4au 追加第 22 节（N49）：控制时长的排序由定理(i) 给出，引用不再限于 (iii)
+    item = '' if '推论 4.4（陈述变化，作者决定）' in text('paper/revision_notes/NEW_4au_ch4.md') else '(iii)'
+    assert r'\ref{thm:joint:comparison}' + item + link in num and r'\ref{thm:joint:comparison}(iv)' not in num
 
 
 def test_removed_rows_trace_to_results(scope):

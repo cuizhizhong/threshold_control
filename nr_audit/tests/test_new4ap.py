@@ -54,7 +54,10 @@ def test_chapter_structure():
     assert re.findall(r'\\subsection\{([^}]*)\}', ch5) == ['逐状态约化', '最优组合的结构', '阈值与权重的影响']
     ch4 = text('paper/sections/04_joint_control.tex')
     # 推论 cor:joint:whole-epidemic(ii) 在 A(η) 中陈述两端
-    assert '在 $\\mathcal A(\\eta)$ 中，仅隔离控制同时达到最短的控制时长' in ch4
+    # NEW-4au 追加第 22 节（N49）：控制时长部分由定理 thm:joint:comparison(i) 给出，推论(ii) 只写清零时间与总累计新增感染
+    au22 = '推论 4.4（陈述变化，作者决定）' in text('paper/revision_notes/NEW_4au_ch4.md')
+    ends = '仅隔离控制的清零时间最早、总累计新增感染最少' if au22 else '仅隔离控制同时达到最短的控制时长'
+    assert '在 $\\mathcal A(\\eta)$ 中，' + ends in ch4
     intro = text('paper/sections/01_introduction.tex')
     assert '第四，' not in intro and '（2）' not in intro
 

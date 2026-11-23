@@ -4,7 +4,7 @@
 
 \subsection{状态参数化}
 \label{sec:joint:state}
-阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡条件\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S$，易感者方程因而化为只含接触率的形式
+阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡条件\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S>0$，易感者方程因而化为只含接触率的形式
 \begin{equation}
 \dot S=-\frac{\eta}{N}\bigl[c_c(S)S-c_0\bar S\bigr],
 \label{eq:joint:Sdot}
@@ -51,20 +51,20 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 
 \subsection{时长与感染目标}
 \label{sec:joint:objectives}
-本小节比较不同控制组合的控制时长、阈值控制期的累计新增感染与新增隔离易感者人数。后两个人数都由控制时长决定，原因在于离开 $S$ 的人的去向。阈值控制期内 $S$ 共减少 $S^*-S_c$，离开 $S$ 的人或是未被追踪的新感染者，或是被追踪的接触者。维持 $I=\eta$ 要求前者以恒定速率 $\gamma\eta$ 进入 $I$，共 $\gamma\eta\Delta t$ 人，其余都是被追踪的接触者。由此可求以控制时长、清零时间或累计新增感染为目标的最优控制。
+本小节比较不同控制组合的控制时长、阈值控制期的累计新增感染与新增隔离易感者人数。后两个人数都由控制时长决定：维持 $I=\eta$ 时，未被追踪的新感染者以恒定速率 $\gamma\eta$ 进入 $I$，$S$ 的其余减少都来自被追踪的接触者。由此可求以控制时长、清零时间或累计新增感染为目标的最优控制。
 \begin{theorem}
 \label{thm:joint:comparison}
 设条件\eqref{eq:model:trigger}成立，$c_c$、$c_c^{(1)}$、$c_c^{(2)}$ 是 $\mathcal A(\eta)$ 中控制的状态反馈函数，则
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\roman{enumi})}
-\item 若 $c_c^{(1)}(S)\ge c_c^{(2)}(S)$ 几乎处处成立，则 $\Delta t[c_c^{(1)}]\le\Delta t[c_c^{(2)}]$；若还在正测度集合上 $c_c^{(1)}>c_c^{(2)}$，则不等式严格。特别地，
+\item 若 $c_c^{(1)}\ge c_c^{(2)}$，则 $\Delta t[c_c^{(1)}]\le\Delta t[c_c^{(2)}]$，等号成立当且仅当 $c_c^{(1)}=c_c^{(2)}$。特别地，
 \begin{equation}
 \frac{N}{c_0\eta}\ln\frac{S^*-\bar S}{S_c-\bar S}
 \le\Delta t[c_c]\le
 \frac{N(S^*-S_c)}{c_0\eta(S_c-\bar S)},
 \label{eq:joint:duration-bounds}
 \end{equation}
-左侧等号成立当且仅当 $c_c(S)=c_0$ 几乎处处（仅隔离控制），右侧等号成立当且仅当 $c_c(S)=c_0S_c/S$ 几乎处处（仅减少接触）；
+左、右等号成立当且仅当控制分别为仅隔离控制、仅减少接触；
 \item 沿 $c_c$ 对应的控制，阈值控制期的累计新增感染与新增隔离易感者人数分别满足
 \begin{align}
 \Itcum(t_2)-\Itcum(t_1)
@@ -78,41 +78,39 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) 式\eqref{eq:joint:duration}的被积函数分母为正，被积函数关于 $c_c(S)$ 严格递减，由此即得第一个结论。式\eqref{eq:joint:duration-bounds}的两界是 $c_c$ 分别取允许区间上下端时的控制时长，左界即式\eqref{eq:s1:t2}；等号成立当且仅当 $c_c$ 等于相应端点。
+(i) 式\eqref{eq:joint:duration}的被积函数分母为正，且关于 $c_c$ 严格递减，由此得第一个结论及其等号条件。由式\eqref{eq:joint:contact-range}，$c_c$ 介于 $c_0S_c/S$ 与 $c_0$ 之间，两端分别是仅减少接触与仅隔离控制。取 $c_c=c_0$ 得左界，即式\eqref{eq:s1:t2}；取 $c_c=c_0S_c/S$ 时被积函数为常数，得右界。
 
-(ii) 积分式\eqref{eq:joint:Sdot}，得
+(ii) 由式\eqref{eq:model:full}，离开 $S$ 的人或是未被追踪的新感染者，或是被追踪的接触者。由平衡条件，前者在阈值控制期内共 $\gamma\eta\Delta t$ 人，后者因而共 $S^*-S_c-\gamma\eta\Delta t$ 人，其中比例 $\beta$ 已感染、$1-\beta$ 未感染。于是
 \[
-S^*-S_c=\frac{\eta}{N}\int_{t_1}^{t_2}c(t)S(t)\,dt
--\frac{c_0\eta\bar S}{N}\Delta t.
+\Itcum(t_2)-\Itcum(t_1)=\gamma\eta\Delta t+\beta(S^*-S_c-\gamma\eta\Delta t),
 \]
-右端积分项乘以 $\beta$ 就是阈值控制期的累计新增感染，再用 $\beta c_0\bar S/N=\gamma(1-\beta)$ 即得式\eqref{eq:joint:cumulative}。离开 $S$ 的人不是新感染者就是被隔离的未感染者，所以 $S^*-S_c$ 等于二者之和，由此得式\eqref{eq:joint:quarantine}。
+整理即得式\eqref{eq:joint:cumulative}；未感染的部分就是式\eqref{eq:joint:quarantine}。
 
 (iii) 由 $0<\beta<1$，式\eqref{eq:joint:cumulative}与\eqref{eq:joint:quarantine}中 $\Delta t$ 的系数分别为正和负。
 \end{proof}
-被追踪的接触者中比例 $\beta$ 已被感染（进入 $I_q$），$1-\beta$ 未感染（进入 $S_q$），追踪隔离因而也把未感染者移出社区，加快 $S$ 的下降。控制时长越短，$S$ 的同一减少量中未被追踪的感染越少、被追踪的接触者越多，因而累计新增感染越少、被隔离的未感染者越多。定理~\ref{thm:joint:comparison}(iii) 的两个单调关系依赖于两点。一是各控制在同一状态 $(S^*,\eta)$ 进入、在 $(S_c,\eta)$ 退出，$S$ 的总减少量因而相同；二是隔离易感者不返回社区，这一减少量因而只分为新感染者与被隔离的未感染者。
+追踪隔离也把未感染的接触者移出社区，加快 $S$ 的下降。阈值控制期内离开 $S$ 的总人数 $S^*-S_c$ 对各控制相同，他们分别进入 $I$、$I_q$ 和 $S_q$。维持 $I=\eta$ 时，单位时间内进入 $I$ 的人数恒为 $\gamma\eta$，所以控制时长越短，进入 $I$ 的总人数越少，被追踪而进入 $I_q$ 或 $S_q$ 的越多。被追踪者中只有比例 $\beta$ 已感染，因此累计新增感染减少，被隔离的未感染者等量增加。这一关系以隔离易感者不返回社区为前提；若有回流，离开 $S$ 的总人数不再对各控制相同（第~\ref{sec:discussion:return}~节）。
 
 定理~\ref{thm:joint:comparison}只比较阈值控制期，而清零时间与总累计新增感染还包括启动前与退出后两段。下面的推论说明这两段对各控制相同，整个疫情的差别就是阈值控制期的差别。
-\Needspace{8\baselineskip}
 \begin{corollaryn}
 \label{cor:joint:whole-epidemic}
-设条件\eqref{eq:model:trigger}成立，$\mathcal A(\eta)$ 中两个控制的各量分别记上标 (1)、(2)，则
+设条件\eqref{eq:model:trigger}成立，$c_c^{(1)}$、$c_c^{(2)}$ 是 $\mathcal A(\eta)$ 中控制的状态反馈函数。把 $c_c$ 对应的清零时间与清零时的总累计新增感染记为 $t_{\rm end}[c_c]$、$\Itcum[c_c]$，则
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\roman{enumi})}
-\item 二者的清零时间与总累计新增感染满足
+\item 清零时间与总累计新增感染满足
 \begin{align}
-t_{\rm end}^{(1)}-t_{\rm end}^{(2)}
-&=\Delta t^{(1)}-\Delta t^{(2)},\label{eq:joint:whole-time}\\
-\Itcum^{(1)}\bigl(t_{\rm end}^{(1)}\bigr)-\Itcum^{(2)}\bigl(t_{\rm end}^{(2)}\bigr)
-&=\gamma\eta(1-\beta)\bigl(\Delta t^{(1)}-\Delta t^{(2)}\bigr),
+t_{\rm end}[c_c^{(1)}]-t_{\rm end}[c_c^{(2)}]
+&=\Delta t[c_c^{(1)}]-\Delta t[c_c^{(2)}],\label{eq:joint:whole-time}\\
+\Itcum[c_c^{(1)}]-\Itcum[c_c^{(2)}]
+&=\gamma\eta(1-\beta)\bigl(\Delta t[c_c^{(1)}]-\Delta t[c_c^{(2)}]\bigr),
 \label{eq:joint:whole-cumulative}
 \end{align}
 第二式对计算至无限时刻的累计新增感染同样成立；
-\item 在 $\mathcal A(\eta)$ 中，仅隔离控制同时达到最短的控制时长、最早的清零时间和最少的总累计新增感染；仅减少接触同时达到最长的控制时长、最晚的清零时间和最多的总累计新增感染。
+\item 在 $\mathcal A(\eta)$ 中，仅隔离控制的清零时间最早、总累计新增感染最少，仅减少接触的清零时间最晚、总累计新增感染最多，且达到这些最值的控制都是唯一的。
 \end{enumerate}
 \end{corollaryn}
 \begin{proof}
-(i) 由定义~\ref{def:model:threshold-strategy}，两个控制在 $t_1$ 之前都沿常规轨迹运行，并都在 $(S_c,\eta)$ 退出。常规控制下 $(S,I)$ 的方程是自治的，退出后的两条轨迹只差一个时间平移，所以启动前与退出后两段的时长和新增感染都相同。再由式\eqref{eq:joint:cumulative}即得。
+(i) 各控制的 $t_1$ 相同，退出后的动态只取决于共同的退出状态 $(S_c,\eta)$（定理~\ref{thm:s1:tend}），所以启动前与退出后两段的时长和新增感染都相同，再由式\eqref{eq:joint:cumulative}即得。
 
-(ii) 由定理~\ref{thm:joint:comparison}(i)，仅隔离控制的控制时长最短，仅减少接触的最长，再由 (i) 即得。
+(ii) 由定理~\ref{thm:joint:comparison}(i) 及其等号条件，再由 (i) 即得。
 \end{proof}
-因此，以控制时长、清零时间或累计新增感染为目标的最优控制都是仅隔离控制，由定理~\ref{thm:joint:comparison}(i) 的等号条件，它是唯一的。它的代价是被隔离的未感染者最多（式\eqref{eq:joint:quarantine}）；仅减少接触正相反，被隔离的未感染者最少，感染最多。两端之间的每个控制时长都能实现：对 $\alpha\in[0,1]$ 取 $c_c=\alpha c_0+(1-\alpha)c_0S_c/S$，式\eqref{eq:joint:duration}的被积函数在 $[0,1]\times[S_c,S^*]$ 上连续，所以 $\Delta t[c_c]$ 随 $\alpha$ 连续变化；由定理~\ref{thm:joint:comparison}(i)，它随 $\alpha$ 严格递减，因而取遍式\eqref{eq:joint:duration-bounds}两界之间的每个值。再由式\eqref{eq:joint:cumulative}与\eqref{eq:joint:quarantine}，累计新增感染与被隔离的未感染者之间的每一种取舍都有控制可以实现，第~\ref{sec:joint:cost}~节按干预成本在其中选择。
+因此，以控制时长、清零时间或累计新增感染为目标的最优控制都是仅隔离控制，代价是被隔离的未感染者最多（式\eqref{eq:joint:quarantine}）；仅减少接触正相反。两端之间的任一折中也能实现：取两种单控制接触率的凸组合 $c_c=\alpha c_0+(1-\alpha)c_0S_c/S$，$\alpha$ 由 $0$ 增到 $1$ 时，控制由仅减少接触过渡到仅隔离控制，$\Delta t$ 由式\eqref{eq:joint:duration-bounds}的右界连续减小到左界，累计新增感染随之减少，被隔离的未感染者随之增多。第~\ref{sec:joint:cost}~节按干预成本在 $\mathcal A(\eta)$ 中选择控制。

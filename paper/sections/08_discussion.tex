@@ -8,7 +8,7 @@
 
 本文的阈值策略对应已有最优策略中沿容量运行的阶段，在 $S$ 降至 $S_c$ 时退出，与 Miclo 等\cite{Miclo2022ICU}解除干预、Avram 等\cite{Avram2022}的最优反馈恢复常规传播的时刻相对应。仅隔离控制给出了这一阶段的显式形式：隔离比例在启动时跳升，此后随易感者减少严格递减（推论~\ref{cor:s1:qc-structure}），对应已有最优策略中的逐步放松。维持阈值只约束乘积 $c(1-q)$，两种干预仍有不同的组合方式，并通过改变社区易感者的减少速度产生上述取舍。
 
-Angulo 等\cite{Angulo2021}以最短时间进入无需进一步干预的安全区为目标，Balderrama 等\cite{Balderrama2024}以最终感染规模最小为目标。在本文的阈值策略内，$S$ 首次降到 $S_c$ 是此后可一直保持常规控制、且非隔离感染者人数不再超过阈值的最早时刻（命题~\ref{prop:model:threshold-rationale}(ii)）；各控制的启动时刻相同，因此前一目标对应控制时长最短。在无回流模型中，这两个目标由同一控制达到，即仅隔离控制（推论~\ref{cor:joint:whole-epidemic}）。
+Angulo 等\cite{Angulo2021}以最短时间进入无需进一步干预的安全区为目标，Balderrama 等\cite{Balderrama2024}以最终感染规模最小为目标。在本文的阈值策略内，$S$ 首次降到 $S_c$ 是此后可一直保持常规控制、且非隔离感染者人数不再超过阈值的最早时刻（命题~\ref{prop:model:threshold-rationale}(ii)）；各控制的启动时刻相同，因此前一目标对应控制时长最短。在无回流模型中，这两个目标由同一控制达到，即仅隔离控制（定理~\ref{thm:joint:comparison}、推论~\ref{cor:joint:whole-epidemic}）。
 
 \label{sec:discussion:return}
 正文的解析结果以隔离易感者在清零前不返回社区为前提：这一假设使 $S$ 在阈值控制期内严格下降，以 $S$ 参数化控制、感染与隔离人数的排序（定理~\ref{thm:joint:comparison}）以及退出后 $I$ 不再上升（定理~\ref{thm:s1:tend}）都依赖于此。在仅隔离控制下，从启动到清零，基准算例约一个月，与实际隔离期同一量级，西安全市情景约 $373$ d，已超过一年；启动时被隔离的未感染者须一直隔离到清零。退出时若一次性释放隔离易感者，社区传播会立即重新扩大（补充材料注记~\ref{rem:release-at-exit}）。

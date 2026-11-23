@@ -15,7 +15,9 @@ def test_ch6_wording():
         '比较三种控制时，成本权重取默认值',
         '积分时控制作为预先算出的时间函数输入',
         '的相图在 $(r,S)$ 网格上计算',
-        '与 $\\Delta S_q$ 的排序与定理~\\ref{thm:joint:comparison}(iii)及推论~\\ref{cor:joint:whole-epidemic}一致',
+        # NEW-4au 追加第 22 节（N49）：控制时长的排序由定理(i) 给出，引用不再限于 (iii)
+        '与 $\\Delta S_q$ 的排序与定理~\\ref{thm:joint:comparison}' + ('' if '推论 4.4（陈述变化，作者决定）' in text('paper/revision_notes/NEW_4au_ch4.md') else '(iii)')
+        + '及推论~\\ref{cor:joint:whole-epidemic}一致',
         '启动时的易感者人数 $S^*$ 大于 $S_{\\rm sw}$',
         '该段 $c=c_0$，$S$ 越大，下降越快',
         '接触率相对 $c_0$ 的最大降幅约为 $19.8\\%$',
