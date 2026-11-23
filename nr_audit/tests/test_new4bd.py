@@ -37,7 +37,9 @@ def test_appendix_wording():
           ('(i) 的另一方向要用到式', '几乎处处有 $q<1$ 与', '(i) 的另一方向。设 $c_c$ 可测') if AU13 else
           ('先由速度界建立时间控制与状态反馈函数的对应', '阈值控制期内几乎处处有 $q<1$ 和', '反过来，给定满足式')
           if BF else ('先由速度界建立时间与状态之间的可测对应', '因此在阈值控制期上几乎处处有 $q<1$', '再证 (i) 的反方向')),
-        '(iii) 取处处满足式\\eqref{eq:joint:contact-range}的代表',
+        # NEW-4au 追加第 19 节（N49）：定理 4.1(iii) 及其证明移入推论 cor:joint:start-exit
+        *(() if '## 19 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+          else ('(iii) 取处处满足式\\eqref{eq:joint:contact-range}的代表',)),
         '每个状态上的最小点集均为非空紧集',
         '$f(S,c_c(S))-m(S)\\ge0$',
         '$g_S$ 的分母一致远离零',

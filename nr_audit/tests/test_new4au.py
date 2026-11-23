@@ -37,6 +37,18 @@ def test_admissible_interval_defined_once_in_ch4():
     assert '允许区间（第~\\ref{sec:joint:state}~节）' in ch5
 
 
+def test_start_exit_corollary():
+    """追加第 19 节：定理 4.1(iii) 与启动时的间断合成推论 cor:joint:start-exit，紧接定理之后。"""
+    ch4 = text('paper/sections/04_joint_control.tex')
+    thm = ch4[ch4.index(r'\label{thm:joint:representation}'):ch4.index(r'\end{theorem}')]
+    assert thm.count(r'\item') == 2 and '连续' not in thm
+    cor = ch4[ch4.index(r'\label{cor:joint:start-exit}'):ch4.index(r'\end{corollaryn}')]
+    assert ch4.index(r'\end{theorem}') < ch4.index(r'\label{cor:joint:start-exit}') < ch4.index(r'\label{thm:joint:comparison}')
+    assert '至少有一个在 $t_1$ 处间断，二者都在 $t_2$ 处连续' in cor
+    assert 'q_1' not in cor                               # 单控制的上界不写进推论
+    assert 'thm:joint:representation}(iii)' not in current_text()
+
+
 def test_ch4_statements_and_corollary_lead():
     ch4 = text('paper/sections/04_joint_control.tex')
     thm = ch4[ch4.index(r'\label{thm:joint:comparison}'):]

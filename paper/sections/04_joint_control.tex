@@ -34,11 +34,20 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 \Delta t[c_c]&=\frac{N}{\eta}\int_{S_c}^{S^*}
 \frac{dS}{c_c(S)S-c_0\bar S},\label{eq:joint:duration}
 \end{align}
-式\eqref{eq:joint:time}唯一确定严格递减的 $S(t)$；
-\item 取处处满足式\eqref{eq:joint:contact-range}的代表后，$c$ 与 $q$ 在 $t_2$ 处的左极限分别为 $c_0$ 与 $q_0$；若 $c_c$ 连续，则 $c$ 与 $q$ 在 $(t_1,t_2)$ 上连续。
+式\eqref{eq:joint:time}唯一确定严格递减的 $S(t)$。
 \end{enumerate}
 \end{theorem}
-证明见附录~\ref{sec:proof:representation}。称 $[c_0S_c/S,c_0]$ 为状态 $S$ 上的允许区间（式\eqref{eq:joint:contact-range}）。取上端 $c_c\equiv c_0$ 是仅隔离控制，取下端 $c_c=c_0S_c/S$ 是仅减少接触，其余控制的接触率介于两者之间。允许区间随 $S$ 减小而收窄，在 $S_c$ 处缩为一点 $c_0$，所以任一控制都在退出时连续地恢复常规控制（定理~\ref{thm:joint:representation}(iii)）。启动时则至少一种措施跳变：由式\eqref{eq:joint:q}，$c(1-q)$ 在 $t_1$ 由 $c_0(1-q_0)$ 降到 $c_0(1-q_0)S_c/S^*$。$S$ 在启动时最大，允许区间最宽，所以两种措施的强度有共同的上界，且都由单控制在启动时达到：由式\eqref{eq:joint:q}，任一控制的隔离比例都不超过仅隔离控制启动时的 $q_1$（式\eqref{eq:s1:qmax}），接触率的降幅都不超过仅减少接触启动时的 $1-S_c/S^*$。
+证明见附录~\ref{sec:proof:representation}。
+\begin{corollaryn}
+\label{cor:joint:start-exit}
+设条件\eqref{eq:model:trigger}成立。对 $\mathcal A(\eta)$ 中的控制，取处处满足式\eqref{eq:joint:contact-range}与\eqref{eq:joint:q}的代表，则 $c$ 与 $q$ 至少有一个在 $t_1$ 处间断，二者都在 $t_2$ 处连续；若 $c_c$ 连续，则二者在 $(t_1,t_2)$ 上也连续。
+\end{corollaryn}
+\begin{proof}
+由定义~\ref{def:model:threshold-strategy}与式\eqref{eq:joint:q}，$c(1-q)$ 在 $t_1$ 处的左、右极限分别为 $c_0(1-q_0)$ 与 $c_0(1-q_0)S_c/S^*$。由 $S^*>S_c$，两者不等，所以 $c$ 与 $q$ 至少有一个在 $t_1$ 处间断。由式\eqref{eq:joint:contact-range}与 $\lim_{t\to t_2^{-}}S(t)=S_c$，$\lim_{t\to t_2^{-}}c(t)=c_0$，再由式\eqref{eq:joint:q}，$\lim_{t\to t_2^{-}}q(t)=q_0$，所以二者在 $t_2$ 处连续。$c_c$ 连续时，$c$ 与 $q$ 都是连续函数的复合。
+\end{proof}
+启动时的间断来自维持阈值的要求：常规控制下的有效再生数在 $t_1$ 为 $S^*/S_c>1$，必须立即降到 $1$。退出时 $S=S_c$，常规控制下的有效再生数恰为 $1$，两种措施因而连续地恢复到常规水平。
+
+称 $[c_0S_c/S,c_0]$ 为状态 $S$ 上的允许区间（式\eqref{eq:joint:contact-range}）。取上端 $c_c\equiv c_0$ 是仅隔离控制，取下端 $c_c=c_0S_c/S$ 是仅减少接触，其余控制的接触率介于两者之间。允许区间随 $S$ 减小而收窄，在 $S_c$ 处缩为一点 $c_0$。$S$ 在启动时最大，允许区间最宽，所以两种措施的强度有共同的上界，且都由单控制在启动时达到：由式\eqref{eq:joint:q}，任一控制的隔离比例都不超过仅隔离控制启动时的 $q_1$（式\eqref{eq:s1:qmax}），接触率的降幅都不超过仅减少接触启动时的 $1-S_c/S^*$。
 
 \subsection{时长与感染目标}
 \label{sec:joint:objectives}
@@ -83,6 +92,7 @@ S^*-S_c=\frac{\eta}{N}\int_{t_1}^{t_2}c(t)S(t)\,dt
 被追踪的接触者中比例 $\beta$ 已被感染（进入 $I_q$），$1-\beta$ 未感染（进入 $S_q$），追踪隔离因而也把未感染者移出社区，加快 $S$ 的下降。控制时长越短，$S$ 的同一减少量中未被追踪的感染越少、被追踪的接触者越多，因而累计新增感染越少、被隔离的未感染者越多。定理~\ref{thm:joint:comparison}(iii) 的两个单调关系依赖于两点。一是各控制在同一状态 $(S^*,\eta)$ 进入、在 $(S_c,\eta)$ 退出，$S$ 的总减少量因而相同；二是隔离易感者不返回社区，这一减少量因而只分为新感染者与被隔离的未感染者。
 
 定理~\ref{thm:joint:comparison}只比较阈值控制期，而清零时间与总累计新增感染还包括启动前与退出后两段。下面的推论说明这两段对各控制相同，整个疫情的差别就是阈值控制期的差别。
+\Needspace{8\baselineskip}
 \begin{corollaryn}
 \label{cor:joint:whole-epidemic}
 设条件\eqref{eq:model:trigger}成立，$\mathcal A(\eta)$ 中两个控制的各量分别记上标 (1)、(2)，则
