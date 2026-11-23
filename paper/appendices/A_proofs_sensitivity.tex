@@ -193,17 +193,11 @@ $c=c_0[S_c/S+x(1-S_c/S)]$，$x\in[0,1]$，并记
 H(S,x)=f\!\left(S,c_0\Bigl[\frac{S_c}{S}+x\Bigl(1-\frac{S_c}{S}\Bigr)\Bigr]\right),
 \quad m(S)=\min_{0\le x\le1}H(S,x).
 \]
-$H$ 在 $[S_c,S^*]\times[0,1]$ 上连续，所以 $m$ 连续，每个状态上的最小点集非空且紧，取其最小元素 $x_*(S)$。对 $0<a\le1$，
-\[
-\{S:x_*(S)<a\}
-=\bigcup_{\substack{a'\in\mathbb Q\\0\le a'<a}}
-\left\{S:\min_{0\le x\le a'}H(S,x)=m(S)\right\}.
-\]
-右端每个集合都是两个连续函数相等的点集，因而是闭集，故 $x_*$ 可测，相应的 $c_c^*$ 是可测的逐状态最小化选择。由定理~\ref{thm:joint:representation}，它对应一个允许控制，成本达到下界。
+$H$ 在 $[S_c,S^*]\times[0,1]$ 上连续，所以 $m$ 连续，最小点的极限仍是最小点。每个状态上的最小点集非空且紧，其最小元素 $x_*(S)$ 因而关于 $S$ 下半连续，故可测。由定理~\ref{thm:joint:representation}，相应的 $c_c^*$ 对应一个允许控制，成本达到下界。
 
 (ii) 任一允许控制都有 $f(S,c_c(S))\ge m(S)$，所以 $J[c_c]=J_{\min}$ 当且仅当等号对几乎所有 $S$ 成立。
-
-(iii) 固定 $S$，对 $f$ 关于 $c$ 求导并乘以正数
+\end{proof}
+计算逐状态最小点时，固定 $S$，对 $f$ 关于 $c$ 求导并乘以正数
 $c^3(cS-c_0\bar S)^2/S$，驻点方程化为
 \begin{equation}
 \begin{split}
@@ -216,12 +210,11 @@ $c^3(cS-c_0\bar S)^2/S$，驻点方程化为
 \label{eq:joint:stationary}
 \end{equation}
 这是首项系数为 $w_c/c_0^2$ 的五次多项式，至多有五个实根。
-\end{proof}
 
 \subsection{退出附近的控制组合}
 \label{sec:proof:terminal-allocation}
 \begin{proof}[\normalfont\bfseries 命题~\ref{prop:joint:terminal-allocation}的证明]
-(i) 令 $\epsilon=1-S_c/S\in(0,1)$，把允许接触率写为
+令 $\epsilon=1-S_c/S\in(0,1)$，把允许接触率写为
 $c=c_0(1-\epsilon x)$、$0\le x\le1$，则
 \[
 \frac{q_c-q_0}{1-q_0}=\frac{\epsilon(1-x)}{1-\epsilon x},\qquad
@@ -233,9 +226,7 @@ $c=c_0(1-\epsilon x)$、$0\le x\le1$，则
 \[
 g(x)=\frac{w_cx^2+w_q(1-x)^2}{c_0(S_c-\bar S)},
 \]
-$g_S$ 的分母不小于 $c_0(S_c-\bar S)>0$，所以 $S\to S_c^{+}$ 时 $g_S$ 在 $[0,1]$ 上一致收敛于 $g$。$g$ 严格凸，唯一最小点为 $x^*=w_q/(w_c+w_q)$，因此 $g_S$ 的全部最小点一致趋于 $x^*$：否则有 $S_n\to S_c^{+}$ 与 $g_{S_n}$ 的最小点 $x_n\to\bar x\ne x^*$，由 $g_{S_n}(x_n)\le g_{S_n}(x^*)$ 取极限得 $g(\bar x)\le g(x^*)$，矛盾。于是存在 $\delta>0$，使 $S_c<S<S_c+\delta$ 时最小点都在 $(0,1)$ 内，即得式\eqref{eq:joint:terminal-interior}。式\eqref{eq:joint:terminal-ratio}中的两个比值分别等于 $x$ 与 $(1-x)/(1-\epsilon x)$，令 $S\to S_c^{+}$ 即得。
-
-(ii) 在 $(S_c,\min\{S_c+\delta,S^*\})$ 上，两种单控制分别对应 $x=0$ 与 $x=1$，被积函数严格大于最小值；在其余状态上不小于最小值。所以两种单控制的成本都严格大于最小成本。
+$g_S$ 的分母不小于 $c_0(S_c-\bar S)>0$，所以 $S\to S_c^{+}$ 时 $g_S$ 在 $[0,1]$ 上一致收敛于 $g$。$g$ 严格凸，唯一最小点为 $x^*=w_q/(w_c+w_q)$，因此 $g_S$ 的全部最小点一致趋于 $x^*$：否则有 $S_n\to S_c^{+}$ 与 $g_{S_n}$ 的最小点 $x_n\to\bar x\ne x^*$，由 $g_{S_n}(x_n)\le g_{S_n}(x^*)$ 取极限得 $g(\bar x)\le g(x^*)$，矛盾。式\eqref{eq:joint:terminal-ratio}中的两个比值分别等于 $x$ 与 $(1-x)/(1-\epsilon x)$，令 $S\to S_c^{+}$ 即得。
 \end{proof}
 
 \subsection{连续结构}
@@ -326,13 +317,13 @@ A(p_2)+r_2B(p_2)&\le A(p_1)+r_2B(p_1).
 \]
 两式相加得 $B(p_2)\le B(p_1)$。若 $p_2>p_1$，则 $A(p_2)<A(p_1)$，与 $p_1$ 在 $r_1$ 下最优矛盾，故 $p_2\le p_1$。固定 $S$ 时 $c$ 与 $q$ 都随 $p$ 严格递增，所以两者的最优取值随 $r$ 不增。
 
-由定理~\ref{thm:joint:comparison}，控制时长与阈值控制期累计新增感染随之不减，新增隔离易感者人数不增。对任一允许控制，$J/w_c$ 是 $r$ 的不减仿射函数，斜率为 $\int_{t_1}^{t_2}u_q^2\,dt$；$J_{\min}/w_c$ 是这族函数的下确界，因而凹且不减。
-
 (ii) 由式\eqref{eq:proof:cost-E}，$G_{p\zeta}=E_\zeta/(p-b)^2<0$。设 $\zeta_1<\zeta_2$，任取 $\zeta_i$ 下的最小点 $p_i$，$i=1,2$。反设 $p_2<p_1$。由 $1\le p_2<p_1\le\zeta_1<\zeta_2$，$p_1$、$p_2$ 均属于两个状态的允许区间。由最优性，
 \[
 [G(p_1;\zeta_2)-G(p_2;\zeta_2)]-[G(p_1;\zeta_1)-G(p_2;\zeta_1)]\ge0,
 \]
 而左侧等于 $\int_{\zeta_1}^{\zeta_2}\int_{p_2}^{p_1}G_{p\zeta}\,dp\,d\zeta<0$，矛盾。所以最优的 $p$ 随 $\zeta$ 不减，由 $q=1-(1-q_0)/p$，隔离比例随 $S$ 不减，即随时间不增。
+
+(iii) 由 (i) 与定理~\ref{thm:joint:comparison}，控制时长与阈值控制期累计新增感染随 $r$ 不减，新增隔离易感者人数不增。对任一允许控制，$J/w_c$ 是 $r$ 的不减仿射函数，斜率为 $\int_{t_1}^{t_2}u_q^2\,dt$；$J_{\min}/w_c$ 是这族函数的下确界，因而凹且不减。仅隔离控制的 $J[c_0]/w_c$ 与 $r$ 成正比，由 $0\le J_{\min}\le J[c_0]$，$\lim_{r\to0^{+}}J_{\min}/w_c=0$，再由凹性，$J_{\min}/J[c_0]$ 随 $r$ 不增。
 \end{proof}
 
 \Needspace{12\baselineskip}

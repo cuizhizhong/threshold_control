@@ -7,6 +7,9 @@ ROOT = SRC.ROOT
 # NEW-4au 追加第 16 节（N49）：第 4、5 章、附录 A.6–A.10 与补充权重结构一节的证明精简
 AU16 = '## 16 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 AU16_GONE = {'可以在共同经过的状态上取相同的'}
+# NEW-4bk（N65）：第 5 章再审，“有没有仅隔离段”一段重写，S=S_sw 处一阶比较一句删去
+BK = (ROOT / 'paper/revision_notes/NEW_4bk_ch5.md').exists()
+BK_GONE = {'启动时的易感者人数 $S^*$ 是否大于 $S_{\\rm sw}$', '由式\\eqref{eq:model:Sc}与\\eqref{eq:joint:ssw}', '一阶比较不能判定 $c_0$ 是否局部最优'}
 
 
 def text(rel):
@@ -33,7 +36,7 @@ def test_ch5_wording():
         '一阶比较不能判定 $c_0$ 是否局部最优',
         '随权重与随时间的单调性对任意正权重都成立',
     ):
-        assert s in ch5 or (AU16 and s in AU16_GONE), s
+        assert s in ch5 or (AU16 and s in AU16_GONE) or (BK and s in BK_GONE), s
     for gone in ('累计预算', 'sec:dom:limits', '高阶小量', '兼容', '阈值只通过系数', '启动状态是否高于',
                  '退出附近的组合则由权重直接决定',
                  '成本单峰', '不作分类', '不需要单峰性', '不依赖 $r\\le r_{\\rm cont}$ 的部分'):

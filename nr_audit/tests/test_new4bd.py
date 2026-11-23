@@ -44,7 +44,8 @@ def test_appendix_wording():
         '$f(S,c_c(S))-m(S)\\ge0$',
         '$g_S$ 的分母一致远离零',
         '由 $g_{S_n}(x_n)\\le g_{S_n}(x^*)$ 及一致收敛',
-        '$(S_c,\\min\\{S_c+\\delta,S^*\\})$',
+        # NEW-4bk（N65）：命题 5.4(ii) 并入命题 5.3(iii)，A.8 的严格成本差随之删去
+        *(() if (ROOT / 'paper/revision_notes/NEW_4bk_ch5.md').exists() else ('$(S_c,\\min\\{S_c+\\delta,S^*\\})$',)),
         '在 $\\zeta=\\zeta_{\\rm sw}$ 时为零',
         '$p^4-16(2p-3)=(p-2)^2(p^2+4p+12)\\ge0$',
         'E_\\zeta(1,1)=-2(1-b)<0',
