@@ -182,7 +182,7 @@ c(1-q)S=\frac{\gamma N}{\beta}=c_0(1-q_0)S_c,
 
 反之，设 $c_c$ 可测并满足式\eqref{eq:joint:contact-range}，以式\eqref{eq:joint:time}定义 $S(t)$。它与它的反函数同样都是 Lipschitz 函数，并满足式\eqref{eq:joint:Sdot}。在 $[t_1,t_2]$ 上取 $c=c_c(S)$、$q=q_c(S)$，其余时刻取 $(c_0,q_0)$，则这个 $S$ 与 $I\equiv\eta$ 满足模型。由命题~\ref{prop:model:positive}的唯一性，这就是该控制下的解，所以该控制属于 $\mathcal A(\eta)$。由 (ii)，两个方向互逆。
 
-(iii) 取处处满足式\eqref{eq:joint:contact-range}的代表。由 $c_0S_c/S\le c\le c_0$ 与 $t\to t_2^{-}$ 时 $S(t)\to S_c$，得 $c\to c_0$，再由式\eqref{eq:joint:q}得 $q\to q_0$。$c_c$ 连续时，$c$ 与 $q$ 都是连续函数的复合。
+(iii) 取处处满足式\eqref{eq:joint:contact-range}的代表。由 $c_0S_c/S(t)\le c(t)\le c_0$ 与 $\lim_{t\to t_2^{-}}S(t)=S_c$，得 $\lim_{t\to t_2^{-}}c(t)=c_0$，再由式\eqref{eq:joint:q}得 $\lim_{t\to t_2^{-}}q(t)=q_0$。$c_c$ 连续时，$c$ 与 $q$ 都是连续函数的复合。
 \end{proof}
 
 \Needspace{8\baselineskip}
