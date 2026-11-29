@@ -94,7 +94,7 @@ def test_new_readings_match_tables(w3):
     X = PR.XIAN
     Sc = X.gamma * X.N / (X.beta * X.c0 * (1 - X.q0))
     assert f'{X.beta * (X.S0 - Sc) / 1e6:.2f}' == '1.53' and r'\approx1.53\times10^6' in xt
-    assert f'{(1 - X.beta) / X.beta:.1f}' == '5.7' and r'(1-\beta)/\beta\approx5.7' in xt
+    assert f'{(1 - X.beta) / X.beta:.1f}' == '5.7' and r'\frac{1-\beta}{\beta}\approx5.7' in xt
     assert f'{X.N / Sc:.2f}' == '4.43' and f"{w3['start']['z_star']:.2f}" == '4.40'
 
 

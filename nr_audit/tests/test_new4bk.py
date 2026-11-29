@@ -18,7 +18,8 @@ def stmt(ch5, label):
 
 def test_ch5_statements():
     ch5 = text('paper/sections/05_quadratic_cost.tex')
-    assert stmt(ch5, 'thm:joint:cost-minimum').count('\\item') == 2
+    merged = '## 5 ' in text('paper/revision_notes/NEW_4bm_proofs.md')   # NEW-4bm 追加：定理 5.1 两条合一
+    assert stmt(ch5, 'thm:joint:cost-minimum').count('\\item') == (0 if merged else 2)
     cs = stmt(ch5, 'thm:joint:cost-structure')
     assert '成本最优控制唯一' in cs and '几乎处处' not in cs
     gs = stmt(ch5, 'prop:joint:global-structure')
@@ -37,6 +38,8 @@ def test_term_and_sync():
     assert all('逐状态最小化选择' not in text(f) for f in files)
     assert '（命题~\\ref{prop:joint:weight-monotone}(iii)）' in text('paper/sections/06_numerics.tex')
     a = text('paper/appendices/A_proofs_sensitivity.tex')
+    if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists():   # NEW-4bm（N67）：定理 4.1、5.1 的证明移到正文
+        a += text('paper/sections/04_joint_control.tex') + text('paper/sections/05_quadratic_cost.tex')
     assert '下半连续' in a and '\\lim_{r\\to0^{+}}J_{\\min}/w_c=0' in a and 'terminal-interior' not in a
 
 

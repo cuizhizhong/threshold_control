@@ -1,0 +1,55 @@
+{
+ "generated": "2026-11-24T09:40:08",
+ "git_head": "5708800ca3217cc51865be90a2af89c3a692404a",
+ "script": "nr_audit/plot_new4bn_fig7.py",
+ "authorization": "作者 2026-11-24 要求：图 7 改成与图 5 相同的画法（paper/revision_notes/NEW_4bn_fig5.md）",
+ "reuses": "plot_new4bj_figures.fig7 的数据、版面与样式",
+ "inputs_sha256": {
+  "nr_audit/results/new4w/xian_theta001.json": "f8d2e752d6e0eb42d6043aee361ed908b901d8be0bd7a3ae5ab7dc24861786c1",
+  "nr_audit/results/new4w/xian_phase.npz": "f161d67afe24cc972f9b4bd5d9224eca6bda3bc76287bee458ef9ddc2f9eedfb",
+  "nr_audit/results/new4ap_fig8_profiles.npz": "24c2c4350794bb1383d7f7de1b25f230db689149518d59f21207a175d7101e94"
+ },
+ "representative_r": [
+  1.0,
+  2.0,
+  2.63,
+  4.0,
+  10.0
+ ],
+ "superseded": {
+  "path": "paper/figures/new4bj/Main8.pdf",
+  "sha256": "726ea24cfcb2d96082c933ae58f3d79357829c4aaa618a7d0894a11b28368ee7"
+ },
+ "output": {
+  "pdf": "paper/figures/new4bn/Main8.pdf",
+  "sha256": "0efe2990c5be91c1f6ae5186bd472496dd5278d25192983c5d18af4a8a1bdf14",
+  "size_mm": [
+   159.79700916666667,
+   96.0
+  ],
+  "fonts": [
+   "BIWFUN+TimesNewRomanPSMT",
+   "CZRBLR+STIXGeneral-Regular",
+   "FTXWZA+STIXGeneral-Italic"
+  ],
+  "text_sizes_pt": {
+   "8.5": 11,
+   "10": 9,
+   "9": 10
+  }
+ },
+ "checks_equal_new4bj": true,
+ "profiles_equal_new4ap": true,
+ "changes": [
+  "(a) 刻度 1、2、4、8、16",
+  "(a) 不画各权重的水平虚线",
+  "(a) 先定坐标轴再标等高线",
+  "(b)(c) 纵轴写出自变量 S，星号用数学星号"
+ ],
+ "scientific_activity": {
+  "ode_solves": 0,
+  "phase_background_solves": 0,
+  "fits": 0,
+  "note": "五条剖面按原入口逐状态重求并与 NEW-4ap 存档逐点相同；相图背景只读"
+ }
+}

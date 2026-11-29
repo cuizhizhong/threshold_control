@@ -1,8 +1,8 @@
 \section{成本最优控制}
 \label{sec:joint:cost}
-第~\ref{sec:joint:objectives}~节各目标的最优控制，接触率都取允许区间（第~\ref{sec:joint:state}~节）的上端 $c_0$。二次干预强度成本 $J$（式\eqref{eq:cost:J}）同时计入两种干预的强度，最优控制不再总取端点。本节先把最小化 $J$ 约化为逐状态问题，再给出最优组合的结构，然后讨论它随阈值与成本权重的变化。
+第~\ref{sec:joint:objectives}~节各目标的最优控制，接触率都取允许区间（第~\ref{sec:joint:state}~节）的上端 $c_0$。二次干预强度成本 $J$（式\eqref{eq:cost:J}）同时计入两种干预的强度，最优控制不再总取端点。本节先把最小化 $J$ 化为每个状态上的最小化问题，再给出最优组合的结构，然后讨论它随阈值与成本权重的变化。
 
-\subsection{逐状态约化}
+\subsection{逐状态最小化}
 与控制时长一样，$J$ 可以写成对 $S$ 的积分。由式\eqref{eq:joint:q}与\eqref{eq:joint:time}，
 \begin{equation}
 J[c_c]=\frac{N}{\eta}\int_{S_c}^{S^*}f(S,c_c(S))\,dS,
@@ -11,29 +11,57 @@ J[c_c]=\frac{N}{\eta}\int_{S_c}^{S^*}f(S,c_c(S))\,dS,
 其中
 \begin{equation}
 f(S,c)=
-\frac{w_c(1-c/c_0)^2+w_q\left(1-\dfrac{c_0S_c}{cS}\right)^2}
+\frac{w_c\left(1-\frac{c}{c_0}\right)^2+w_q\left(1-\frac{c_0S_c}{cS}\right)^2}
 {cS-c_0\bar S}.
 \label{eq:joint:cost-integrand}
 \end{equation}
-被积项 $(N/\eta)f(S,c)$ 是单位时间的成本除以 $S$ 的下降速率（式\eqref{eq:joint:Sdot}），即 $S$ 每减少一人所付的成本。分子是两种归一化强度 $(c_0-c)/c_0$ 与 $(q-q_0)/(1-q_0)=1-c_0S_c/(cS)$ 的平方加权和。
+被积项 $(N/\eta)f(S,c)$ 是单位时间的成本除以 $S$ 的下降速率（式\eqref{eq:joint:Sdot}），即 $S$ 每减少一人所付的成本。分子是两种归一化强度的平方加权和。减少接触的归一化强度为 $\frac{c_0-c}{c_0}$，加强隔离的归一化强度为
+\[
+\frac{q-q_0}{1-q_0}=1-\frac{c_0S_c}{cS}.
+\]
 
 对每个 $S$，记 $c_c^*(S)$ 为 $f(S,\cdot)$ 在允许区间上的一个最小点，相应的隔离比例记为 $q_c^*(S)$（式\eqref{eq:joint:q}）。
 \begin{theorem}
 \label{thm:joint:cost-minimum}
-设条件\eqref{eq:model:trigger}成立，则在 $\mathcal A(\eta)$ 中：
-\begin{enumerate}
-\renewcommand{\labelenumi}{(\roman{enumi})}
-\item 二次干预强度成本的最小值可以达到，且
+设条件\eqref{eq:model:trigger}成立，则 $J$ 在 $\mathcal A(\eta)$ 中的最小值可以达到，且
 \begin{equation}
 \min_{c_c}J[c_c]
 =\frac{N}{\eta}\int_{S_c}^{S^*}
-\min_{c_0S_c/S\le c\le c_0}f(S,c)\,dS;
+\min_{\frac{c_0S_c}{S}\le c\le c_0}f(S,c)\,dS.
 \label{eq:joint:minimum-cost}
 \end{equation}
-\item 允许控制 $c_c$ 使 $J$ 达到最小值，当且仅当对几乎所有 $S$，$c_c(S)$ 是 $f(S,\cdot)$ 在允许区间上的最小点。
-\end{enumerate}
+允许控制 $c_c$ 达到这一最小值，当且仅当对几乎所有 $S$，$c_c(S)$ 是 $f(S,\cdot)$ 在允许区间上的最小点。
 \end{theorem}
-证明见附录~\ref{sec:proof:cost-minimum}。约化成立的原因是，在 $S$ 坐标下，积分区间 $[S_c,S^*]$ 对所有控制相同，允许区间只依赖于当前状态，因此各状态上的选择互不影响。每个状态上的最小点是区间端点或驻点，驻点方程可化为 $c$ 的五次多项式方程（附录式\eqref{eq:joint:stationary}），逐一比较即可，不需要 $f(S,\cdot)$ 凸或单峰。时间轨迹再由式\eqref{eq:joint:time}积分得到。两种单控制的成本有闭式表达式（附录~\ref{app:cost}）。
+\begin{proof}
+对任意 $S\in[S_c,S^*]$ 与 $c\in[\frac{c_0S_c}{S},c_0]$，有 $cS-c_0\bar S\ge c_0(S_c-\bar S)>0$，所以 $f$ 的分母恒为正。令 $c=c_0[S_c/S+x(1-S_c/S)]$，$x\in[0,1]$，并记
+\[
+H(S,x)=f\!\left(S,c_0\Bigl[\frac{S_c}{S}+x\Bigl(1-\frac{S_c}{S}\Bigr)\Bigr]\right),
+\quad m(S)=\min_{0\le x\le1}H(S,x),
+\]
+则 $H$ 在 $[S_c,S^*]\times[0,1]$ 上连续，$m$ 因而连续。
+
+任一允许控制满足 $f(S,c_c(S))\ge m(S)$，其成本不小于式\eqref{eq:joint:minimum-cost}右端。取 $x_*(S)$ 为 $H(S,\cdot)$ 的最小点中最小的一个。由 $H$ 与 $m$ 连续，最小点的极限仍是最小点，所以 $x_*$ 下半连续，从而可测。由定理~\ref{thm:joint:representation}，以 $x_*$ 对应的接触率为状态反馈函数得到一个允许控制，其成本等于式\eqref{eq:joint:minimum-cost}右端。
+
+由此，允许控制 $c_c$ 的成本与最小值之差为
+\[
+\frac{N}{\eta}\int_{S_c}^{S^*}\bigl[f(S,c_c(S))-m(S)\bigr]\,dS.
+\]
+被积函数非负，所以差为零当且仅当 $f(S,c_c(S))=m(S)$ 对几乎所有 $S$ 成立。
+\end{proof}
+由定理~\ref{thm:joint:cost-minimum}，求成本最优控制只需对每个 $S$ 求 $f(S,\cdot)$ 在允许区间上的最小点。这是因为以 $S$ 代替时间后，积分区间 $[S_c,S^*]$ 对所有控制相同，允许区间只依赖于当前的 $S$，各状态上的选择互不影响。时间轨迹再由式\eqref{eq:joint:time}积分得到。
+
+固定 $S$，对 $f$ 关于 $c$ 求导并乘以正数 $\frac{c^3(cS-c_0\bar S)^2}{S}$，得
+\begin{equation}
+\begin{split}
+\Phi(S,c)={}&w_c\frac{c^3}{c_0^2}(c-c_0)
+\left(c+c_0-\frac{2c_0\bar S}{S}\right)\\
+&+w_q\left(c-\frac{c_0S_c}{S}\right)
+\left(-c^2+\frac{3c_0S_c}{S}c-
+\frac{2c_0^2\bar S S_c}{S^2}\right).
+\end{split}
+\label{eq:joint:stationary}
+\end{equation}
+$\Phi(S,\cdot)$ 与 $\partial f/\partial c$ 同号，是 $c$ 的五次多项式，至多有五个实根。最小点是允许区间的端点或其中一个根，逐一比较即可，不需要 $f(S,\cdot)$ 凸或单峰。
 
 \subsection{最优组合的结构}
 \label{sec:joint:cost-structure}
@@ -54,8 +82,8 @@ $b$ 是常规控制下非隔离感染者与易感者的一次接触未被追踪�
 设条件\eqref{eq:model:trigger}成立，$0<r\le r_*$，则
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\roman{enumi})}
-\item 对每个 $S>S_c$，$f(S,\cdot)$ 在 $[c_0S_c/S,c_0]$ 上有唯一最小点 $c_c^*(S)$，$c_c^*$ 在 $(S_c,\infty)$ 上连续，且在 $S_c$ 处的右极限为 $c_0$；
-\item $S\ge S_{\rm sw}$ 时 $c_c^*(S)=c_0$，$S_c<S<S_{\rm sw}$ 时 $c_0S_c/S<c_c^*(S)<c_0$；
+\item 对每个 $S>S_c$，$f(S,\cdot)$ 在 $[\frac{c_0S_c}{S},c_0]$ 上有唯一最小点 $c_c^*(S)$，$c_c^*$ 在 $(S_c,\infty)$ 上连续，且在 $S_c$ 处的右极限为 $c_0$；
+\item $S\ge S_{\rm sw}$ 时 $c_c^*(S)=c_0$，$S_c<S<S_{\rm sw}$ 时 $\frac{c_0S_c}{S}<c_c^*(S)<c_0$；
 \item 成本最优控制唯一，其状态反馈函数为 $c_c^*$。$S^*>S_{\rm sw}$ 时先仅隔离，在 $S_{\rm sw}$ 处连续地转为两种措施并用；$S^*\le S_{\rm sw}$ 时阈值控制期内部两种措施并用。
 \end{enumerate}
 \end{theorem}
@@ -71,29 +99,25 @@ $b$ 是常规控制下非隔离感染者与易感者的一次接触未被追踪�
 设条件\eqref{eq:model:trigger}成立，$w_c,w_q>0$，则
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\roman{enumi})}
-\item 对每个 $S\in(S_c,S^*]$，仅减少接触的取值 $c=c_0S_c/S$ 不是 $f(S,\cdot)$ 在允许区间 $[c_0S_c/S,c_0]$ 上的局部最小点；
+\item 对每个 $S\in(S_c,S^*]$，仅减少接触的取值 $c=\frac{c_0S_c}{S}$ 不是 $f(S,\cdot)$ 在允许区间 $[\frac{c_0S_c}{S},c_0]$ 上的局部最小点；
 \item 对 $S\in(S_c,S^*]$，仅隔离控制的取值 $c=c_0$ 在 $S>S_{\rm sw}$ 时是严格局部最小点，在 $S<S_{\rm sw}$ 时不是局部最小点；
-\item 因此，任一成本最优控制满足 $q_c^*(S)>q_0$，在 $S<S_{\rm sw}$ 时还满足 $c_0S_c/S<c_c^*(S)<c_0$，即两种措施同时强于常规水平；它的成本严格小于两种单控制的成本。
+\item 因此，任一成本最优控制的状态反馈函数 $c_c^*$ 与 $q_c^*$ 满足 $q_c^*(S)>q_0$，在 $S<S_{\rm sw}$ 时还满足 $\frac{c_0S_c}{S}<c_c^*(S)<c_0$，即两种措施同时强于常规水平；它的成本严格小于两种单控制的成本。
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(i)(ii) 记 $n(c)=w_c(1-c/c_0)^2+w_q(1-c_0S_c/(cS))^2$。$f$ 关于 $c$ 的导数与
+(i)(ii) $\partial f/\partial c$ 与式\eqref{eq:joint:stationary}的 $\Phi$ 同号。在左端点，$\Phi$ 的第二项为零，
 \[
-n'(c)(cS-c_0\bar S)-S n(c)
+\Phi\!\left(S,\frac{c_0S_c}{S}\right)
+=-\frac{w_cc_0^3S_c^3}{S^5}(S-S_c)(S+S_c-2\bar S)<0,
 \]
-同号。在左端点 $c=c_0S_c/S$，该量为
+故左端点不是局部最小点，得 (i)。在右端点，$\Phi$ 的第一项为零，
 \[
--2w_c\left(1-\frac{S_c}{S}\right)(S_c-\bar S)
--Sw_c\left(1-\frac{S_c}{S}\right)^2<0,
-\]
-故左端点不是局部最小点，得 (i)。在右端点 $c=c_0$，该量为
-\[
--\frac{w_q}{S}\left(1-\frac{S_c}{S}\right)
+\Phi(S,c_0)=-\frac{w_qc_0^3}{S^2}\left(1-\frac{S_c}{S}\right)
 \bigl(S^2-3S_cS+2S_c\bar S\bigr),
 \]
-括号内二次式的较小根小于 $S_c$，较大根为 $S_{\rm sw}$。所以该量在 $S>S_{\rm sw}$ 时为负，$c_0$ 是严格局部最小点；在 $S_c<S<S_{\rm sw}$ 时为正，$c_0$ 不是局部最小点，得 (ii)。
+括号内二次式的较小根小于 $S_c$，较大根为 $S_{\rm sw}$。所以 $\Phi(S,c_0)$ 在 $S>S_{\rm sw}$ 时为负，$c_0$ 是严格局部最小点；在 $S_c<S<S_{\rm sw}$ 时为正，$c_0$ 不是局部最小点，得 (ii)。
 
-(iii) 由定理~\ref{thm:joint:cost-minimum}(ii) 与 (i)(ii) 即得前两个结论。两种单控制在 $S\in(S_c,\min\{S_{\rm sw},S^*\})$ 上都不取最小点，由定理~\ref{thm:joint:cost-minimum}(ii)，它们的成本都严格大于最小成本。
+(iii) 由定理~\ref{thm:joint:cost-minimum}与 (i)(ii) 即得前两个结论。两种单控制在 $S\in(S_c,\min\{S_{\rm sw},S^*\})$ 上都不取最小点，由定理~\ref{thm:joint:cost-minimum}，它们的成本都严格大于最小成本。
 \end{proof}
 (i) 的原因与 $S_{\rm sw}$ 的机制对称：在仅减少接触处，隔离项的成本及其导数都为零，略微加强隔离既减轻了接触限制，又加快 $S$ 的下降，总是降低成本。(ii) 只是局部结论，定理~\ref{thm:joint:cost-structure}在 $r\le r_*$ 时把它加强为全局最优。
 
@@ -106,9 +130,9 @@ n'(c)(cS-c_0\bar S)-S n(c)
 \begin{equation}
 \begin{aligned}
 \lim_{S\to S_c^{+}}
-\frac{(c_0-c_c^*(S))/c_0}{1-S_c/S}&=\frac{w_q}{w_c+w_q},\\
+\frac{\frac{c_0-c_c^*(S)}{c_0}}{1-S_c/S}&=\frac{w_q}{w_c+w_q},\\
 \lim_{S\to S_c^{+}}
-\frac{(q_c^*(S)-q_0)/(1-q_0)}{1-S_c/S}&=\frac{w_c}{w_c+w_q}.
+\frac{\frac{q_c^*(S)-q_0}{1-q_0}}{1-S_c/S}&=\frac{w_c}{w_c+w_q}.
 \end{aligned}
 \label{eq:joint:terminal-ratio}
 \end{equation}
@@ -124,7 +148,7 @@ n'(c)(cS-c_0\bar S)-S n(c)
 固定 $N,S_0,I_0,\beta,\gamma,c_0,q_0$，记 $J_{\min}(\eta)$ 为阈值 $\eta$ 下式\eqref{eq:joint:minimum-cost}的最小值。则在控制被触发的阈值范围内，$J_{\min}$ 随 $\eta$ 严格下降，且每个状态上 $f(S,\cdot)$ 的最小点与 $\eta$ 无关。
 \end{proposition}
 \begin{proof}
-$f(S,\cdot)$ 与允许区间都不含 $\eta$，即得后一结论。记 $m(S)=\min_{c_0S_c/S\le c\le c_0}f(S,c)$，它也不含 $\eta$，且对 $S>S_c$ 为正，因为两项强度不能同时为零。于是
+$f(S,\cdot)$ 与允许区间都不含 $\eta$，即得后一结论。记 $m(S)=\min_{\frac{c_0S_c}{S}\le c\le c_0}f(S,c)$，它也不含 $\eta$，且对 $S>S_c$ 为正，因为两项强度不能同时为零。于是
 \[
 J_{\min}(\eta)=\frac{N}{\eta}\int_{S_c}^{S^*(\eta)}m(S)\,dS.
 \]

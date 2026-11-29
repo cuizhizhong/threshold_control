@@ -10,6 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RECEIPT = ROOT / 'nr_audit/results/new4bj_figures.json'
 NEW4BL = ROOT / 'nr_audit/results/new4bl_fig4.json'    # NEW-4bl（N66）：图 4(c) 换成 I(t)，取代 new4bj 的图 4
+NEW4BN = ROOT / 'nr_audit/results/new4bn_fig5.json'    # NEW-4bn：图 5(a) 改刻度、去水平权重线，取代 new4bj 的图 5
+NEW4BN7 = ROOT / 'nr_audit/results/new4bn_fig7.json'   # NEW-4bn：图 7 同样改，取代 new4bj 的图 7
 
 # 旧图件（相对 paper/）→ NEW-4bj 图名
 OLD_TO_NEW = {
@@ -35,14 +37,26 @@ OLD_TO_NEW = {
 }
 
 
-def fig4_superseded_by_new4bl(tex):
-    """NEW-4bl 收据登记的图 4 与现文件一致、被取代的 new4bj 图 4 字节未变，且稿件实际引用 new4bl。"""
-    if not NEW4BL.exists():
+def _superseded_by(receipt, tex, path):
+    """收据登记的新图与现文件一致、被取代的 new4bj 图字节未变，且稿件实际引用新图。"""
+    if not receipt.exists():
         return False
-    rec = json.loads(NEW4BL.read_text(encoding='utf-8'))
+    rec = json.loads(receipt.read_text(encoding='utf-8'))
     ok = all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h for p, h in (
         (rec['output']['pdf'], rec['output']['sha256']), (rec['superseded']['path'], rec['superseded']['sha256'])))
-    return ok and '{figures/new4bl/joint_compare_baseline.pdf}' in tex
+    return ok and f'{{{path}}}' in tex
+
+
+def fig4_superseded_by_new4bl(tex):
+    return _superseded_by(NEW4BL, tex, 'figures/new4bl/joint_compare_baseline.pdf')
+
+
+def fig5_superseded_by_new4bn(tex):
+    return _superseded_by(NEW4BN, tex, 'figures/new4bn/Main6.pdf')
+
+
+def fig7_superseded_by_new4bn(tex):
+    return _superseded_by(NEW4BN7, tex, 'figures/new4bn/Main8.pdf')
 
 
 def superseded(old, tex):
@@ -52,6 +66,10 @@ def superseded(old, tex):
     if name is None or not RECEIPT.exists():
         return False
     if name == 'joint_compare_baseline' and fig4_superseded_by_new4bl(tex):
+        return True
+    if name == 'Main6' and fig5_superseded_by_new4bn(tex):
+        return True
+    if name == 'Main8' and fig7_superseded_by_new4bn(tex):
         return True
     rec = json.loads(RECEIPT.read_text(encoding='utf-8'))['figures'].get(name)
     if rec is None:

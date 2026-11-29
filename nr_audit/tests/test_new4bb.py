@@ -26,8 +26,12 @@ def test_ch7_wording():
         '后段接触率相对 $c_0$ 的最大降幅约为 $28.2\\%$',
         '仅隔离段消失的权重还取决于启动时的易感者人数 $S^*$',
         '黑色数字标注等高线的 $y$ 值',
-        # NEW-4bj（N64）：作者要求 (b) 直接画接触率，不再归一化
-        '(b) 接触率 $c_c^*$' if (ROOT / 'paper/figures/new4bj/Main8.pdf').exists() else '(b) 归一化接触率 $c_c^*/c_0$',
+        # NEW-4bj（N64）：作者要求 (b) 直接画接触率，不再归一化；NEW-4bm 第 6 节：图注补 (S) 对齐纵轴
+        ('(b) 接触率 $c_c^*(S)$'
+         if ((ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists()
+             and '## 6 ' in text('paper/revision_notes/NEW_4bm_proofs.md'))
+         else '(b) 接触率 $c_c^*$' if (ROOT / 'paper/figures/new4bj/Main8.pdf').exists()
+         else '(b) 归一化接触率 $c_c^*/c_0$'),
         'TDINN 控制是从病例数据重构的干预',
         '强度高、清零快',
         '接触率的降幅趋向约 $73\\%$',

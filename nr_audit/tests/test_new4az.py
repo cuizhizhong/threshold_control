@@ -10,6 +10,14 @@ AU16_GONE = {'可以在共同经过的状态上取相同的'}
 # NEW-4bk（N65）：第 5 章再审，“有没有仅隔离段”一段重写，S=S_sw 处一阶比较一句删去
 BK = (ROOT / 'paper/revision_notes/NEW_4bk_ch5.md').exists()
 BK_GONE = {'启动时的易感者人数 $S^*$ 是否大于 $S_{\\rm sw}$', '由式\\eqref{eq:model:Sc}与\\eqref{eq:joint:ssw}', '一阶比较不能判定 $c_0$ 是否局部最优'}
+# NEW-4bk 第 5 节：两种单控制成本的闭式改在第 6.1 节指引
+if '## 5 ' in (ROOT / 'paper/revision_notes/NEW_4bk_ch5.md').read_text(encoding='utf-8'):
+    BK_GONE.add('闭式表达式（附录')
+# NEW-4bm 第 5 节：定理 5.1 两条合一，“允许控制 $c_c$ 使 $J$ 达到最小值”改为“达到这一最小值”
+BM5 = (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() and '## 5 ' in (
+    ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').read_text(encoding='utf-8')
+if BM5:
+    BK_GONE.add('允许控制 $c_c$ 使 $J$ 达到最小值')
 
 
 def text(rel):
@@ -20,7 +28,9 @@ def test_ch5_wording():
     ch5 = text('paper/sections/05_quadratic_cost.tex')
     for s in (
         '单位时间的成本除以 $S$ 的下降速率',
-        '$(q-q_0)/(1-q_0)=1-c_0S_c/(cS)$',
+        r"""\[
+\frac{q-q_0}{1-q_0}=1-\frac{c_0S_c}{cS}.
+\]""",
         '允许控制 $c_c$ 使 $J$ 达到最小值',
         '启动时的易感者人数 $S^*$ 是否大于 $S_{\\rm sw}$',
         '由式\\eqref{eq:model:Sc}与\\eqref{eq:joint:ssw}',
@@ -37,6 +47,8 @@ def test_ch5_wording():
         '随权重与随时间的单调性对任意正权重都成立',
     ):
         assert s in ch5 or (AU16 and s in AU16_GONE) or (BK and s in BK_GONE), s
+    if BM5:
+        assert '允许控制 $c_c$ 达到这一最小值' in ch5
     for gone in ('累计预算', 'sec:dom:limits', '高阶小量', '兼容', '阈值只通过系数', '启动状态是否高于',
                  '退出附近的组合则由权重直接决定',
                  '成本单峰', '不作分类', '不需要单峰性', '不依赖 $r\\le r_{\\rm cont}$ 的部分'):

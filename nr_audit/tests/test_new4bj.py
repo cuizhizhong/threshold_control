@@ -51,6 +51,10 @@ def test_output_fonts_sizes_and_use(rec, name):
     text = (ROOT / USES[name]).read_text(encoding='utf-8')
     if name == 'joint_compare_baseline' and NB.fig4_superseded_by_new4bl(text):     # NEW-4bl（N66）
         return
+    if name == 'Main6' and NB.fig5_superseded_by_new4bn(text):                      # NEW-4bn
+        return
+    if name == 'Main8' and NB.fig7_superseded_by_new4bn(text):                      # NEW-4bn
+        return
     assert f'\\includegraphics[width=\\textwidth]{{figures/new4bj/{name}.pdf}}' in text
 
 

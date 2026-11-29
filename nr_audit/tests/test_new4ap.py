@@ -51,7 +51,7 @@ def test_chapter_structure():
     second = '三种控制的比较' if (RES / 'new4at_scope.json').exists() else '四种控制的比较'   # NEW-4at（N48）
     assert re.findall(r'\\subsection\{([^}]*)\}', num) == ['参数与方法', second, '成本权重']
     ch5 = text('paper/sections/05_quadratic_cost.tex')
-    assert re.findall(r'\\subsection\{([^}]*)\}', ch5) == ['逐状态约化', '最优组合的结构', '阈值与权重的影响']
+    assert re.findall(r'\\subsection\{([^}]*)\}', ch5) == ['逐状态' + ('最小化' if '## 3 ' in text('paper/revision_notes/NEW_4bm_proofs.md') else '约化'), '最优组合的结构', '阈值与权重的影响']
     ch4 = text('paper/sections/04_joint_control.tex')
     # 推论 cor:joint:whole-epidemic(ii) 在 A(η) 中陈述两端
     # NEW-4au 追加第 22 节（N49）：控制时长部分由定理 thm:joint:comparison(i) 给出，推论(ii) 只写清零时间与总累计新增感染

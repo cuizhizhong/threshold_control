@@ -58,7 +58,7 @@ $\eta$ & 阈值（人） & $0.001N=\num{13163}$ & 按重症监护床位与重症
 \label{sec:xian:joint}
 西安参数下阈值策略的控制时长与涉及的人数见表~\ref{tab:xian:joint-compare}。常规控制下的有效再生数初始约为 $R_c\approx4.43$，到启动时 $S^*/S_c$ 仍约为 $4.40$。要把它压到 $1$ 以维持 $I=\eta$，仅隔离控制须在启动时把隔离比例由 $0.323$ 提高到约 $0.85$，仅减少接触须把接触率降低约 $\nrXianCutContactPct\%$；此后两者都随易感者减少而放松。控制时长远长于基准算例，原因是设计阈值只占人口的 $0.1\%$。由式\eqref{eq:joint:Sdot}，阈值控制期内 $S$ 的下降速率与 $\eta$ 成正比，而退出要求 $S$ 从接近全市人口降到 $S_c$。
 
-与仅减少接触相比，仅隔离控制截至清零时的总累计新增感染减少约 $\nrXianSingleDiffM\times10^6$ 人，阈值控制期内的新增隔离易感者人数则增加同样多。两个数相等，是因为阈值控制期离开社区的易感者总数不随控制组合改变，少一例感染就多隔离一名未感染者（式\eqref{eq:joint:cumulative}、\eqref{eq:joint:quarantine}）。仅减少接触仍保留常规的追踪隔离，同样隔离大量未感染者：被追踪的接触者中只有比例 $\beta$ 是感染者，平均每隔离一名感染者，就同时隔离 $(1-\beta)/\beta\approx5.7$ 名未感染者，所以追踪隔离涉及的人群远多于感染者本身。
+与仅减少接触相比，仅隔离控制截至清零时的总累计新增感染减少约 $\nrXianSingleDiffM\times10^6$ 人，阈值控制期内的新增隔离易感者人数则增加同样多。两个数相等，是因为阈值控制期离开社区的易感者总数不随控制组合改变，少一例感染就多隔离一名未感染者（式\eqref{eq:joint:cumulative}、\eqref{eq:joint:quarantine}）。仅减少接触仍保留常规的追踪隔离，同样隔离大量未感染者：被追踪的接触者中只有比例 $\beta$ 是感染者，平均每隔离一名感染者，就同时隔离 $\frac{1-\beta}{\beta}\approx5.7$ 名未感染者，所以追踪隔离涉及的人群远多于感染者本身。
 
 与仅隔离控制相比，成本最优控制使 $J$ 降低约 $6.7\%$，控制时长与总累计新增感染分别增加约 $27.8\%$ 与 $6.8\%$。启动时的易感者人数 $S^*$ 大于 $S_{\rm sw}$（比值见表~\ref{tab:xian:joint-compare}注），由定理~\ref{thm:joint:cost-structure}，成本最优控制先仅隔离约 $51.41$ d，再两者并用，后段接触率相对 $c_0$ 的最大降幅约为 $28.2\%$。
 \begin{table}[htbp]
@@ -88,8 +88,8 @@ $\eta$ & 阈值（人） & $0.001N=\num{13163}$ & 按重症监护床位与重症
 图~\ref{fig:xian:joint}(b)(c) 给出五个权重下的接触率与隔离比例，结构随权重的变化与基准算例相同（第~\ref{sec:joint:weights-numerics}~节）。$r=1,2$ 时，控制在 $S_{\rm sw}$ 处连续地转入两者并用；$r=2.63$ 介于 $r_*$ 与 $\hat r$ 之间，转入两者并用后又跳变一次。$r=4$ 时仅隔离段提前到 $S/S_c\approx\nrXianWtFourSwitch$ 处结束，接触率在此相对 $c_0$ 一次降低约 $\nrXianWtFourCutPct\%$。$r=10$ 时没有仅隔离段，启动时接触率相对 $c_0$ 即降低约 $\nrXianWtTenCutPct\%$，隔离比例升到约 $\nrXianWtTenStartQ$。隔离的相对代价越高，控制越偏重减少接触。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4bj/Main8.pdf}
-\caption{西安参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 颜色、红色点划等高线、实线与标记同图~\ref{fig:joint:phase}(a)，黑色数字标注等高线的 $y$ 值，彩色虚线为 (b)(c) 所用的权重。(b) 接触率 $c_c^*$；(c) 隔离比例 $q_c^*$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，点划线为 $c_0$ 与 $q_0$。随时间推进，$S$ 从右向左减小。}
+\includegraphics[width=\textwidth]{figures/new4bn/Main8.pdf}
+\caption{西安参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 颜色、红色点划等高线、实线与标记同图~\ref{fig:joint:phase}(a)，黑色数字标注等高线的 $y$ 值。(b) 接触率 $c_c^*(S)$；(c) 隔离比例 $q_c^*(S)$，均取 $r=1,2,2.63,4,10$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，点划线为 $c_0$ 与 $q_0$。随时间推进，$S$ 从右向左减小。}
 \label{fig:xian:joint}
 \end{figure}
 
@@ -134,7 +134,7 @@ TDINN 控制 & 153 & 2106 & 45.29\\
 \end{threeparttable}
 \end{table}
 
-不加强干预时，常规控制下 $I$ 的峰值约 $1.38\times10^6$ 人，约为阈值的 $105$ 倍，总累计新增感染约 $4.59\times10^6$ 人（表~\ref{tab:xian_summary}）。把 $I$ 限制在 $\eta$ 后，总累计新增感染降为仅隔离控制约 $2.29\times10^6$ 人、成本最优控制约 $2.45\times10^6$ 人，约为常规控制的一半；TDINN 只有约 $2106$ 人，比阈值策略少三个数量级。差别来自结束疫情的方式。TDINN 控制达到清零终点时，社区易感者人数仍接近全市人口（图~\ref{fig:xian:strategy-process}(d)）。阈值策略把 $I$ 保持在 $\eta$，要等 $S$ 降到 $S_c$ 才退出，而离开 $S$ 的人中总有一部分是感染者。由模型\eqref{eq:model:full}，总新增感染的速率为 $\beta cSI/N$，而 $-\dot S=c[\beta+(1-\beta)q]SI/N$，因此
+不加强干预时，常规控制下 $I$ 的峰值约 $1.38\times10^6$ 人，约为阈值的 $105$ 倍，总累计新增感染约 $4.59\times10^6$ 人（表~\ref{tab:xian_summary}）。把 $I$ 限制在 $\eta$ 后，总累计新增感染降为仅隔离控制约 $2.29\times10^6$ 人、成本最优控制约 $2.45\times10^6$ 人，约为常规控制的一半；TDINN 只有约 $2106$ 人，比阈值策略少三个数量级。差别来自结束疫情的方式。TDINN 控制达到清零终点时，社区易感者人数仍接近全市人口（图~\ref{fig:xian:strategy-process}(d)）。阈值策略把 $I$ 保持在 $\eta$，要等 $S$ 降到 $S_c$ 才退出，而离开 $S$ 的人中总有一部分是感染者。由模型\eqref{eq:model:full}，总新增感染的速率为 $\beta cSI/N$，而 $-\dot S=\frac{c[\beta+(1-\beta)q]SI}{N}$，因此
 \[
 \frac{d\Itcum}{dt}=\frac{\beta}{\beta+(1-\beta)q(t)}(-\dot S)\ge\beta(-\dot S),
 \]

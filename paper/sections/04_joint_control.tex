@@ -4,7 +4,7 @@
 
 \subsection{状态参数化}
 \label{sec:joint:state}
-阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡条件\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S>0$，易感者方程因而化为只含接触率的形式
+阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡条件\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S>0$；代入 $c(t)=c_c(S(t))$，易感者方程化为只含接触率的形式
 \begin{equation}
 \dot S=-\frac{\eta}{N}\bigl[c_c(S)S-c_0\bar S\bigr],
 \label{eq:joint:Sdot}
@@ -37,7 +37,18 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 式\eqref{eq:joint:time}唯一确定严格递减的 $S(t)$。
 \end{enumerate}
 \end{theorem}
-证明见附录~\ref{sec:proof:representation}。
+\begin{proof}
+(i) 设 $(c,q)\in\mathcal A(\eta)$。$S$ 在 $[t_1,t_2]$ 上从 $S^*$ 严格递减到 $S_c$，由平衡条件\eqref{eq:model:balance}，$c(1-q)S=c_0(1-q_0)S_c$，结合 $q\ge q_0$、$c\le c_0$ 得 $\frac{c_0S_c}{S}\le c\le c_0$。与式\eqref{eq:joint:Sdot}同理，$\dot S=-(\eta/N)(cS-c_0\bar S)$，于是
+\begin{equation}
+\frac{\eta c_0}{N}(S_c-\bar S)\le-\dot S\le\frac{\eta c_0}{N}(S^*-\bar S),
+\label{eq:proof:Sdot-bounds}
+\end{equation}
+由 $S_c>\bar S$，两界都为正。因此 $S(t)$ 及其反函数 $t(S)$ 都是 Lipschitz 函数，与它们复合保持可测性。令 $c_c(S)=c(t(S))$，即得式\eqref{eq:joint:contact-range}与\eqref{eq:joint:q}。
+
+(ii) 由式\eqref{eq:proof:Sdot-bounds}，$t'(S)=\frac{1}{\dot S(t(S))}$，积分即得式\eqref{eq:joint:time}与\eqref{eq:joint:duration}。
+
+反之，设 $c_c$ 可测并满足式\eqref{eq:joint:contact-range}，以式\eqref{eq:joint:time}定义 $S(t)$。它与它的反函数同样都是 Lipschitz 函数，并满足式\eqref{eq:joint:Sdot}。在 $[t_1,t_2]$ 上取 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，其余时刻取 $(c_0,q_0)$，则这个 $S$ 与 $I\equiv\eta$ 满足模型。由命题~\ref{prop:model:positive}的唯一性，这就是该控制下的解，所以该控制属于 $\mathcal A(\eta)$。由 (ii)，两个方向互逆。
+\end{proof}
 \begin{corollaryn}
 \label{cor:joint:start-exit}
 设条件\eqref{eq:model:trigger}成立。对 $\mathcal A(\eta)$ 中的控制，取处处满足式\eqref{eq:joint:contact-range}与\eqref{eq:joint:q}的代表，则 $c$ 与 $q$ 至少有一个在 $t_1$ 处间断，二者都在 $t_2$ 处连续；若 $c_c$ 连续，则二者在 $(t_1,t_2)$ 上也连续。
@@ -47,7 +58,7 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 \end{proof}
 启动时的间断来自维持阈值的要求：常规控制下的有效再生数在 $t_1$ 为 $S^*/S_c>1$，必须立即降到 $1$。退出时 $S=S_c$，常规控制下的有效再生数恰为 $1$，两种措施因而连续地恢复到常规水平。
 
-称 $[c_0S_c/S,c_0]$ 为状态 $S$ 上接触率的允许区间，简称允许区间（式\eqref{eq:joint:contact-range}）。上端 $c_c\equiv c_0$ 是仅隔离控制，下端 $c_c=c_0S_c/S$ 是仅减少接触（式\eqref{eq:model:contact-only}），其余控制的接触率介于两者之间。允许区间随 $S$ 减小而收窄，在 $S_c$ 处缩为一点 $c_0$，在启动时最宽。因此，由式\eqref{eq:joint:q}，任一控制的隔离比例都不超过仅隔离控制启动时的 $q_1$（式\eqref{eq:s1:qmax}），接触率都不低于仅减少接触启动时的 $c_0S_c/S^*$。
+称 $[\frac{c_0S_c}{S},c_0]$ 为状态 $S$ 上接触率的允许区间，简称允许区间（式\eqref{eq:joint:contact-range}）。上端 $c_c(S)=c_0$ 是仅隔离控制，下端 $c_c(S)=\frac{c_0S_c}{S}$ 是仅减少接触（式\eqref{eq:model:contact-only}），其余控制的接触率介于两者之间。允许区间随 $S$ 减小而收窄，在 $S_c$ 处缩为一点 $c_0$，在启动时最宽。因此，由式\eqref{eq:joint:q}，任一控制的隔离比例都不超过仅隔离控制启动时的 $q_1$（式\eqref{eq:s1:qmax}），接触率都不低于仅减少接触启动时的 $\frac{c_0S_c}{S^*}$。
 
 \subsection{时长与感染目标}
 \label{sec:joint:objectives}
@@ -78,7 +89,7 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) 式\eqref{eq:joint:duration}的被积函数分母为正，且关于 $c_c$ 严格递减，由此得第一个结论及其等号条件。由式\eqref{eq:joint:contact-range}，$c_c$ 介于 $c_0S_c/S$ 与 $c_0$ 之间，两端分别是仅减少接触与仅隔离控制。取 $c_c=c_0$ 得左界，即式\eqref{eq:s1:t2}；取 $c_c=c_0S_c/S$ 时被积函数为常数，得右界。
+(i) 固定 $S$，式\eqref{eq:joint:duration}中被积函数的分母为正且随 $c_c(S)$ 严格递增，被积函数因而关于 $c_c(S)$ 严格递减，由此得第一个结论及其等号条件。由式\eqref{eq:joint:contact-range}，$c_c(S)$ 介于 $\frac{c_0S_c}{S}$ 与 $c_0$ 之间，两端分别是仅减少接触与仅隔离控制。取 $c_c(S)=c_0$ 得左界，即式\eqref{eq:s1:t2}；取 $c_c(S)=\frac{c_0S_c}{S}$ 时被积函数为常数，得右界。
 
 (ii) 由式\eqref{eq:model:full}，离开 $S$ 的人或是未被追踪的新感染者，或是被追踪的接触者。由平衡条件，前者在阈值控制期内共 $\gamma\eta\Delta t$ 人，后者因而共 $S^*-S_c-\gamma\eta\Delta t$ 人，其中比例 $\beta$ 已感染、$1-\beta$ 未感染。于是
 \[
@@ -113,4 +124,4 @@ t_{\rm end}[c_c^{(1)}]-t_{\rm end}[c_c^{(2)}]
 
 (ii) 由定理~\ref{thm:joint:comparison}(i) 及其等号条件，再由 (i) 即得。
 \end{proof}
-因此，以控制时长、清零时间或累计新增感染为目标的最优控制都是仅隔离控制，代价是被隔离的未感染者最多（式\eqref{eq:joint:quarantine}）；仅减少接触正相反。两端之间的任一折中也能实现：取两种单控制接触率的凸组合 $c_c=\alpha c_0+(1-\alpha)c_0S_c/S$，$\alpha$ 由 $0$ 增到 $1$ 时，控制由仅减少接触过渡到仅隔离控制，$\Delta t$ 由式\eqref{eq:joint:duration-bounds}的右界连续减小到左界，累计新增感染随之减少，被隔离的未感染者随之增多。第~\ref{sec:joint:cost}~节按干预成本在 $\mathcal A(\eta)$ 中选择控制。
+因此，以控制时长、清零时间或累计新增感染为目标的最优控制都是仅隔离控制，代价是被隔离的未感染者最多（式\eqref{eq:joint:quarantine}）；仅减少接触正相反。两端之间的任一折中也能实现：取两种单控制接触率的凸组合 $c_c(S)=\alpha c_0+(1-\alpha)\frac{c_0S_c}{S}$，$\alpha$ 由 $0$ 增到 $1$ 时，控制由仅减少接触过渡到仅隔离控制，$\Delta t$ 由式\eqref{eq:joint:duration-bounds}的右界连续减小到左界，累计新增感染随之减少，被隔离的未感染者随之增多。第~\ref{sec:joint:cost}~节按干预成本在 $\mathcal A(\eta)$ 中选择控制。

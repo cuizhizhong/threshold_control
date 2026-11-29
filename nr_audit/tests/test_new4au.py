@@ -32,7 +32,7 @@ def test_admissible_interval_defined_once_in_ch4():
     ch5 = text('paper/sections/05_quadratic_cost.tex')
     # NEW-4bk 追加第 4 节（N65）：定义处写明是接触率的允许区间
     bk4 = (ROOT / 'paper/revision_notes/NEW_4bk_ch5.md').exists() and '## 4 ' in text('paper/revision_notes/NEW_4bk_ch5.md')
-    defn = '称 $[c_0S_c/S,c_0]$ 为状态 $S$ 上' + ('接触率的允许区间，简称允许区间' if bk4 else '的允许区间')
+    defn = r'称 $[\frac{c_0S_c}{S},c_0]$ 为状态 $S$ 上' + ('接触率的允许区间，简称允许区间' if bk4 else '的允许区间')
     assert defn in ch4 and defn not in ch5
     # 定义出现在定理 thm:joint:representation 之后、第一次使用之前
     assert ch4.index(r'\end{theorem}') < ch4.index(defn)
@@ -63,7 +63,8 @@ def test_ch4_statements_and_corollary_lead():
     assert '两个允许控制' not in ch4
     lead = '下面的推论说明这两段对各控制相同，整个疫情的差别就是阈值控制期的差别。'
     assert ch4.index(lead) < ch4.index(r'\label{cor:joint:whole-epidemic}')
-    # 章末凸组合一句写出表达式；追加第 22 节：同时写明是接触率的凸组合
-    expr = '$c_c=\\alpha c_0+(1-\\alpha)c_0S_c/S$'
+    # 章末凸组合一句写出表达式；追加第 22 节：同时写明是接触率的凸组合；NEW-4bm 第 6 节：补 (S)
+    bm6 = (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() and '## 6 ' in text('paper/revision_notes/NEW_4bm_proofs.md')
+    expr = (r'$c_c(S)' if bm6 else r'$c_c') + r'=\alpha c_0+(1-\alpha)\frac{c_0S_c}{S}$'
     assert ('取两种单控制接触率的凸组合 ' + expr if au22 else expr) in ch4
     assert ch4.count('凸组合') == (1 if au22 else 0)

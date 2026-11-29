@@ -4,12 +4,26 @@ $Supplement = 'flatten_curve_supplement_cn'
 $Main = 'flatten_curve_analysis_cn'
 
 $ErrorActionPreference = 'Stop'
+$Biber = 'biber'
+$LocalBiber = Join-Path $PSScriptRoot '.local-tools\biber\biber.exe'
 Push-Location $PSScriptRoot
 try {
     foreach ($doc in @($Supplement, $Main)) {
         & xelatex -interaction=nonstopmode -halt-on-error "$doc.tex" | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "$doc 首遍编译失败，见 $doc.log" }
-        & biber $doc | Out-Null
+        try {
+            & $Biber $doc | Out-Null
+        } catch [System.Management.Automation.ApplicationFailedException] {
+            # Windows 强制重定位时，缺少重定位表的 TeX Live Biber 无法启动。
+            $launchError = $_.Exception.InnerException
+            if ($Biber -ne 'biber' -or $launchError -isnot [System.ComponentModel.Win32Exception] -or
+                $launchError.NativeErrorCode -ne 623 -or -not (Test-Path -LiteralPath $LocalBiber -PathType Leaf)) {
+                throw
+            }
+            $Biber = $LocalBiber
+            Write-Host 'TeX Live Biber 启动失败（WinError 623），改用本地兼容版。'
+            & $Biber $doc | Out-Null
+        }
         if ($LASTEXITCODE -ne 0) { throw "$doc 参考文献编译失败，见 $doc.blg" }
         foreach ($pass in 1..2) {
             & xelatex -interaction=nonstopmode -halt-on-error "$doc.tex" | Out-Null

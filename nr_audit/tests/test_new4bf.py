@@ -17,10 +17,12 @@ def text(rel):
 
 def test_appendix_terms():
     a = text('paper/appendices/A_proofs_sensitivity.tex')
+    if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists():   # NEW-4bm（N67）：定理 4.1、5.1 的证明移到正文
+        a += text('paper/sections/04_joint_control.tex') + text('paper/sections/05_quadratic_cost.tex')
     b = text('paper/appendices/B_control_cost.tex')
     for s in ('$S_q$ 的流入项 $(1-\\beta)cqSI/N$ 与初值均非负', '另外两个偏导数为',
               '上述积分的闭式表达式见附录',
-              *(('与它们复合保持可测性。', '$t\'(S)=1/\\dot S(t(S))$', '由 (ii)，两个方向互逆。',
+              *(('与它们复合保持可测性。', r"$t'(S)=\frac{1}{\dot S(t(S))}$", '由 (ii)，两个方向互逆。',
                  '反之，设 $c_c$ 可测并满足式\\eqref{eq:joint:contact-range}，以式\\eqref{eq:joint:time}定义 $S(t)$') if AU14 else
                 ('(i) 的另一方向要用到式', '与它们复合保持可测性和几乎处处相等', '右端满足式\\eqref{eq:proof:Sdot-bounds}',
                  '(i) 的另一方向。设 $c_c$ 可测并满足式\\eqref{eq:joint:contact-range}') if AU13 else
@@ -38,4 +40,4 @@ def test_appendix_terms():
     # (ii) 不再第二次列出速度界
     assert a.count('c_0(S^*-\\bar S)') == 0 and a.count('\\frac{\\eta c_0}{N}(S^*-\\bar S)') == 1
     assert '仅隔离控制下 $J_q$ 与 $J$ 的积分表达式见式\\eqref{eq:cost:state}。' in b
-    assert '下降速度恒为' not in b and '故 $dt=-N\\,dS/[c_0\\eta(S_c-\\bar S)]$' in b
+    assert '下降速度恒为' not in b and r'故 $dt=-\frac{N\,dS}{c_0\eta(S_c-\bar S)}$' in b

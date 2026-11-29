@@ -26,6 +26,8 @@ def text(rel):
 
 def test_appendix_wording():
     a = text('paper/appendices/A_proofs_sensitivity.tex')
+    if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists():   # NEW-4bm（N67）：定理 4.1、5.1 的证明移到正文
+        a += text('paper/sections/04_joint_control.tex') + text('paper/sections/05_quadratic_cost.tex')
     b = text('paper/appendices/B_control_cost.tex')
     for s in (
         '沿局部解分别积分 $S$ 与 $I$ 的线性方程',
@@ -69,10 +71,11 @@ def test_appendix_wording():
                  '$c_c$ 的可测性在 (ii) 之后证明'):
         assert gone not in a, gone
     for lab in ('tab:sensitivity', 'tab:s1:lambda-sensitivity', 'tab:s1:inflection-roles',
-                'eq:s1:Sstar-eta-sign', 'eq:cost:state', 'eq:cumulative-eta', 'eq:joint:balance',
+                'eq:s1:Sstar-eta-sign', 'eq:cost:state', 'eq:cumulative-eta',
+                *(() if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() else ('eq:joint:balance',)),
                 'eq:proof:cost-E', 'lem:proof:fold-free', 'eq:s1:post-orbit'):
         assert a.count('\\label{' + lab + '}') == 1, lab
-    assert '本附录取 $w_c=1$、$w_q=2$' in b and '$dt=-N\\,dS/[c_0\\eta(S_c-\\bar S)]$' in b
+    assert '本附录取 $w_c=1$、$w_q=2$' in b and r'$dt=-\frac{N\,dS}{c_0\eta(S_c-\bar S)}$' in b
     assert '\\begin{proof}' not in b                     # 附录 B 是计算，不套证明环境
 
 
