@@ -316,7 +316,7 @@
 | 仅减少接触 | 同左 | contact-reduction-only control | — |
 | 联合阈值控制 | 两种干预的组合 | joint threshold control | — |
 | 常规控制（正文、附录与补充材料统一用词，N36） | 常规措施 | baseline control | 无控制；正文中的“常规措施”（第 2 章定义句除外） |
-| 累计新增感染 | 累计感染 | cumulative new infections | — |
+| 累计感染（总累计感染） | 同左 | cumulative infections (total cumulative infections) | 累计新增感染、总累计新增感染 |
 | 新增隔离易感者人数 | 未感染者的隔离负担 | newly quarantined susceptibles; quarantine burden on uninfected contacts | — |
 | 能力约束 | 不用术语，写含义（如“在干预能力允许时”） | capacity constraints | 能力限制、能力界、额外能力限制 |
 | 不考虑能力约束时 | 不用术语，写含义 | without capacity constraints | 无额外能力限制 |
@@ -327,7 +327,7 @@
 
 “最优控制”始终指阈值策略下的最优控制（用词的边界）：摘要、引言与正文第一次出现时各说明一次，之后可简称；不声称求解了一般的带容量状态约束的最优控制问题。
 
-$I_{\rm cum}$（社区累计）、$I_{q_{\rm cum}}$（隔离累计）、$I_{t_{\rm cum}}$（总累计，宏 `\Itcum`）是三个不同的量，不得合并。
+总累计感染记为 $I_{\rm cum}$（自 $t=0$ 起对进入 $I$ 与 $I_q$ 的新增感染总速率积分，不含初始感染者）；不再在正文单列社区与隔离分项累计符号。
 
 ### 4.5 示例
 

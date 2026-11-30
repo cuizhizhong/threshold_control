@@ -6,14 +6,14 @@
 本节用基准参数展示第~\ref{sec:joint}、\ref{sec:joint:cost}~节的结果：先比较三种控制，再给出不同成本权重下的成本最优控制。西安参数下的相应结果见第~\ref{sec:xian:joint}~节。
 \subsection{参数与方法}
 \label{sec:num:methods}
-本节采用基准参数（图~\ref{fig:scenario1:single-sim}），这是一个小人口算例。计算采用无回流模型\eqref{eq:model:full}，各指标的统计时段见第~\ref{sec:cost}~节；比较三种控制时，成本权重取默认值。
+本节采用基准参数（图~\ref{fig:scenario1:single-sim}），这是一个小人口算例。计算采用模型\eqref{eq:model:full}，各指标的统计时段见第~\ref{sec:cost}~节；比较三种控制时，成本权重取默认值。
 
-控制时长、累计新增感染、新增隔离易感者人数与成本由第~\ref{sec:s1}--\ref{sec:joint:cost}~节与附录~\ref{app:cost}~的闭式解或对 $S$ 的一维积分（式\eqref{eq:joint:duration}、\eqref{eq:joint:cost}）得到，成本最优控制按定理~\ref{thm:joint:cost-minimum}逐状态选取。图~\ref{fig:joint:compare}的时间轨迹由完整仓室方程的数值积分得到，积分时控制作为预先算出的时间函数输入；求解器与核验见补充材料第~\ref{sec:sup:numerics}~节。第~\ref{sec:joint:weights-numerics}~节的相图在 $(r,S)$ 网格上计算。$\delta_q$ 只出现在 $I_q$ 与 $R$ 的方程中，不影响闭合的 $(S,I)$ 子系统，因而不改变控制律、图~\ref{fig:joint:compare}的轨迹与表~\ref{tab:joint:compare}的各项指标。
+控制时长、累计感染、新增隔离易感者人数与成本由第~\ref{sec:s1}--\ref{sec:joint:cost}~节与附录~\ref{app:cost}~的闭式解或对 $S$ 的一维积分（式\eqref{eq:joint:duration}、\eqref{eq:joint:cost}）得到，成本最优控制按定理~\ref{thm:joint:cost-minimum}逐状态选取。图~\ref{fig:joint:compare}的时间轨迹由完整仓室方程的数值积分得到，积分时控制作为预先算出的时间函数输入；求解器与核验见补充材料第~\ref{sec:sup:numerics}~节。第~\ref{sec:joint:weights-numerics}~节的相图在 $(r,S)$ 网格上计算。$\delta_q$ 只出现在 $I_q$ 与 $R$ 的方程中，不影响闭合的 $(S,I)$ 子系统，因而不改变控制律、图~\ref{fig:joint:compare}的轨迹与表~\ref{tab:joint:compare}的各项指标。
 
 \FloatBarrier
 \subsection{三种控制的比较}
 \label{sec:joint:compare-numerics}
-成本最低的控制不是最快的控制。表~\ref{tab:joint:compare}中 $\Delta t$、$t_{\rm end}$、$\Itcum(t_{\rm end})$ 与 $\Delta S_q$ 的排序与定理~\ref{thm:joint:comparison}及推论~\ref{cor:joint:whole-epidemic}一致。与最快的仅隔离控制相比，成本最优控制使 $J$ 降低约 $4.7\%$，控制时长与总累计新增感染分别增加约 $31.4\%$ 与 $7.3\%$。
+成本最低的控制不是最快的控制。表~\ref{tab:joint:compare}中 $\Delta t$、$t_{\rm end}$、$I_{\rm cum}(t_{\rm end})$ 与 $\Delta S_q$ 的排序与定理~\ref{thm:joint:comparison}及推论~\ref{cor:joint:whole-epidemic}一致。与最快的仅隔离控制相比，成本最优控制使 $J$ 降低约 $4.7\%$，控制时长与总累计感染分别增加约 $31.4\%$ 与 $7.3\%$。
 
 \begingroup
 \begin{table}[!htbp]
@@ -25,7 +25,7 @@
 \label{tab:joint:compare}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-控制 & $\Delta t$（d） & $t_{\rm end}$（d） & $\Itcum(t_{\rm end})$ & $\Delta S_q$ & $J$（d）\\
+控制 & $\Delta t$（d） & $t_{\rm end}$（d） & $I_{\rm cum}(t_{\rm end})$ & $\Delta S_q$ & $J$（d）\\
 \midrule
 仅减少接触 & 36.26 & 64.13 & 628.6 & 40.9 & 11.94\\
 仅隔离控制 & 5.90 & 33.77 & 285.7 & 383.9 & 2.22\\
@@ -33,7 +33,7 @@
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item 注：$\Delta S_q=S_q(t_2)-S_q(t_1)$；$\Itcum(t_{\rm end})$ 与 $\Delta S_q$ 以人计。三种控制采用同一完整初值（图~\ref{fig:scenario1:single-sim}）。$S^*/S_c\approx 4.044$，$S_{\rm sw}/S_c$（式\eqref{eq:joint:ssw}）$\approx 2.265$。
+\item 注：$\Delta S_q=S_q(t_2)-S_q(t_1)$；$I_{\rm cum}(t_{\rm end})$ 与 $\Delta S_q$ 以人计。三种控制采用同一完整初值（图~\ref{fig:scenario1:single-sim}）。$S^*/S_c\approx 4.044$，$S_{\rm sw}/S_c$（式\eqref{eq:joint:ssw}）$\approx 2.265$。
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

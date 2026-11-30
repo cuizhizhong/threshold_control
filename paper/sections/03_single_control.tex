@@ -1,6 +1,6 @@
 \section{仅隔离控制}
 \label{sec:s1}
-仅隔离控制在阈值控制期内保持常规接触率 $c_0$，只提高隔离比例。控制组合的另一端是仅减少接触；$q_0=0$ 时模型化为 SIR 模型，仅减少接触即为引言所述沿容量运行的控制。仅隔离控制则把未感染的接触者移出社区，这是 SIR 模型中没有的机制，因此本节单独研究它。它的控制函数、控制时长和累计新增感染都有闭式表达。第~\ref{sec:joint}~节将证明，它在 $\mathcal A(\eta)$ 中控制时长最短、累计新增感染最少（定理~\ref{thm:joint:comparison}、推论~\ref{cor:joint:whole-epidemic}），因此后文以它为基准。
+仅隔离控制在阈值控制期内保持常规接触率 $c_0$，只提高隔离比例。控制组合的另一端是仅减少接触；$q_0=0$ 时模型化为 SIR 模型，仅减少接触即为引言所述沿容量运行的控制。仅隔离控制则把未感染的接触者移出社区，这是 SIR 模型中没有的机制，因此本节单独研究它。它的控制函数、控制时长和累计感染都有闭式表达。第~\ref{sec:joint}~节将证明，它在 $\mathcal A(\eta)$ 中控制时长最短、累计感染最少（定理~\ref{thm:joint:comparison}、推论~\ref{cor:joint:whole-epidemic}），因此后文以它为基准。
 
 \subsection{控制轨迹}
 为求启动时的易感者人数 $S^*$，在常规轨迹\eqref{eq:model:routine-orbit}上取 $I=\eta$。两个交点中，$I$ 上升时的交点对应控制启动，它可以用 Lambert $W$ 函数写出。记
@@ -156,7 +156,7 @@ q_c(t_{\rm inf})=\qinf.
 拐点处恰有一半的接触使易感者留在社区。$\qinf$ 只依赖传播概率 $\beta$：阈值与常规接触率影响拐点是否出现和出现的时刻，不影响拐点处的隔离比例。下降速度先增后减的反 S 形放松是追踪隔离特有的。仅减少接触时 $c=\frac{c_0S_c}{S}$、$q=q_0$（式\eqref{eq:model:contact-only}），代入式\eqref{eq:model:full}中 $S$ 的方程并取 $I=\eta$，得 $\dot S=-\beta_1^0S_c\eta$，即 $S$ 匀速下降；接触率的恢复速度因而单调增加，没有内部拐点。
 
 \subsection{清零时间与累计感染}
-本小节给出退出后的动态，并由此求仅隔离控制的清零时间与总累计新增感染。退出后恢复常规控制，$S$ 从 $S_c$ 继续下降，有效再生数 $R_e=S/S_c$ 降到 $1$ 以下，$I$ 随之下降。由常规控制下的首次积分可求出清零时的易感者人数，进而把清零时间写成一维积分。
+本小节给出退出后的动态，并由此求仅隔离控制的清零时间与总累计感染。退出后恢复常规控制，$S$ 从 $S_c$ 继续下降，有效再生数 $R_e=S/S_c$ 降到 $1$ 以下，$I$ 随之下降。由常规控制下的首次积分可求出清零时的易感者人数，进而把清零时间写成一维积分。
 \begin{theorem}
 \label{thm:s1:tend}\label{thm:s1:post}
 设 $t_2$ 时 $(S,I)=(S_c,\eta)$，此后恢复常规控制，则
@@ -182,18 +182,18 @@ t_{\rm end}=t_2+\frac{1}{\beta_1^0}\int_{S_{\rm end}}^{S_c}
 \end{theorem}
 证明见附录~\ref{sec:proof:post-dynamics}。对 $\mathcal A(\eta)$ 中的控制，$t_1$ 之前 $I$ 严格增加，阈值控制期内 $I=\eta>1$，故 $t_{\rm end}$ 是唯一的清零时间。退出后 $(S,I)$ 的动态只取决于退出状态 $(S_c,\eta)$，所以 $S_{\rm end}$、$S_\infty$ 和从退出到清零所需的时间 $t_{\rm end}-t_2$ 对 $\mathcal A(\eta)$ 中的全部控制都相同。
 
-总累计新增感染可分启动前、阈值控制期和退出后三段计算。
+总累计感染可分启动前、阈值控制期和退出后三段计算。
 \begin{theorem}
 \label{thm:s1:Itcum}
-设条件\eqref{eq:model:trigger}成立，则仅隔离控制的总累计新增感染为
+设条件\eqref{eq:model:trigger}成立，则仅隔离控制的总累计感染为
 \begin{equation}
 \begin{split}
-\Itcum(t_{\rm end})={}&\frac{\beta}{\beta+q_0(1-\beta)}(S_0-S^*+S_c-S_{\rm end})\\
+I_{\rm cum}(t_{\rm end})={}&\frac{\beta}{\beta+q_0(1-\beta)}(S_0-S^*+S_c-S_{\rm end})\\
 &+\beta\left[S^*-S_c+\bar S\ln\frac{S^*-\bar S}{S_c-\bar S}\right];
 \end{split}
 \label{eq:s1:cumulative}
 \end{equation}
-把其中的 $S_{\rm end}$ 换成 $S_\infty$，即得计算至无限时刻的总累计新增感染。
+把其中的 $S_{\rm end}$ 换成 $S_\infty$，即得计算至无限时刻的总累计感染。
 \end{theorem}
 \begin{proof}
 由式\eqref{eq:model:full}，常规控制下新增感染速率为 $\beta c_0SI/N$，而 $-\dot S=\frac{c_0[\beta+q_0(1-\beta)]SI}{N}$，故前后两个常规阶段都有
@@ -206,20 +206,20 @@ t_{\rm end}=t_2+\frac{1}{\beta_1^0}\int_{S_{\rm end}}^{S_c}
 =\beta\int_{S_c}^{S^*}\frac{S}{S-\bar S}\,dS
 =\beta\left[S^*-S_c+\bar S\ln\frac{S^*-\bar S}{S_c-\bar S}\right].
 \]
-三段相加即得式\eqref{eq:s1:cumulative}。由定理~\ref{thm:s1:tend}(i)，$\lim_{t\to\infty}S(t)=S_\infty$，退出后一段的累计新增感染因而以 $S_c-S_\infty$ 代替 $S_c-S_{\rm end}$，其余两段不变。
+三段相加即得式\eqref{eq:s1:cumulative}。由定理~\ref{thm:s1:tend}(i)，$\lim_{t\to\infty}S(t)=S_\infty$，退出后一段的累计感染因而以 $S_c-S_\infty$ 代替 $S_c-S_{\rm end}$，其余两段不变。
 \end{proof}
-式\eqref{eq:s1:cumulative}中两个常规阶段的累计新增感染对 $\mathcal A(\eta)$ 中的全部控制都相同，控制组合只影响阈值控制期一项。这一项可以按控制时长分解。
+式\eqref{eq:s1:cumulative}中两个常规阶段的累计感染对 $\mathcal A(\eta)$ 中的全部控制都相同，控制组合只影响阈值控制期一项。这一项可以按控制时长分解。
 \begin{corollaryn}
 \label{cor:s1:threshold-infections}
-设条件\eqref{eq:model:trigger}成立，则仅隔离控制在阈值控制期的累计新增感染为
+设条件\eqref{eq:model:trigger}成立，则仅隔离控制在阈值控制期的累计感染为
 \[
-\Itcum(t_2)-\Itcum(t_1)=\beta(S^*-S_c)+(1-\beta)\gamma\eta\Delta t.
+I_{\rm cum}(t_2)-I_{\rm cum}(t_1)=\beta(S^*-S_c)+(1-\beta)\gamma\eta\Delta t.
 \]
 \end{corollaryn}
 \begin{proof}
 由定理~\ref{thm:s1:Itcum}的证明，左端等于 $\beta\bigl[S^*-S_c+\bar S\ln\frac{S^*-\bar S}{S_c-\bar S}\bigr]$。由式\eqref{eq:s1:t2}，$\ln\frac{S^*-\bar S}{S_c-\bar S}=c_0\eta\Delta t/N$；再由式\eqref{eq:s1:barS}，$\beta\bar Sc_0\eta/N=(1-\beta)\gamma\eta$，即得。
 \end{proof}
-前一项对全部控制相同，后一项与控制时长成正比。定理~\ref{thm:joint:comparison}将证明这一分解对 $\mathcal A(\eta)$ 中的任一控制都成立（式\eqref{eq:joint:cumulative}），因而控制时长越短，阈值控制期的累计新增感染越少。
+前一项对全部控制相同，后一项与控制时长成正比。定理~\ref{thm:joint:comparison}将证明这一分解对 $\mathcal A(\eta)$ 中的任一控制都成立（式\eqref{eq:joint:cumulative}），因而控制时长越短，阈值控制期的累计感染越少。
 
 \subsection{参数的影响}
 \label{sec:scaling-theory}
@@ -235,7 +235,7 @@ t_{\rm end}=t_2+\frac{1}{\beta_1^0}\int_{S_{\rm end}}^{S_c}
 \label{eq:s1:Sstar-signs}
 \end{equation}
 \end{lemma}
-证明见附录~\ref{sec:proof:start-sensitivity}。$c_0$、$\beta$、$q_0$ 除改变 $S^*$ 外，还改变 $S_c$ 或 $\bar S$，两种作用的方向可能相反。控制时长随 $\beta$ 增大而延长、随 $q_0$ 增大而缩短，随 $c_0$ 的变化方向则不确定：$c_0$ 越高，控制期内易感者人数需要减少的幅度 $S^*-S_c$ 越大，但在相同的 $S$ 处易感者也减少得更快，提高常规接触率因而可能延长也可能缩短控制时长。这三个参数的影响及触发边界见补充材料第~\ref{sec:sup:contact-theory}~节。阈值则由决策者选取，它对控制时长、成本与总累计新增感染的影响方向都是确定的。
+证明见附录~\ref{sec:proof:start-sensitivity}。$c_0$、$\beta$、$q_0$ 除改变 $S^*$ 外，还改变 $S_c$ 或 $\bar S$，两种作用的方向可能相反。控制时长随 $\beta$ 增大而延长、随 $q_0$ 增大而缩短，随 $c_0$ 的变化方向则不确定：$c_0$ 越高，控制期内易感者人数需要减少的幅度 $S^*-S_c$ 越大，但在相同的 $S$ 处易感者也减少得更快，提高常规接触率因而可能延长也可能缩短控制时长。这三个参数的影响及触发边界见补充材料第~\ref{sec:sup:contact-theory}~节。阈值则由决策者选取，它对控制时长、成本与总累计感染的影响方向都是确定的。
 \needspace{6\baselineskip}
 \begin{proposition}
 \label{prop:threshold-tradeoff}\label{prop:s1:sensitivity}
@@ -249,16 +249,16 @@ t_{\rm end}=t_2+\frac{1}{\beta_1^0}\int_{S_{\rm end}}^{S_c}
 \frac{\partial\Delta t}{\partial\eta}<0;
 \label{eq:threshold-tradeoff}
 \end{equation}
-\item 隔离的线性强度积分 $J_q$ 与二次干预强度成本 $J$ 满足 $\partial J_q/\partial\eta<0$、$\partial J/\partial\eta<0$；
-\item $\partial\Itcum(t_{\rm end})/\partial\eta>0$，计算至无限时刻的总累计新增感染也随 $\eta$ 严格增加。
+\item 二次干预强度成本 $J$ 满足 $\partial J/\partial\eta<0$；
+\item $\partial I_{\rm cum}(t_{\rm end})/\partial\eta>0$，计算至无限时刻的总累计感染也随 $\eta$ 严格增加。
 \end{enumerate}
 \end{proposition}
-证明见附录~\ref{sec:proof:threshold-tradeoff}。由式\eqref{eq:s1:q-control}，阈值控制期内的隔离比例 $q_c(S)$ 只取决于 $S$，与 $\eta$ 无关。阈值在控制期内只改变两点：控制从哪个 $S^*$ 开始，以及 $S$ 下降得多快。社区中的感染者越多，易感者被感染或隔离得越快，在同一 $S$ 处的下降速率 $\frac{c_0\eta(S-\bar S)}{N}$ 与 $\eta$ 成正比（定理~\ref{thm:s1:qc-structure}的证明）。提高阈值后，需要减少的易感者人数 $S^*-S_c$ 更少，$S$ 也下降得更快，控制时长与成本因而都减少；$S^*$ 较小，启动时的隔离比例 $q_1=q_c(S^*)$ 也较低。代价是总累计新增感染增加，原因有两点。一是启动推迟，易感者的减少有更大一部分在常规控制下完成。由式\eqref{eq:model:full}，社区易感者减少的人数中，被感染者占 $\frac{\beta}{\beta+(1-\beta)q}$；常规控制下的隔离比例 $q_0$ 低于 $q_c(S)$，被感染者所占比例因而更大。二是退出时社区中的感染者更多，退出后的新增感染也更多。清零时间 $t_{\rm end}=t_1+\Delta t+(t_{\rm end}-t_2)$ 中，$t_1$ 随 $\eta$ 增加而 $\Delta t$ 随 $\eta$ 减少，其变化方向因而不定；在补充材料第~\ref{sec:sup:baseline-scan}~节的参数范围内，它随阈值提高而缩短。
+证明见附录~\ref{sec:proof:threshold-tradeoff}。由式\eqref{eq:s1:q-control}，阈值控制期内的隔离比例 $q_c(S)$ 只取决于 $S$，与 $\eta$ 无关。阈值在控制期内只改变两点：控制从哪个 $S^*$ 开始，以及 $S$ 下降得多快。社区中的感染者越多，易感者被感染或隔离得越快，在同一 $S$ 处的下降速率 $\frac{c_0\eta(S-\bar S)}{N}$ 与 $\eta$ 成正比（定理~\ref{thm:s1:qc-structure}的证明）。提高阈值后，需要减少的易感者人数 $S^*-S_c$ 更少，$S$ 也下降得更快，控制时长与成本因而都减少；$S^*$ 较小，启动时的隔离比例 $q_1=q_c(S^*)$ 也较低。代价是总累计感染增加，原因有两点。一是启动推迟，易感者的减少有更大一部分在常规控制下完成。由式\eqref{eq:model:full}，社区易感者减少的人数中，被感染者占 $\frac{\beta}{\beta+(1-\beta)q}$；常规控制下的隔离比例 $q_0$ 低于 $q_c(S)$，被感染者所占比例因而更大。二是退出时社区中的感染者更多，退出后的新增感染也更多。清零时间 $t_{\rm end}=t_1+\Delta t+(t_{\rm end}-t_2)$ 中，$t_1$ 随 $\eta$ 增加而 $\Delta t$ 随 $\eta$ 减少，其变化方向因而不定；在补充材料第~\ref{sec:sup:baseline-scan}~节的参数范围内，它随阈值提高而缩短。
 
-图~\ref{fig:scenario1_summary_eta}中，降低阈值使控制时长和成本成倍增加，总累计新增感染的降幅却较小。$c_0=10$ 时把 $\eta/N$ 从 $2\%$ 降到 $0.2\%$，控制时长由 $15.04$ d 增至 $152.1$ d，二次干预强度成本也增大约十倍，总累计新增感染却只由 $233.8$ 人减至 $173.0$ 人。原因是降低阈值主要放慢了 $S$ 的下降，而下降速度只影响时间，不影响被感染者所占的比例。控制时长与成本都等于 $N/(c_0\eta)$ 乘一个只通过 $S^*$ 依赖阈值的因子（式\eqref{eq:s1:t2}与附录式\eqref{eq:cost:state}），数值模拟中都近似与阈值成反比；总累计新增感染则只通过 $S^*$ 与 $S_{\rm end}$ 依赖阈值（式\eqref{eq:s1:cumulative}）。推论~\ref{cor:s1:threshold-infections}之后“控制时长越短，感染越少”比较的是同一阈值下的不同控制；阈值不同时，与时长有关的一项 $(1-\beta)\gamma\eta\Delta t$ 含乘积 $\eta\Delta t$，由式\eqref{eq:s1:t2}，它也只通过 $S^*$ 依赖阈值。降低阈值因而主要是用成倍延长的控制换取有限的感染减少。各指标随阈值与常规接触率的完整扫描见补充材料第~\ref{sec:sup:baseline-scan}~节。
+图~\ref{fig:scenario1_summary_eta}中，降低阈值使控制时长和成本成倍增加，总累计感染的降幅却较小。$c_0=10$ 时把 $\eta/N$ 从 $2\%$ 降到 $0.2\%$，控制时长由 $15.04$ d 增至 $152.1$ d，二次干预强度成本也增大约十倍，总累计感染却只由 $233.8$ 人减至 $173.0$ 人。原因是降低阈值主要放慢了 $S$ 的下降，而下降速度只影响时间，不影响被感染者所占的比例。控制时长与成本都等于 $N/(c_0\eta)$ 乘一个只通过 $S^*$ 依赖阈值的因子（式\eqref{eq:s1:t2}与附录式\eqref{eq:cost:state}），数值模拟中都近似与阈值成反比；总累计感染则只通过 $S^*$ 与 $S_{\rm end}$ 依赖阈值（式\eqref{eq:s1:cumulative}）。推论~\ref{cor:s1:threshold-infections}之后“控制时长越短，感染越少”比较的是同一阈值下的不同控制；阈值不同时，与时长有关的一项 $(1-\beta)\gamma\eta\Delta t$ 含乘积 $\eta\Delta t$，由式\eqref{eq:s1:t2}，它也只通过 $S^*$ 依赖阈值。降低阈值因而主要是用成倍延长的控制换取有限的感染减少。各指标随阈值与常规接触率的完整扫描见补充材料第~\ref{sec:sup:baseline-scan}~节。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4bj/threshold_tradeoff.pdf}
-\caption{基准参数下仅隔离控制的阈值取舍：(a) 控制时长 $\Delta t$ 与 (b) 成本 $J$ 对总累计新增感染。$c_0=5,8,10,12\ \mathrm d^{-1}$ 各一条曲线（颜色区分），$\eta/N$ 由 $0.2\%$ 变到 $5\%$，沿曲线自右向左阈值降低，其余参数同图~\ref{fig:scenario1:single-sim}；标记形状区分 $\eta/N=0.2\%,0.5\%,1\%,2\%,5\%$。时间与成本以天计，累计新增感染以人计。}
+\includegraphics[width=\textwidth]{figures/new4bp/threshold_tradeoff.pdf}
+\caption{基准参数下仅隔离控制的阈值取舍：(a) 控制时长 $\Delta t$ 与 (b) 成本 $J$ 对总累计感染。$c_0=5,8,10,12\ \mathrm d^{-1}$ 各一条曲线（颜色区分），$\eta/N$ 由 $0.2\%$ 变到 $5\%$，沿曲线自右向左阈值降低，其余参数同图~\ref{fig:scenario1:single-sim}；标记形状区分 $\eta/N=0.2\%,0.5\%,1\%,2\%,5\%$。时间与成本以天计，累计感染以人计。}
 \label{fig:scenario1_summary_eta}
 \end{figure}

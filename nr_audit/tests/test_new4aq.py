@@ -29,7 +29,7 @@ def test_routine_readings_match_table4(rec):
     # 表 4 中的整数与正文的取整
     assert f"常规控制 & {round(r['routine_peak_I'])} & {round(r['routine_total'])} &" in xt
     sentence = (rf"常规控制下 $I$ 的峰值约 ${r['routine_peak_I'] / 1e6:.2f}\times10^6$ 人，约为阈值的 "
-                rf"${r['routine_peak_over_eta']:.0f}$ 倍，总累计新增感染约 ${r['routine_total'] / 1e6:.2f}\times10^6$ 人")
+                rf"${r['routine_peak_over_eta']:.0f}$ 倍，总累计感染约 ${r['routine_total'] / 1e6:.2f}\times10^6$ 人")
     assert sentence in xt
     assert rf"仅隔离控制约 ${r['q_only_total'] / 1e6:.2f}\times10^6$ 人、成本最优控制约 ${r['opt_total'] / 1e6:.2f}\times10^6$ 人，约为常规控制的一半" in xt
     assert 0.45 < r['q_only_over_routine'] < 0.55 and 0.45 < r['opt_over_routine'] < 0.55

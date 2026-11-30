@@ -70,6 +70,6 @@ def test_curves_and_text_numbers(receipt):
     t = c['text_numbers']
     text = (ROOT / 'paper/sections/03_single_control.tex').read_text(encoding='utf-8')
     assert f"控制时长由 ${t['dt_2']:.2f}$ d 增至 ${t['dt_02']:.1f}$ d" in text
-    assert f"总累计新增感染却只由 ${t['itcum_2']:.1f}$ 人减至 ${t['itcum_02']:.1f}$ 人" in text
+    assert f"总累计感染却只由 ${t['itcum_2']:.1f}$ 人减至 ${t['itcum_02']:.1f}$ 人" in text
     assert 9.5 < t['J_02'] / t['J_2'] < 10.5                   # 正文“成本也增大约十倍”
     assert t['tend_02'] > t['tend_2']                          # 正文“清零时间也随阈值提高而缩短”

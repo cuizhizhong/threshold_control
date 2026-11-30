@@ -14,7 +14,7 @@ def test_ch6_wording():
     BL = (ROOT / 'nr_audit/results/new4bl_fig4.json').exists()
     s1 = text('paper/supplement_sections/S1_medical.tex')
     for s in (
-        '计算采用无回流模型',
+        '计算采用模型\\eqref{eq:model:full}',
         '比较三种控制时，成本权重取默认值',
         '积分时控制作为预先算出的时间函数输入',
         '的相图在 $(r,S)$ 网格上计算',

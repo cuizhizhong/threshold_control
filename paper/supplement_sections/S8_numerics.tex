@@ -1,6 +1,6 @@
 \section{数值方法与核验}
 \label{sec:sup:numerics}
-各指标的计算方式见正文第~\ref{sec:num:methods}~节，本节给出无回流模型下的求解器设置与核验。完整仓室方程的数值积分用于计算两感染仓室人数之和的峰值（第~\ref{sec:sup:medical-link}~节），并核对其余指标。核对时将预先计算的时间控制函数代入完整仓室方程。
+各指标的计算方式见正文第~\ref{sec:num:methods}~节，本节给出正文模型\eqref{eq:model:full}的求解器设置与核验。完整仓室方程的数值积分用于计算两感染仓室人数之和的峰值（第~\ref{sec:sup:medical-link}~节），并核对其余指标。核对时将预先计算的时间控制函数代入完整仓室方程。
 
 完整方程在人数除以 $N$ 的变量下用 DOP853 求解，rtol 取 $10^{-12}$，最大步长取 $0.5$ d，各分量的 atol 分别设置。西安的初始感染人数极小，计算中以 $\ln(I/N)$ 为变量积分，以保持正性并控制感染人数的相对误差。启动时刻由 $I=\eta$ 的向上穿越事件确定。退出按预先计算的控制时长执行，并用 $S=S_c$ 的向下穿越事件核对。清零时刻由 $I=1$ 的向下穿越事件确定，阈值策略在退出后检测，TDINN 与常规控制从初始时刻起检测。日新增病例取相邻整数日累计量之差。
 
@@ -21,7 +21,7 @@
 \midrule
 控制网格 $N_x$ & $N_x=2001,4001,8001$；两组参数的 $r=2$、表~\ref{tab:joint:weight-transitions}转折附近的权重，共 $10$ 组，每组 $200$ 个状态 & 网格搜索所得最小值低于求根法结果的最大相对差约为 $\nrConvNxMaxGap$\\
 状态网格 $N_z$ & $N_z=1001,2001,4001$ 对 $8001$，同样 $10$ 组的成本最优控制 & $\Delta t$、$J$ 的最大相对差 $\nrConvNzAllMaxRel$；$N_z=8001$ 与分段 quad 的最大相对差 $\nrConvNzQuadMaxRel$\\
-积分容差 & 三档：基准（rtol $10^{-12}$、atol 比例 $1$、最大步长 $0.5$ d），收紧（$10^{-13}$、$0.1$、$0.25$ d），放宽（$10^{-11}$、$10$、$1$ d）；两组参数的三种控制、TDINN 与常规控制 & 阈值策略各指标（$t_1$、$\Delta t$、$J$、$t_{\rm end}$、总累计新增感染、新增隔离易感者人数、$\frac{\max(I+I_q)}{\eta}$）的最大相对变化约 $\nrConvTolMaxRel$\\
+积分容差 & 三档：基准（rtol $10^{-12}$、atol 比例 $1$、最大步长 $0.5$ d），收紧（$10^{-13}$、$0.1$、$0.25$ d），放宽（$10^{-11}$、$10$、$1$ d）；两组参数的三种控制、TDINN 与常规控制 & 阈值策略各指标（$t_1$、$\Delta t$、$J$、$t_{\rm end}$、总累计感染、新增隔离易感者人数、$\frac{\max(I+I_q)}{\eta}$）的最大相对变化约 $\nrConvTolMaxRel$\\
 \bottomrule
 \end{tabularx}
 \begin{tablenotes}[flushleft]\footnotesize
@@ -30,4 +30,4 @@
 \end{threeparttable}
 \end{table}
 
-基准档下，仅隔离控制在阈值控制期内 $I$ 偏离 $\eta$ 的最大值，基准参数与西安参数分别约为 $\nrPlateauDevBase$ 人与 $\nrPlateauDevXian$ 人。对两组参数的三种阈值控制，三档容差下 $I$ 偏离 $\eta$ 的最大值不超过 $\nrConvPlateauMax$ 人，退出时 $S$ 与 $S_c$ 之差不超过 $\nrConvExitMax$ 人。包括 TDINN 与常规控制在内，人口守恒残差不超过 $\nrConvMassMax$ 人。上述三项最大残差均出现在西安参数下；累计新增感染恒等式的残差与初始易感者人数之比约为 $\nrIdentityMaxRel$。统计至清零时间的 TDINN 总累计新增感染，在收紧容差并把最大步长减半后的变化不超过 $\nrTdinnTolChange$ 人。
+基准档下，仅隔离控制在阈值控制期内 $I$ 偏离 $\eta$ 的最大值，基准参数与西安参数分别约为 $\nrPlateauDevBase$ 人与 $\nrPlateauDevXian$ 人。对两组参数的三种阈值控制，三档容差下 $I$ 偏离 $\eta$ 的最大值不超过 $\nrConvPlateauMax$ 人，退出时 $S$ 与 $S_c$ 之差不超过 $\nrConvExitMax$ 人。包括 TDINN 与常规控制在内，人口守恒残差不超过 $\nrConvMassMax$ 人。上述三项最大残差均出现在西安参数下；累计感染恒等式的残差与初始易感者人数之比约为 $\nrIdentityMaxRel$。统计至清零时间的 TDINN 总累计感染，在收紧容差并把最大步长减半后的变化不超过 $\nrTdinnTolChange$ 人。

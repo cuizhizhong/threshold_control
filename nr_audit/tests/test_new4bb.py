@@ -12,15 +12,15 @@ def test_ch7_wording():
     xt = text('paper/sections/07_xian.tex')
     s72, s73 = xt.split('\\subsection{控制组合}')[1].split('\\subsection{与实际干预的对照}')
     for s in (
-        '本节计算西安参数下阈值策略所需的干预强度、控制时长与涉及的人数',
+        '本节把阈值策略置于西安这一高传播、大人口疫情参数下，检验其所需的干预强度、控制时长、追踪工作量与退出代价',
         '先用 TDINN 方法从西安的病例数据推断接触率与隔离比例的时间序列，再用参数化函数拟合这些序列',
         '本文只用最小二乘估计初始感染人数 $I_0$',
         '按 He 等的处理' if (ROOT / 'paper/revision_notes/NEW_4be_terms.md').exists() else '沿用 He 等的病例对应方式',
         '仅隔离控制与成本最优控制的启动时刻',
         '日新增病例与模型拟合结果',
         '控制时长远长于基准算例，原因是设计阈值只占人口的 $0.1\\%$',
-        ('仅隔离控制截至清零时的总累计新增感染减少约' if (ROOT / 'paper/revision_notes/NEW_4be_terms.md').exists()
-         else '仅隔离控制到清零时间的总累计新增感染减少约'),
+        ('仅隔离控制截至清零时的总累计感染减少约' if (ROOT / 'paper/revision_notes/NEW_4be_terms.md').exists()
+         else '仅隔离控制到清零时间的总累计感染减少约'),
         '仅减少接触仍保留常规的追踪隔离',
         '启动时的易感者人数 $S^*$ 大于 $S_{\\rm sw}$',
         '后段接触率相对 $c_0$ 的最大降幅约为 $28.2\\%$',

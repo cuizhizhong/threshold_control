@@ -1,0 +1,222 @@
+{
+ "generated": "2026-11-30T17:16:20",
+ "git_head": "bf387552bb99e8dada71a62e1bcf4e555d5feb9d",
+ "script": "nr_audit/plot_new4bp_icum.py",
+ "authorization": "作者 2026-11-30 决定（方案 B + I_cum）：全文只保留总累计感染记号 I_cum，删去未再引用的分项符号并同步重绘 5 幅图件",
+ "reuses": "plot_new4bj_figures 的数据缓存、版面与样式",
+ "figures": {
+  "threshold_tradeoff": {
+   "inputs": {
+    "reproducibility/results/20261003_release_final/baseline/landscape_summary.csv": "ba26060cae0f4b14cc0ff8aa655795ee7313e7a46d5ea6246c4f28841e2919d9",
+    "reproducibility/results/20261003_release_final/baseline/eta_sensitivity_c0_10.csv": "364694faa4198b46e657d884d67907814fe391aba921a997af3d77103801b388"
+   },
+   "checks_equal_new4r": true,
+   "output": {
+    "pdf": "paper/figures/new4bp/threshold_tradeoff.pdf",
+    "sha256": "1974d2dcee8aa5b2bc642ad1edc4da4f27161ef047852d9d573875bfc6487bd8",
+    "size_mm": [
+     159.79700916666667,
+     66.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "10": 6,
+     "9": 10
+    }
+   },
+   "superseded": {
+    "path": "paper/figures/new4bj/threshold_tradeoff.pdf",
+    "sha256": "0354eee402977c2654ce59dde6a7f2413097796ab7c995fd38c46dcee8c2e72c"
+   },
+   "relabeled": {
+    "old": "$I_{t_{\\rm cum}}$",
+    "new": "$I_{\\rm cum}$",
+    "hits": 2
+   }
+  },
+  "xian_strategy_process": {
+   "inputs": {
+    "nr_audit/results/new4w/xian_theta001.json": {
+     "sha256": "f8d2e752d6e0eb42d6043aee361ed908b901d8be0bd7a3ae5ab7dc24861786c1",
+     "content_sha256": "f8d2e752d6e0eb42d6043aee361ed908b901d8be0bd7a3ae5ab7dc24861786c1"
+    },
+    "nr_audit/results/new4w/xian_capacity.npz": {
+     "sha256": "8822dcbdaba0f396c79eb77b60dd85635f774572a7d237176e138326e575b52e",
+     "content_sha256": "8da5a7505772899ea2fd0eb86c98a386fabc71523d82bcea82cc765533b59951"
+    },
+    "nr_audit/results/new4w/xian_phase.npz": {
+     "sha256": "f161d67afe24cc972f9b4bd5d9224eca6bda3bc76287bee458ef9ddc2f9eedfb",
+     "content_sha256": "af05949a6d1dcb41ae04ffeb4c412f218e4b616d6c2dfc52a232f53a82ef9c92"
+    },
+    "nr_audit/results/new4w/xian_trajectories.csv": {
+     "sha256": "791b08fa5f4b1b2d400bda05b7fb49c8dc73c770a3d74e4c02086fe32b7d074c",
+     "content_sha256": "bd9f593da2ff2e536d213d8f8a02715d8b29097b0a82668ef0ecec6f55e4303b"
+    },
+    "reproducibility/results/20261003_release_final/xian/timeseries.csv": {
+     "sha256": "29014ddcba1d811e8f0cd8b164f7ed008bd143f1392e81fc4368bd52cd909bbe",
+     "content_sha256": "e29e2b52c8a400348f762aa9296be9c6e47f521f2ff5a6ac2594b3f9022b4456"
+    },
+    "reproducibility/results/20261003_release_final/xian/observed.csv": {
+     "sha256": "c634b0b4f637c71bbeaa91328adeba464aa74b18db0db26ae8a00489b79ce43a",
+     "content_sha256": "a0f71b961267689f6de51c3f973156abba83f92b1be5c150754cb24dad707467"
+    },
+    "reproducibility/results/20261003_release_final/xian/heatmap.csv": {
+     "sha256": "431ea0cb1b56a3387fe12ffaddd4a25ccff0df0f8a4acda56d1aa6ac27b4d2eb",
+     "content_sha256": "a86b399846271faf7feb0d1dc74316c1c6d80db2a0a6805d82e3088563154b31"
+    },
+    "reproducibility/results/20261003_release_final/xian/reference.json": {
+     "sha256": "b920deaf55f771958433ab27f32ca1606393c9ae7b96d3361aee053af097bc45",
+     "content_sha256": "cbc58d8aa103c95061215c8690713f28dde80417e040d83ec5adaf143aab67fa"
+    }
+   },
+   "checks": {
+    "t1": 16.20457506824413,
+    "t2": 186.8346847054701,
+    "t2_opt": 234.307319400039,
+    "eta": 13163.0,
+    "t_obs_end": 39.0,
+    "xend": 436.7900297871556,
+    "q_only": {
+     "t1_traj": 16.204575068244097,
+     "t2_traj": 186.83468470542837,
+     "I_dev_max": 5.218048215738236e-15,
+     "Itcum_end": 2293938.6965223043,
+     "t_end": 389.3173950925421
+    },
+    "cost_optimal": {
+     "t1_traj": 16.204575068244097,
+     "t2_traj": 234.30731940004347,
+     "I_dev_max": 2.4424906541753444e-15,
+     "Itcum_end": 2450824.181393621,
+     "t_end": 436.7900297871556,
+     "c_min": 9.250144297170252
+    },
+    "pdf_sha256": "3a9f4c970f5d59c39c5e2d9a74d0389dbe6323b35b55cf5dee2b87cca2d0eb77"
+   },
+   "output": {
+    "pdf": "paper/figures/new4bp/xian_strategy_process.pdf",
+    "sha256": "3a9f4c970f5d59c39c5e2d9a74d0389dbe6323b35b55cf5dee2b87cca2d0eb77",
+    "size_mm": [
+     159.79700916666667,
+     150.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "8.5": 8,
+     "10": 12,
+     "9": 7
+    }
+   },
+   "superseded": {
+    "path": "paper/figures/new4bj/xian_strategy_process.pdf",
+    "sha256": "f1ccca4fcc0019f8dde3a68da5d9f724595fb1ca1eadb38e27414a9fd172d85d"
+   },
+   "relabeled": {
+    "old": "$I_{t_{\\rm cum}}(t)$",
+    "new": "$I_{\\rm cum}(t)$",
+    "hits": 1
+   }
+  },
+  "S1": {
+   "source": "preview_style_curves.metric_summaries（原 MATLAB 几何，逐数组核对）",
+   "output": {
+    "pdf": "paper/figures/new4bp/S1.pdf",
+    "sha256": "24e3b2c6de8288dca0730fc4920bba9775df330c7729a97888d2790a5eb81f97",
+    "size_mm": [
+     159.79700916666667,
+     112.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "10": 18,
+     "9": 67
+    }
+   },
+   "superseded": {
+    "path": "paper/figures/new4bj/S1.pdf",
+    "sha256": "8d7f2a0c35d373c692cd1e26063c921d28bc25e08b39d10c180b95fabc014139"
+   },
+   "relabeled": {
+    "old": "$I_{t_{\\rm cum}}$",
+    "new": "$I_{\\rm cum}$",
+    "hits": 1
+   }
+  },
+  "S2": {
+   "source": "preview_style_curves.metric_summaries（原 MATLAB 几何，逐数组核对）",
+   "output": {
+    "pdf": "paper/figures/new4bp/S2.pdf",
+    "sha256": "63ed4d2bddb5d5b47e77edb140a38ce19a0ba6f072a5e2b4d16e0cc469dc2986",
+    "size_mm": [
+     159.79700916666667,
+     112.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "10": 18,
+     "9": 62
+    }
+   },
+   "superseded": {
+    "path": "paper/figures/new4bj/S2.pdf",
+    "sha256": "80cb3512a619d9c4dde6bc8d87bdc21feab548b6da95f8ec577e4529bba58f9b"
+   },
+   "relabeled": {
+    "old": "$I_{t_{\\rm cum}}$",
+    "new": "$I_{\\rm cum}$",
+    "hits": 1
+   }
+  },
+  "S4": {
+   "source": "preview_style_heatmaps.preview_s4（已登记缓存，不重算边界）",
+   "output": {
+    "pdf": "paper/figures/new4bp/S4.pdf",
+    "sha256": "2ceb14ec01daf1a93be48da48c7c91f69b492a4d27e93bbb64661eaf50a0c9ab",
+    "size_mm": [
+     159.79700916666667,
+     128.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "8.5": 20,
+     "10": 16,
+     "9": 79
+    }
+   },
+   "superseded": {
+    "path": "paper/figures/new4bj/S4.pdf",
+    "sha256": "20295cedf7772153faf8e7c5baeb82a72b09d14cc0bc5cae6e1a3b7475f42c41"
+   },
+   "relabeled": {
+    "old": "$I_{t_{\\rm cum}}$",
+    "new": "$I_{\\rm cum}$",
+    "hits": 1
+   }
+  }
+ },
+ "scientific_activity": {
+  "ode_solves": 0,
+  "optimization_solves": 0,
+  "fits": 0
+ }
+}

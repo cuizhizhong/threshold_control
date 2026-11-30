@@ -75,7 +75,7 @@ def test_appendix_wording():
                 *(() if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() else ('eq:joint:balance',)),
                 'eq:proof:cost-E', 'lem:proof:fold-free', 'eq:s1:post-orbit'):
         assert a.count('\\label{' + lab + '}') == 1, lab
-    assert '本附录取 $w_c=1$、$w_q=2$' in b and r'$dt=-\frac{N\,dS}{c_0\eta(S_c-\bar S)}$' in b
+    assert '本附录对一般权重 $w_c,w_q>0$' in b and r'$dt=-\frac{N\,dS}{c_0\eta(S_c-\bar S)}$' in b
     assert '\\begin{proof}' not in b                     # 附录 B 是计算，不套证明环境
 
 

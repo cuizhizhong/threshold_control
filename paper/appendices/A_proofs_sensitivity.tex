@@ -117,12 +117,10 @@ $\partial q_1/\partial\eta=\gamma N[\beta c_0(S^*)^2]^{-1}\partial S^*/\partial\
 
 (ii) 由式\eqref{eq:s1:S-analytic}，$dt=-\frac{N\,dS}{c_0\eta(S-\bar S)}$。仅隔离控制下接触项为零，$\frac{q_c(S)-q_0}{1-q_0}=1-S_c/S$，故
 \begin{equation}
-J_q=\frac{N}{c_0\eta}\int_{S_c}^{S^*}\frac{1-S_c/S}{S-\bar S}\,dS,
-\qquad
 J=\frac{w_qN}{c_0\eta}\int_{S_c}^{S^*}\frac{(1-S_c/S)^2}{S-\bar S}\,dS.
 \label{eq:cost:state}
 \end{equation}
-上述积分的闭式表达式见附录~\ref{app:cost}。$\Delta t$、$J_q$、$J$ 都有 $\frac{N}{c_0\eta}\int_{S_c}^{S^*}g(S)\,dS$ 的形式，$g$ 依次为 $\frac1{S-\bar S}$、$\frac{1-S_c/S}{S-\bar S}$、$\frac{w_q(1-S_c/S)^2}{S-\bar S}$，都不含 $\eta$，且在 $(S_c,S^*]$ 上为正。求导得
+上述积分的闭式表达式见附录~\ref{app:cost}。$\Delta t$ 与 $J$ 都有 $\frac{N}{c_0\eta}\int_{S_c}^{S^*}g(S)\,dS$ 的形式，$g$ 依次为 $\frac1{S-\bar S}$ 与 $\frac{w_q(1-S_c/S)^2}{S-\bar S}$，都不含 $\eta$，且在 $(S_c,S^*]$ 上为正。求导得
 \[
 \frac{\partial}{\partial\eta}\left[\frac{N}{c_0\eta}\int_{S_c}^{S^*}g(S)\,dS\right]
 =-\frac{N}{c_0\eta^2}\int_{S_c}^{S^*}g(S)\,dS
@@ -137,7 +135,7 @@ J=\frac{w_qN}{c_0\eta}\int_{S_c}^{S^*}\frac{(1-S_c/S)^2}{S-\bar S}\,dS.
 \]
 由定理~\ref{thm:s1:qc-structure}的证明，$\beta+(1-\beta)q_c(S)=1-\bar S/S$，故 $\frac{\beta S^*}{S^*-\bar S}=\frac{\beta}{\beta+(1-\beta)q_1}$。对式\eqref{eq:s1:cumulative}求导，得
 \begin{equation}
-\frac{\partial\Itcum(t_{\rm end})}{\partial\eta}
+\frac{\partial I_{\rm cum}(t_{\rm end})}{\partial\eta}
 =\left[\frac{\beta}{\beta+(1-\beta)q_1}-\frac{\beta}{\beta+(1-\beta)q_0}\right]\frac{\partial S^*}{\partial\eta}
 -\frac{\beta}{\beta+(1-\beta)q_0}\frac{\partial S_{\rm end}}{\partial\eta}.
 \label{eq:cumulative-eta}
@@ -279,5 +277,5 @@ A(p_2)+r_2B(p_2)&\le A(p_1)+r_2B(p_1).
 \]
 而左侧等于 $\int_{\zeta_1}^{\zeta_2}\int_{p_2}^{p_1}G_{p\zeta}\,dp\,d\zeta<0$，矛盾。所以最优的 $p$ 随 $\zeta$ 不减，由 $q=1-\frac{1-q_0}{p}$，隔离比例随 $S$ 不减，即随时间不增。
 
-(iii) 由 (i) 与定理~\ref{thm:joint:comparison}，控制时长与阈值控制期累计新增感染随 $r$ 不减，新增隔离易感者人数不增。对任一允许控制，$J/w_c$ 是 $r$ 的不减仿射函数，斜率为 $\int_{t_1}^{t_2}u_q^2\,dt$；$J_{\min}/w_c$ 是这族函数的下确界，因而凹且不减。仅隔离控制的 $J[c_0]/w_c$ 与 $r$ 成正比，由 $0\le J_{\min}\le J[c_0]$，$\lim_{r\to0^{+}}J_{\min}/w_c=0$，再由凹性，$J_{\min}/J[c_0]$ 随 $r$ 不增。
+(iii) 由 (i) 与定理~\ref{thm:joint:comparison}，控制时长与阈值控制期累计感染随 $r$ 不减，新增隔离易感者人数不增。对任一允许控制，$J/w_c$ 是 $r$ 的不减仿射函数，斜率为 $\int_{t_1}^{t_2}u_q^2\,dt$；$J_{\min}/w_c$ 是这族函数的下确界，因而凹且不减。仅隔离控制的 $J[c_0]/w_c$ 与 $r$ 成正比，由 $0\le J_{\min}\le J[c_0]$，$\lim_{r\to0^{+}}J_{\min}/w_c=0$，再由凹性，$J_{\min}/J[c_0]$ 随 $r$ 不增。
 \end{proof}

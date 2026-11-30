@@ -1,27 +1,18 @@
 \section{成本积分}
 \label{app:cost}
-本附录取 $w_c=1$、$w_q=2$，计算两种单控制的成本。
+本附录对一般权重 $w_c,w_q>0$，计算两种单控制的二次干预强度成本 $J$。
 \subsection{仅隔离控制}
-仅隔离控制下 $J_q$ 与 $J$ 的积分表达式见式\eqref{eq:cost:state}。由式\eqref{eq:s1:barS}，$0<\bar S<S_c$。在 $[S_c,S^*]$ 上，两个被积函数的部分分式分解为
-\begin{align*}
-\frac{1-S_c/S}{S-\bar S}
-&=\frac{S_c/\bar S}{S}
- +\frac{1-S_c/\bar S}{S-\bar S},\\
+仅隔离控制下 $J$ 的积分表达式见式\eqref{eq:cost:state}。由式\eqref{eq:s1:barS}，$0<\bar S<S_c$。在 $[S_c,S^*]$ 上，被积函数的部分分式分解为
+\[
 \frac{(1-S_c/S)^2}{S-\bar S}
-&=\frac{S_c(2\bar S-S_c)}{\bar S^2S}
+=\frac{S_c(2\bar S-S_c)}{\bar S^2S}
 -\frac{S_c^2}{\bar S S^2}
 +\frac{(1-S_c/\bar S)^2}{S-\bar S}.
-\end{align*}
+\]
 在 $[S_c,S^*]$ 上逐项积分，得
 \begin{equation}
-J_q=\frac{N}{c_0\eta}\left[
-\frac{S_c}{\bar S}\ln\frac{S^*}{S_c}
-+\left(1-\frac{S_c}{\bar S}\right)\ln\frac{S^*-\bar S}{S_c-\bar S}\right],
-\label{eq:cost:closed-linear}
-\end{equation}
-\begin{equation}
 \begin{split}
-J=\frac{2N}{c_0\eta}\bigg[&
+J=\frac{w_qN}{c_0\eta}\bigg[&
 \frac{S_c(2\bar S-S_c)}{\bar S^2}\ln\frac{S^*}{S_c}
 +\frac{S_c^2}{\bar S}\left(\frac1{S^*}-\frac1{S_c}\right)\\
 &+\left(1-\frac{S_c}{\bar S}\right)^2
@@ -34,11 +25,11 @@ $\bar S$ 很小或 $S^*$ 接近 $S_c$ 时，闭式表达式中有相近的量相
 \subsection{仅减少接触}
 仅减少接触时 $c_c(S)=\frac{c_0S_c}{S}$、$q\equiv q_0$，隔离项为零。由式\eqref{eq:joint:Sdot}，$c_c(S)S-c_0\bar S=c_0(S_c-\bar S)$，故 $dt=-\frac{N\,dS}{c_0\eta(S_c-\bar S)}$。接触项的归一化强度为 $1-c_c(S)/c_0=1-S_c/S$，代入式\eqref{eq:joint:cost}与\eqref{eq:joint:cost-integrand}，得
 \[
-J=\frac{N}{c_0\eta(S_c-\bar S)}\int_{S_c}^{S^*}\left(1-\frac{S_c}{S}\right)^2\,dS.
+J=\frac{w_cN}{c_0\eta(S_c-\bar S)}\int_{S_c}^{S^*}\left(1-\frac{S_c}{S}\right)^2\,dS.
 \]
 展开被积函数为 $1-2S_c/S+S_c^2/S^2$ 并逐项积分，即得
 \begin{equation}
-J=\frac{N}{c_0\eta(S_c-\bar S)}
+J=\frac{w_cN}{c_0\eta(S_c-\bar S)}
 \left[S^*-\frac{S_c^2}{S^*}-2S_c\ln\frac{S^*}{S_c}\right].
 \label{eq:joint:contact-cost}
 \end{equation}
