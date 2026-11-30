@@ -4,11 +4,11 @@
 
 ## 1. 当前状态
 
-- **NEW-4bo / NEW-4bp 中文稿封版收尾与累计感染记号统一（2026-11-30，已提交并推送 `origin/paper/submission-ready`）**：
+- **NEW-4bo / NEW-4bp 累计感染记号统一与审阅小修（2026-11-30，已提交并推送 `origin/paper/submission-ready`）**：
   - 全稿统一改称“累计感染 / 总累计感染”（0 残留“累计新增感染”），删去全稿未再引用的分项符号与 `\Itcum` 宏，2.4 节直接定义 $I_{\mathrm{cum}}(T)=\int_0^T\frac{\beta c}{N}SI\,dt$（明写不含初始感染者）；复用既有数据重绘 5 幅受影响图件至 `paper/figures/new4bp/`（图 3、图 8、补充图 S1、S2、S4，`nr_audit/plot_new4bp_icum.py`）。
   - 修复图 6(b) 右下角 `Jan 17` 轻微裁切，重绘至 `paper/figures/new4bo/xian_observed_fit.pdf`（`nr_audit/plot_new4bo_fig6.py`）。
   - 删去未再引用的线性强度积分符号 $J_c,J_q$（含式 `eq:cost:linear`、`eq:cost:closed-linear` 与命题 3.7(ii) 中的 $J_q$），附录 B 两种单控制成本统一改写为一般权重 $w_c,w_q>0$；定理 4.1 证明补入 $S(t)$ 及其反函数为 Lipschitz 函数、把零测集映为零测集以保持可测性与几乎处处相等；全稿“回流”统一改称“解除隔离（返回社区）”；第 7 章同步补无潜伏期初期增长较快说明与 14 d 解除隔离情景衔接。
-  - 正文 32 页、补充材料 13 页，0 未定义引用 / 0 警告，`nr_audit/tests` 491 项测试全部通过（含新增 `test_new4bp.py`）；记录 `paper/revision_notes/NEW_4bp_closeout.md`。
+  - 正文 32 页、补充材料 13 页，0 未定义引用 / 0 警告，`nr_audit/tests` 491 项测试全部通过（含新增 `test_new4bp.py`）；记录 `paper/revision_notes/NEW_4bp_icum_and_fixes.md`。后续计划继续修改第 5、6、7 章。
 
 - **二次成本下阈值策略定位与自由最优说明（2026-11-30，已提交并推送 `origin/paper/submission-ready`）**：修订引言（触发式策略框架定位）、第 5 章首段（在 $\mathcal{A}(\eta)$ 内最小化 $J$ 的动机）与第 8 章末句（二次成本下自由最优控制提前平滑启动，自治、自由终端时间下沿 $I=\eta$ 弧段由最优性原理仍服从 $c_c^*(S)$）。陈述 0 变化，正文 32 页、补充材料 13 页，均 0 未定义引用、0 超 10pt 溢出，489 项测试通过。
 

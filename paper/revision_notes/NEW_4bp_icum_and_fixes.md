@@ -1,4 +1,4 @@
-# NEW-4bo / NEW-4bp：中文稿封版收尾与累计感染记号统一
+# NEW-4bo / NEW-4bp：累计感染记号统一与审阅小修
 
 - **日期**：2026-11-30
 - **基准提交**：`bf387552bb99e8dada71a62e1bcf4e555d5feb9d`
@@ -14,7 +14,7 @@
 2. **图 6 裁切修复（NEW-4bo）**
    - 经 `nr_audit/plot_new4bo_fig6.py` 将 `subplots_adjust(right=...)` 由 `0.985` 微调为 `0.965`，消除图 6(b) 右下角 `Jan 17` 轻微裁切，输出 `paper/figures/new4bo/xian_observed_fit.pdf`，收据 `nr_audit/results/new4bo_fig6.json`。
 
-3. **中文稿封版收尾**
+3. **其余局部修订**
    - **清理孤儿符号与一般权重化**：删去 2.4 节、命题 3.7(ii)、附录 A 与附录 B 中未再引用的 $J_c,J_q$ 及两个废弃标签 `eq:cost:linear`、`eq:cost:closed-linear`；附录 B 两种单控制成本公式统一改写为一般权重 $w_c,w_q>0$。
    - **定理 4.1 证明补严**：明确 $S(t)$ 及其反函数 $t(S)$ 均为 Lipschitz 函数，把零测集映为零测集，从而复合保持可测性与几乎处处相等。
    - **术语与细节统一**：全稿“回流”统一改称“解除隔离（返回社区）”；第 7.1 节补无潜伏期模型初期增长较快的说明；同步 `AGENTS.md` 术语表与受影响的回归测试及内容哈希（`nr_audit/manuscript_path_migration_NEW4g.json`）。
