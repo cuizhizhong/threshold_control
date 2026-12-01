@@ -18,6 +18,8 @@ BM5 = (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() and '## 5 ' in 
     ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').read_text(encoding='utf-8')
 if BM5:
     BK_GONE.add('允许控制 $c_c$ 使 $J$ 达到最小值')
+# 2026-12-01 第 5.2 节精简：命题 5.3 重写为不退化为两种单控制，引导句相应改写
+BK_GONE.add('对任意正权重都可以判定')
 
 
 def text(rel):

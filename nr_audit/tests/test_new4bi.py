@@ -32,8 +32,8 @@ def test_notation():
     assert 'c_{\\rm D}(t)&=(12.8872-3.4625)e^{-(0.0463t)^2}+3.4625' in xt
     assert 'q_{\\rm D}(t)&=(0.3230-0.9844)e^{-(0.0452t)^2}+0.9844' in xt
     assert 'r_*(b)=\\frac{16}{\\bigl(b+\\sqrt{b^2-8b+8}\\bigr)^2}' in tex['05_quadratic_cost.tex']
-    # S_sw、zeta_sw 不改
-    assert allt.count('S_{\\rm sw}') >= (69 if AU16 else 70) and 'zeta_{\\rm sw}' in allt
+    # S_sw、zeta_sw 不改（2026-12-01 第 5.2 节去重删去两处重复出现的 S_{\rm sw}，记号本身不变）
+    assert allt.count('S_{\\rm sw}') >= (68 if AU16 else 70) and 'zeta_{\\rm sw}' in allt
 
 
 def test_figure_s5_relabel():
