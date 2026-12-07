@@ -15,9 +15,12 @@ def text(rel):
 def test_structure():
     a = text('paper/appendices/A_proofs_sensitivity.tex')
     assert re.findall(r'\\subsection\{(.*?)\}', a) == ['模型与阈值策略', '仅隔离控制', '成本最优控制']
-    for lab in ('sec:proof:model-positive', 'sec:proof:threshold-rationale', 'sec:proof:post-dynamics',
-                'sec:proof:start-sensitivity', 'sec:proof:threshold-tradeoff', 'sec:proof:cost-structure',
-                'sec:proof:terminal-allocation', 'sec:proof:weight-monotone'):
+    expected_labs = ['sec:proof:model-positive', 'sec:proof:threshold-rationale', 'sec:proof:post-dynamics',
+                     'sec:proof:start-sensitivity', 'sec:proof:threshold-tradeoff', 'sec:proof:cost-structure',
+                     'sec:proof:weight-monotone']
+    if not (ROOT / 'nr_audit/results/new4bq_phase_uc.json').exists():
+        expected_labs.append('sec:proof:terminal-allocation')
+    for lab in expected_labs:
         assert a.count('\\label{' + lab + '}') == 1, lab
     c4, c5 = text('paper/sections/04_joint_control.tex'), text('paper/sections/05_quadratic_cost.tex')
     for t, lab in ((c4, 'thm:joint:representation'), (c5, 'thm:joint:cost-minimum')):

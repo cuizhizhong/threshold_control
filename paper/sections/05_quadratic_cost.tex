@@ -15,7 +15,7 @@ f(S,c)=
 {cS-c_0\bar S}.
 \label{eq:joint:cost-integrand}
 \end{equation}
-被积项 $(N/\eta)f(S,c)$ 是单位时间的成本除以 $S$ 的下降速率（式\eqref{eq:joint:Sdot}），即 $S$ 每减少一人所付的成本。分子是两种归一化强度的平方加权和。减少接触的归一化强度为 $\frac{c_0-c}{c_0}$，加强隔离的归一化强度为
+被积项 $(N/\eta)f(S,c)$ 是单位时间的成本除以 $S$ 的下降速率（式\eqref{eq:joint:Sdot}），即 $S$ 每减少一人所付的成本。分子是两种归一化强度的平方加权和。减少接触的归一化强度为 $\frac{c_0-c}{c_0}$；对应的隔离比例 $q$ 由式\eqref{eq:joint:q}确定，加强隔离的归一化强度为
 \[
 \frac{q-q_0}{1-q_0}=1-\frac{c_0S_c}{cS}.
 \]
@@ -65,12 +65,33 @@ $\Phi(S,\cdot)$ 与 $\partial f/\partial c$ 同号，是 $c$ 的五次多项式�
 
 \subsection{最优组合的结构}
 \label{sec:joint:cost-structure}
-记隔离与接触的成本权重之比为 $r=w_q/w_c$。最优组合的结构由两个与阈值无关的量刻画：切换状态
+先考察允许区间中两种单控制对应的端点。在右端点 $c=c_0$（仅隔离控制）处，式\eqref{eq:joint:stationary}中的 $\Phi(S,c_0)$ 随 $S$ 变号，记其在 $S>S_c$ 内的零点为切换状态
 \begin{equation}
-S_{\rm sw}=\frac{3S_c+\sqrt{9S_c^2-8S_c\bar S}}{2}
+S_{\rm sw}=\frac{3S_c+\sqrt{9S_c^2-8S_c\bar S}}{2}.
 \label{eq:joint:ssw}
 \end{equation}
-与权重界限
+\begin{proposition}
+\label{prop:joint:global-structure}
+设条件\eqref{eq:model:trigger}成立，$w_c,w_q>0$。任一成本最优控制 $c_c^*$ 在 $(S_c,S^*]$ 上不单独减少接触（$c_c^*(S)>\frac{c_0S_c}{S}$），在 $S<S_{\rm sw}$ 时不单独加强隔离（$c_c^*(S)<c_0$）；因而成本最优控制必含两种措施并用的阶段，不退化为两种单控制。
+\end{proposition}
+\begin{proof}
+$\partial f/\partial c$ 与式\eqref{eq:joint:stationary}的 $\Phi$ 同号。对 $S\in(S_c,S^*]$，在左端点 $c=\frac{c_0S_c}{S}$ 处，$\Phi$ 的第二项为零，
+\[
+\Phi\!\left(S,\frac{c_0S_c}{S}\right)
+=-\frac{w_cc_0^3S_c^3}{S^5}(S-S_c)(S+S_c-2\bar S),
+\]
+由 $S>S_c>\bar S$ 知该式为负，故左端点不是 $f(S,\cdot)$ 在允许区间上的局部最小点。在右端点 $c=c_0$ 处，$\Phi$ 的第一项为零，
+\[
+\Phi(S,c_0)=-\frac{w_qc_0^3}{S^2}\left(1-\frac{S_c}{S}\right)
+\bigl(S^2-3S_cS+2S_c\bar S\bigr),
+\]
+括号内二次式的较小根小于 $S_c$，较大根为 $S_{\rm sw}$。所以 $\Phi(S,c_0)$ 在 $S>S_{\rm sw}$ 时为负，$c_0$ 是严格局部最小点；在 $S_c<S<S_{\rm sw}$ 时为正，$c_0$ 不是局部最小点。
+
+由定理~\ref{thm:joint:cost-minimum}，任一成本最优控制 $c_c^*$ 在 $(S_c,S^*]$ 上满足 $c_c^*(S)>\frac{c_0S_c}{S}$，在 $(S_c,\min\{S_{\rm sw},S^*\})$ 上还满足 $c_c^*(S)<c_0$。由 $S^*>S_c$ 与 $S_{\rm sw}>S_c$，区间 $(S_c,\min\{S_{\rm sw},S^*\})$ 非空，因此该区间上成本最优控制两种措施并用，从而不退化为两种单控制。
+\end{proof}
+这一结论来自两端点附近的一阶比较。在仅减少接触（$c=\frac{c_0S_c}{S}$）处，隔离项的成本及其导数都为零，略微加强隔离既减轻接触限制，又加快 $S$ 的下降，总是降低成本，因此最优控制从不单独减少接触。在仅隔离控制（$c=c_0$）处，接触项的成本及其对 $c$ 的导数都为零，略减接触只有两个一阶效应：维持阈值所需的隔离强度降低，$S$ 的下降却放慢。$S>S_{\rm sw}$ 时后一效应占优，略减接触反而增加成本，$c_0$ 是 $f(S,\cdot)$ 的严格局部最小点；$S_c<S<S_{\rm sw}$ 时前一效应占优，$c_0$ 不是局部最小点。两个效应都与 $w_q$ 成正比，所以 $S_{\rm sw}$ 与权重无关。此外，因两种单控制都不是成本最优控制，任一成本最优控制的成本严格小于两种单控制的成本。
+
+当 $S>S_{\rm sw}$ 时，仅隔离能否使成本达到全局最小，还须与允许区间内部的取值比较。记隔离与接触的成本权重之比为 $r=w_q/w_c$，下面给出一个权重条件，保证每个状态上的最小点唯一，且随 $S$ 连续变化。为此定义与阈值无关的权重界限
 \begin{equation}
 r_*(b)=\frac{16}{\bigl(b+\sqrt{b^2-8b+8}\bigr)^2},\qquad
 b=\frac{\bar S}{S_c}=(1-\beta)(1-q_0).
@@ -88,49 +109,9 @@ $b$ 是常规控制下非隔离感染者与易感者的一次接触未被追踪�
 \end{theorem}
 证明见附录~\ref{sec:proof:cost-structure}。由此，在阈值控制期内部，$S^*>S_{\rm sw}$ 时控制先仅隔离，在 $S_{\rm sw}$ 处连续转为两者并用；$S^*\le S_{\rm sw}$ 时始终两者并用。权重条件保证每个状态上的 $f(S,\cdot)$ 在允许区间上严格递减，或先严格递减、后严格递增，最小点因而唯一，并随易感者减少连续变化。对 $b\in(0,1)$，$r_*(b)$ 分母中的 $b+\sqrt{(4-b)^2-8}$ 导数为 $1-\frac{4-b}{\sqrt{(4-b)^2-8}}<0$，因此 $r_*$ 随 $b$ 严格增且取值于 $(2,4)$；无论其他参数如何，默认的 $r=2$ 总满足 $r<r_*$。
 
-切换状态 $S_{\rm sw}$ 来自仅隔离控制附近的比较。在 $c=c_0$ 处，接触项的成本及其对 $c$ 的导数都为零，略减接触因此只有两个一阶效应：维持阈值所需的隔离强度降低，$S$ 的下降却放慢。$S>S_{\rm sw}$ 时后一效应占优，略减接触反而增加成本，所以只加强隔离；$S<S_{\rm sw}$ 时前一效应占优，两种措施并用。两个效应都与 $w_q$ 成正比，所以 $S_{\rm sw}$ 与权重无关。
-
 常规控制下传播越强、阈值越低，越可能出现仅隔离段。仅隔离段要求 $S^*>S_{\rm sw}$，即启动时常规控制下的有效再生数 $S^*/S_c$ 超过 $S_{\rm sw}/S_c$，后者介于 $2$ 与 $3$ 之间。降低阈值使 $S^*$ 增大而 $S_{\rm sw}$ 不变；提高常规接触率或传播概率使 $S^*$ 增大、$S_{\rm sw}$ 减小，提高常规隔离比例则相反（引理~\ref{lem:s1:Sstar-sensitivity}与式\eqref{eq:joint:ssw}）。初始时的有效再生数 $S_0/S_c$ 不超过 $S_{\rm sw}/S_c$ 时，无论阈值取多少，成本最优控制都从启动起就两者并用。“先仅隔离、后两者并用”因而由传播强度与启动时机共同决定，不是阈值策略固有的时间顺序。
 
-对任意正权重，下面关于两种单控制的结论仍然成立。
-\begin{proposition}
-\label{prop:joint:global-structure}
-设条件\eqref{eq:model:trigger}成立，$w_c,w_q>0$。任一成本最优控制 $c_c^*$ 在 $(S_c,S^*]$ 上不单独减少接触（$c_c^*(S)>\frac{c_0S_c}{S}$），在 $S<S_{\rm sw}$ 时不单独加强隔离（$c_c^*(S)<c_0$）；因而成本最优控制必含两种措施并用的阶段，不退化为两种单控制。
-\end{proposition}
-\begin{proof}
-$\partial f/\partial c$ 与式\eqref{eq:joint:stationary}的 $\Phi$ 同号。对 $S\in(S_c,S^*]$，在左端点 $c=\frac{c_0S_c}{S}$ 处，$\Phi$ 的第二项为零，
-\[
-\Phi\!\left(S,\frac{c_0S_c}{S}\right)
-=-\frac{w_cc_0^3S_c^3}{S^5}(S-S_c)(S+S_c-2\bar S)<0,
-\]
-故左端点不是 $f(S,\cdot)$ 在允许区间上的局部最小点。在右端点 $c=c_0$ 处，$\Phi$ 的第一项为零，
-\[
-\Phi(S,c_0)=-\frac{w_qc_0^3}{S^2}\left(1-\frac{S_c}{S}\right)
-\bigl(S^2-3S_cS+2S_c\bar S\bigr),
-\]
-括号内二次式的较小根小于 $S_c$，较大根为 $S_{\rm sw}$。所以 $\Phi(S,c_0)$ 在 $S>S_{\rm sw}$ 时为负，$c_0$ 是严格局部最小点；在 $S_c<S<S_{\rm sw}$ 时为正，$c_0$ 不是局部最小点。
-
-由定理~\ref{thm:joint:cost-minimum}，任一成本最优控制 $c_c^*$ 在 $(S_c,S^*]$ 上满足 $c_c^*(S)>\frac{c_0S_c}{S}$，在 $S\in(S_c,\min\{S_{\rm sw},S^*\})$ 上还满足 $c_c^*(S)<c_0$。因为该非空区间上两种措施均严格强于常规水平，所以成本最优控制必含两种措施并用的阶段，且不退化为两种单控制。
-\end{proof}
-不单独减少接触的原因与 $S_{\rm sw}$ 的机制对称：在仅减少接触处，隔离项的成本及其导数都为零，略微加强隔离既减轻了接触限制，又加快 $S$ 的下降，总是降低成本。证明还表明，$S>S_{\rm sw}$ 时仅隔离控制在任意正权重下都是局部最优，定理~\ref{thm:joint:cost-structure}在 $r\le r_*$ 时把它加强为全局最优；而因两种单控制都不是成本最优控制，任一成本最优控制的成本严格小于两种单控制的成本。
-
-补充命题~\ref*{prop:sup:jump}证明，对任意权重，成本最优控制在阈值控制期内部至多跳变一次，跳变时接触率与隔离比例同时下降。$r>r_*$ 时，状态反馈函数在 $(S_c,\infty)$ 上恰有一次跳变，所以定理~\ref{thm:joint:cost-structure}的权重界限不能放宽。跳变位置随权重的变化见第~\ref{sec:joint:weights-numerics}~节。
-
-退出附近，两种归一化强度的渐近比例由权重决定。
-\begin{proposition}
-\label{prop:joint:terminal-allocation}
-设 $w_c,w_q>0$，则任一最小点 $c_c^*(S)$ 与相应的 $q_c^*(S)$ 满足
-\begin{equation}
-\begin{aligned}
-\lim_{S\to S_c^{+}}
-\frac{\frac{c_0-c_c^*(S)}{c_0}}{1-S_c/S}&=\frac{w_q}{w_c+w_q},\\
-\lim_{S\to S_c^{+}}
-\frac{\frac{q_c^*(S)-q_0}{1-q_0}}{1-S_c/S}&=\frac{w_c}{w_c+w_q}.
-\end{aligned}
-\label{eq:joint:terminal-ratio}
-\end{equation}
-\end{proposition}
-证明见附录~\ref{sec:proof:terminal-allocation}。退出附近，无论怎样组合，两种归一化强度之和都近似等于 $1-S_c/S$。不同组合下 $S$ 的下降速度趋于同一个正值，因此最优做法是按二次代价分担这一总强度。接触与隔离的归一化强度之比因而趋于 $w_q/w_c$，即权重的反比。默认权重下，减少接触与加强隔离所占总强度的比例分别趋于 $2/3$ 与 $1/3$。
+补充命题~\ref*{prop:sup:jump}证明，对任意权重，成本最优控制在阈值控制期内部至多跳变一次，跳变时接触率与隔离比例同时下降。当 $r>r_*$ 时，状态反馈函数在 $(S_c,\infty)$ 上恰有一次跳变，故 $r_*$ 是保证状态反馈函数在该区间上连续的最大权重比；仅当启动状态 $S^*$ 高于跳变状态时，该跳变才发生在阈值控制期内部。跳变位置随权重的变化见第~\ref{sec:joint:weights-numerics}~节。
 
 由命题~\ref{prop:joint:global-structure}与定理~\ref{thm:joint:comparison}，成本最优控制的控制时长、控制期累计感染与新增隔离易感者人数都严格介于两种单控制之间：与仅隔离控制相比，它以更长的控制期和更多的感染换取更低的成本。
 
@@ -147,17 +128,16 @@ J_{\min}(\eta)=\frac{N}{\eta}\int_{S_c}^{S^*(\eta)}m(S)\,dS.
 \]
 $\eta$ 增大时 $N/\eta$ 减小，由引理~\ref{lem:s1:Sstar-sensitivity}，$S^*(\eta)$ 也减小，故 $J_{\min}$ 严格下降。
 \end{proof}
-提高阈值时，控制期经过的状态减少，$S$ 的下降也加快，成本因而降低。最优组合随权重与随时间的单调性对任意正权重都成立。
+提高阈值时，控制期经过的状态减少，$S$ 的下降也加快，成本因而降低。下面比较不同权重比下的最优接触率与隔离比例，并考察固定权重比时隔离比例随时间的变化。
 \begin{proposition}
 \label{prop:joint:weight-monotone}
-设条件\eqref{eq:model:trigger}成立，固定 $w_c>0$。对 $r=w_q/w_c$，记 $c_r^*(S)$ 为任一最小点，$q_r^*(S)$ 为相应的隔离比例，则
+设条件\eqref{eq:model:trigger}成立。对 $r=w_q/w_c>0$ 与 $S\in(S_c,S^*]$，记 $c_r^*(S)$ 为 $f(S,\cdot)$ 在允许区间上的任一最小点，$q_r^*(S)$ 为相应的隔离比例，则
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\roman{enumi})}
-\item 若 $0<r_1<r_2$，则对每个 $S\in(S_c,S^*]$ 有 $c_{r_2}^*(S)\le c_{r_1}^*(S)$、$q_{r_2}^*(S)\le q_{r_1}^*(S)$；
-\item 固定 $r$，$q_r^*(S)$ 随 $S$ 不减，即隔离比例在阈值控制期内随时间不增；
-\item 成本最优控制的控制时长与阈值控制期累计感染随 $r$ 不减，新增隔离易感者人数随 $r$ 不增。最小成本 $J_{\min}/w_c$ 是 $r$ 的凹且不减的函数，它与仅隔离控制的成本之比 $J_{\min}/J[c_0]$ 随 $r$ 不增。
+\item 若 $0<r_1<r_2$，则对每个 $S\in(S_c,S^*]$ 有 $c_{r_2}^*(S)\le c_{r_1}^*(S)$ 且 $q_{r_2}^*(S)\le q_{r_1}^*(S)$；
+\item 固定 $r$ 时，$q_r^*(S)$ 随 $S$ 不减，即阈值控制期内最优隔离比例随时间不增。
 \end{enumerate}
 \end{proposition}
-证明见附录~\ref{sec:proof:weight-monotone}。追踪隔离的相对代价提高时（例如流调人力或隔离场所紧张），成本最优控制在每个状态上减弱隔离、加强接触限制（或保持不变），$S$ 的下降因而放慢或不变。接触率没有类似的时间单调性：$r\le r_*$ 且 $S^*>S_{\rm sw}$ 时，它从 $c_0$ 出发，在 $S_{\rm sw}$ 以下低于 $c_0$，退出时又回到 $c_0$。隔离的相对代价越低，仅隔离控制越接近成本最优（命题~\ref{prop:joint:weight-monotone}(iii)）。
+证明见附录~\ref{sec:proof:weight-monotone}。追踪隔离的相对代价提高时（例如流调人力或隔离场所紧张），同一状态 $S$ 上的最优隔离比例和接触率均不增。由式\eqref{eq:joint:Sdot}，$S$ 在该状态上的下降速率也不增；再由定理~\ref{thm:joint:comparison}，控制时长与控制期累计感染均不减，新增隔离易感者人数不增。接触率没有类似的时间单调性：$r\le r_*$ 且 $S^*>S_{\rm sw}$ 时，它从 $c_0$ 出发，在 $S_{\rm sw}$ 以下低于 $c_0$，退出时又回到 $c_0$。
 
 \FloatBarrier

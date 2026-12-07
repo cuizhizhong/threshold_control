@@ -7,6 +7,7 @@ import re
 import pytest
 
 from conftest import SRC
+import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
 RES = SRC.HERE / 'results' / 'new4bp_icum.json'
@@ -38,7 +39,7 @@ def test_new4bp_receipt_and_figures(rec):
         assert abs(out['size_mm'][0] - TEXT_WIDTH_MM) < 0.05
         assert min(float(s) for s in out['text_sizes_pt']) >= 8.5
         tex = (ROOT / rel_tex).read_text(encoding='utf-8')
-        assert f'{{figures/new4bp/{name}.pdf}}' in tex
+        assert f'{{figures/new4bp/{name}.pdf}}' in tex or NB.fig_superseded_by_new4bq(name, tex)
 
 
 def test_unified_wording_and_icum_notation():

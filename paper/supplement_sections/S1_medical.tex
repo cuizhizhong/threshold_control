@@ -1,6 +1,6 @@
 \section{阈值与医疗需求}
 \label{sec:sup:medical-link}
-参照 Angulo 等\cite{Angulo2021}，设任一时刻需要重症监护的人数约为两个感染仓室人数之和的固定比例，即 $p_{\rm ICU}(I+I_q)$，并要求它不超过可用的重症监护床位数 $C_{\rm ICU}$。确诊后需要重症监护的人在模型中已归入 $R$，所以 $p_{\rm ICU}$ 是折算系数，把这些人的需求按比例折算到两个感染仓室。这一比例近似没有考虑入院延迟与重症监护时长。
+模型没有单设住院与重症监护仓室。参照 Angulo 等\cite{Angulo2021}，设任一时刻需要重症监护的人数近似与两个感染仓室人数之和成正比，记为 $p_{\rm ICU}(I+I_q)$，并要求它不超过可用的重症监护床位数 $C_{\rm ICU}$。这一比例近似没有考虑入院延迟与重症监护时长。
 
 阈值策略只约束 $I$，下面的引理把 $I+I_q$ 与 $\eta$ 联系起来。记
 \[
@@ -16,9 +16,15 @@ I(t)+I_q(t)\le\kappa_I\eta .
 \]
 \end{lemma}
 \begin{proof}
-对 $\mathcal A(\eta)$ 中的控制，始终有 $I\le\eta$（退出后由定理~\ref{thm:s1:tend}）、$c\le c_0$ 与 $S\le S_0$，故单位时间的新增感染 $F=\beta cSI/N$ 满足 $F\le\beta c_0S_0\eta/N$，其中比例 $q$ 进入 $I_q$，其余进入 $I$。阈值控制期内，由式\eqref{eq:model:balance}，进入 $I$ 的速率为 $\gamma\eta$，进入 $I_q$ 的速率为 $F-\gamma\eta$。其余时段控制为 $(c_0,q_0)$，进入 $I_q$ 的速率为 $q_0F$，而 $S_0>S_c$ 给出 $q_0\beta c_0S_0/N\le\beta c_0S_0/N-\gamma$。两种情形下进入 $I_q$ 的速率都不超过 $\delta_q(\kappa_I-1)\eta$，于是有
+由推论~\ref{cor:model:below-threshold}、定义~\ref{def:model:threshold-strategy}及 $S$ 的单调性，对 $\mathcal A(\eta)$ 中的控制始终有 $I\le\eta$、$c\le c_0$ 与 $S\le S_0$，故新增感染速率 $F=\beta cSI/N$ 满足 $F\le\beta c_0S_0\eta/N$，其中比例 $q$ 进入 $I_q$，其余进入 $I$。阈值控制期内，由式\eqref{eq:model:balance}，进入 $I$ 的速率为 $\gamma\eta$，进入 $I_q$ 的速率为 $F-\gamma\eta\le\delta_q(\kappa_I-1)\eta$。其余时段控制为 $(c_0,q_0)$，进入 $I_q$ 的速率为 $q_0F$；由式\eqref{eq:model:Sc}与 $S_0>S_c$，有
+\begin{gather*}
+(1-q_0)\frac{\beta c_0S_0}{N}>\gamma,\qquad
+q_0\frac{\beta c_0S_0}{N}<\frac{\beta c_0S_0}{N}-\gamma=\delta_q(\kappa_I-1),\\
+q_0F\le q_0\frac{\beta c_0S_0}{N}\eta<\delta_q(\kappa_I-1)\eta.
+\end{gather*}
+因此两种情形下均有
 \[
-\dot I_q\le\delta_q\bigl[(\kappa_I-1)\eta-I_q\bigr],
+\dot I_q\le\delta_q\bigl[(\kappa_I-1)\eta-I_q\bigr].
 \]
 由比较原理与 $I_q(0)\le(\kappa_I-1)\eta$，对所有 $t\ge0$ 有 $I_q(t)\le(\kappa_I-1)\eta$，再与 $I\le\eta$ 相加即得结论。
 \end{proof}
@@ -27,6 +33,6 @@ I(t)+I_q(t)\le\kappa_I\eta .
 \[
 \eta\le\frac{C_{\rm ICU}}{p_{\rm ICU}\kappa_I}
 \]
-时，阈值策略的各控制在所有时刻都满足 $p_{\rm ICU}(I+I_q)\le C_{\rm ICU}$。$(\kappa_I-1)\eta$ 是隔离感染者人数对各控制和各时刻都成立的上界，等于进入 $I_q$ 的速率上界乘以感染者在该仓室中的平均停留时间 $1/\delta_q$。
+时，阈值策略的各控制在所有时刻都满足 $p_{\rm ICU}(I+I_q)\le C_{\rm ICU}$。其中 $(\kappa_I-1)\eta$ 是隔离感染者人数的上界，等于进入 $I_q$ 的速率上界乘以平均停留时间 $1/\delta_q$。
 
-名义重症监护需求的峰值与 $p_{\rm ICU}\eta$ 之比为 $\frac{\max_t(I+I_q)}{\eta}$，由引理~\ref{lem:sup:infected-bound}，它不超过 $\kappa_I$。仅减少接触、仅隔离控制与成本最优控制的这一比值在基准参数下约为 $1.02$、$1.92$ 与 $1.89$（$\kappa_I\approx4.42$），在西安参数下约为 $1.46$、$5.06$ 与 $5.06$（$\kappa_I\approx5.63$；后两者的峰值出现在共同的前段，启动后约 $9.36$ d）。这一上界在西安情景中接近取到，因为仅隔离控制的阈值控制期远长于感染者在 $I_q$ 中的平均停留时间 $1/\delta_q$，$I_q$ 来得及接近进入速率与 $\delta_q$ 之比；在基准算例中偏宽，因为仅隔离控制的控制时长只有数天。基准算例的阈值 $0.05N$ 只用于演示机制，不由这一条件换算而来；西安情景的取值见第~\ref{sec:sup:threshold-scale}~节。
+重症监护需求的峰值与 $p_{\rm ICU}\eta$ 之比为 $\frac{\max_t(I+I_q)}{\eta}$，由引理~\ref{lem:sup:infected-bound}，它不超过 $\kappa_I$。仅减少接触、仅隔离控制与成本最优控制的这一比值在基准参数下约为 $1.02$、$1.92$ 与 $1.89$（$\kappa_I\approx4.42$），在西安参数下约为 $1.46$、$5.06$ 与 $5.06$（$\kappa_I\approx5.63$；后两者的峰值出现在共同的前段，启动后约 $9.36$ d）。这一上界在西安情景中接近取到，因为仅隔离控制的阈值控制期远长于 $1/\delta_q$，$I_q$ 来得及接近 $(\kappa_I-1)\eta$；在基准算例中偏宽，因为仅隔离控制的控制时长只有数天。基准算例的阈值 $0.05N$ 只用于演示机制，不由这一条件换算而来；西安情景的取值见第~\ref{sec:sup:threshold-scale}~节。

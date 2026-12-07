@@ -31,7 +31,7 @@ def test_appendix_terms():
                  '式\\eqref{eq:joint:Sdot}满足 (i) 中的速度界', '反过来，给定满足式\\eqref{eq:joint:contact-range}的可测函数 $c_c$')),
               '$f$ 在允许区域上连续。', '得到相应的允许控制，其成本达到上述下界', '长度为正的区间',
               '两种单控制对应的 $f(S,c)$ 均严格大于该状态上的最小值',
-              '$\\zeta_s$ 在两种情形下都是 $(1,\\zeta_{\\rm sw})$ 到自身的严格递增连续双射',
+              '再由定理~\\ref{thm:joint:representation}(i)的一一对应，成本最优控制在几乎处处相等的意义下唯一，即得 (i)(ii)。',
               '因此两者的最优取值均随 $r$ 不增', '$p_1$、$p_2$ 均属于两个状态的允许区间'):
         assert s in a or (AU16 and s in AU16_GONE), s
     for gone in ('只有流入，流入', '完整表达', '初等表达', '可测对应', '两个方向的复合', '再证 (i) 的反方向',

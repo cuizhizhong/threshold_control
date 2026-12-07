@@ -1,0 +1,243 @@
+{
+ "generated": "2026-12-07T10:59:18",
+ "git_head": "3148802d9ce5f53c1425e841f02444a38a3aa62b",
+ "script": "nr_audit/plot_new4bq_phase_uc.py",
+ "authorization": "作者 2026-12-07 拍板选 A 并要求去掉色柱顶部标题：正文图 5、图 7 及补充放大图 S6 背景改画接触归一化强度 u_c^*(S) 且不加色柱标题，补充图 S4 同步去掉色柱顶部标题，删除原命题 5.4 及其证明",
+ "color_quantity": "u_c^*(S) = 1 - c_c^*(S)/c_0 = y * (1 - S_c/S)",
+ "color_limits": [
+  0.0,
+  0.8
+ ],
+ "contour_levels": [
+  0.1,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7
+ ],
+ "contour_method": "固定 u_c^*，由驻点条件求 r；按全局最小值逐段筛选，二分定位段端点。",
+ "figures": {
+  "Main6": {
+   "inputs_sha256": {
+    "nr_audit/results/new4d_figure7.json": "d8f0aab4231b4fa7ca52bc60c04f134ee8ce9edae52857e039116b902ea487ec",
+    "nr_audit/results/new4d_figure7.npz": "9f6e6d68bad37f8af1a781e21ebbfedfda723f7a79316874cb56934c66b3cfd5",
+    "nr_audit/results/new4d_figure7_render.json": "15d3922e4375d95c9eb3592422ea16ac9f72fcd4dc241279eaed3041b5f7279b",
+    "reproducibility/results/20261005_sec7_v2_refinement/joint_extra/input_manifest.json": "33d2edd859ed11d364e523ebd4542ee368faca5bad97c51b9e89d1c1959d1835"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bn/Main6.pdf",
+    "sha256": "f1a6daa5e8c2e1275a12b5a537158f6fb50a81959a532ccc7915a701db8a4af8"
+   },
+   "superseded_new4bj": {
+    "path": "paper/figures/new4bj/Main6.pdf",
+    "sha256": "6f8b7c778ee9232e231214f5b3298bd0f88aee102ef607a5e750433fd606a218"
+   },
+   "output": {
+    "pdf": "paper/figures/new4bq/Main6.pdf",
+    "sha256": "359cffb818c812dfa88a80af636844e366c2abce096b88e003e84095bd103b27",
+    "size_mm": [
+     159.79700916666667,
+     96.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "8.5": 9,
+     "10": 8,
+     "9": 10
+    }
+   },
+   "u_c_stats": {
+    "min": 0.0,
+    "max": 0.7285522175971201,
+    "levels": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "color_limits": [
+     0.0,
+     0.8
+    ]
+   },
+   "checks_equal_new4bj": true
+  },
+  "Main8": {
+   "inputs_sha256": {
+    "nr_audit/results/new4w/xian_theta001.json": "f8d2e752d6e0eb42d6043aee361ed908b901d8be0bd7a3ae5ab7dc24861786c1",
+    "nr_audit/results/new4w/xian_phase.npz": "f161d67afe24cc972f9b4bd5d9224eca6bda3bc76287bee458ef9ddc2f9eedfb",
+    "nr_audit/results/new4ap_fig8_profiles.npz": "24c2c4350794bb1383d7f7de1b25f230db689149518d59f21207a175d7101e94",
+    "nr_audit/results/new4ap_fig8.json": "26974f8ff04a61f24be6caacb5a34c28b5af61272869a9cd6b3a599e266ea560"
+   },
+   "representative_r": [
+    1.0,
+    2.0,
+    2.63,
+    4.0,
+    10.0
+   ],
+   "superseded": {
+    "path": "paper/figures/new4bn/Main8.pdf",
+    "sha256": "0efe2990c5be91c1f6ae5186bd472496dd5278d25192983c5d18af4a8a1bdf14"
+   },
+   "superseded_new4bj": {
+    "path": "paper/figures/new4bj/Main8.pdf",
+    "sha256": "726ea24cfcb2d96082c933ae58f3d79357829c4aaa618a7d0894a11b28368ee7"
+   },
+   "output": {
+    "pdf": "paper/figures/new4bq/Main8.pdf",
+    "sha256": "f1aaf1d52c29df06b47bc646c8e836cae01e119dfb6723d8d2bda70b2f359263",
+    "size_mm": [
+     159.79700916666667,
+     96.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "8.5": 9,
+     "10": 8,
+     "9": 10
+    }
+   },
+   "u_c_stats": {
+    "min": 0.0,
+    "max": 0.7619526209726413,
+    "levels": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "color_limits": [
+     0.0,
+     0.8
+    ]
+   },
+   "checks_equal_new4bj": true,
+   "profiles_equal_new4ap": true
+  },
+  "S6": {
+   "inputs_sha256": {
+    "nr_audit/results/new_figure7.json": "f786ec80f86c39fafbd2cd7a0984e543eee44001a1cbc8c52da205920a52b4fb",
+    "nr_audit/results/new_figure7.npz": "719d07962df7bb607ad6fd8a73cbc454be10254dc15d7543f0819ed36ecd963f",
+    "nr_audit/results/new4d_cost_structure.json": "47f513417c2fbd0bedbbdc67fe5fb434ace27d5676b9c5d47710f46ca1857d29"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bj/S6.pdf",
+    "sha256": "ccd1532e0fca399fab94cfc2b15beb3085e55b11639eeeefcc99b5938ccb1a8a"
+   },
+   "output": {
+    "pdf": "paper/figures/new4bq/S6.pdf",
+    "sha256": "90b70ae81b0e17e42b92e1cf029e47a95fe88d408dff450543a56a4db0d5f842",
+    "size_mm": [
+     159.79700916666667,
+     74.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "10": 5,
+     "9": 4
+    }
+   },
+   "panels": {
+    "base": {
+     "u_min": 0.0,
+     "u_max": 0.2581491162980909,
+     "color_limits": [
+      0.0,
+      0.8
+     ],
+     "cusp": [
+      2.2588347173346572,
+      3.1358196310216817
+     ],
+     "switch": [
+      2.26536879999122,
+      3.205114772545149
+     ]
+    },
+    "xian": {
+     "u_min": 0.0,
+     "u_max": 0.3859035304912328,
+     "color_limits": [
+      0.0,
+      0.8
+     ],
+     "cusp": [
+      2.506029740739499,
+      2.5476956241561206
+     ],
+     "switch": [
+      2.548250542570811,
+      2.7089548638662406
+     ]
+    }
+   }
+  },
+  "S4": {
+   "inputs_sha256": {
+    "reproducibility/results/20261003_release_final/baseline/landscape_summary.csv": "ba26060cae0f4b14cc0ff8aa655795ee7313e7a46d5ea6246c4f28841e2919d9",
+    "scenario1_threshold_landscape/common/critical_c0_for_eta.m": "bf28f02af408ac38d6b6b3a9dc5163ac9c7e2967d738b03e8e2528a202fbd2eb",
+    "scenario1_threshold_landscape/scripts/plot_heatmaps.m": "559614a7d4191c26df4659dc1be845015b1c565437097c006cc3223b7deb7e30"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bp/S4.pdf",
+    "sha256": "2ceb14ec01daf1a93be48da48c7c91f69b492a4d27e93bbb64661eaf50a0c9ab"
+   },
+   "superseded_new4bj": {
+    "path": "paper/figures/new4bj/S4.pdf",
+    "sha256": "20295cedf7772153faf8e7c5baeb82a72b09d14cc0bc5cae6e1a3b7475f42c41"
+   },
+   "output": {
+    "pdf": "paper/figures/new4bq/S4.pdf",
+    "sha256": "7565184bb29d28900d84c72967f6ab832fd920564bf3b92644ed621cdd2d568e",
+    "size_mm": [
+     159.79700916666667,
+     128.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "8.5": 20,
+     "10": 12,
+     "9": 79
+    }
+   },
+   "removed_colorbar_titles": [
+    "$t_1$",
+    "$\\Delta t$",
+    "$t_{\\rm end}$",
+    "$I_{t_{\\rm cum}}$"
+   ]
+  }
+ },
+ "scientific_activity": {
+  "ode_solves": 0,
+  "phase_background_solves": 0,
+  "new_classifications": 0,
+  "fits": 0,
+  "note": "全部相图背景由既有只读缓存换算 u_c^* = y*(1-S_c/S)；西安五条剖面及其跳变位置直接读取经校验的存档；红色等值线按全局最优分支计算"
+ }
+}

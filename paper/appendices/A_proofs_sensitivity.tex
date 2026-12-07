@@ -185,77 +185,38 @@ E_p=2(p-b)\Bigl[\frac1{\zeta^2}-r\psi(p)\Bigr],\quad
 E_\zeta=-\frac{2[(p-b)^2+b(\zeta-b)]}{\zeta^3}<0.
 \label{eq:proof:cost-E}
 \end{equation}
-两端的值为 $E(1,\zeta)=-\frac{(\zeta-1)(\zeta+1-2b)}{\zeta^2}<0$ 与 $E(\zeta,\zeta)=r\varphi(\zeta)$。后者在 $1<\zeta<\zeta_{\rm sw}$ 时为正，在 $\zeta=\zeta_{\rm sw}$ 时为零，在 $\zeta>\zeta_{\rm sw}$ 时为负（命题~\ref{prop:joint:global-structure}的证明）。下面的引理用于证明内部驻点曲线单调。
-\begin{lemma}
-\label{lem:proof:fold-free}
-设 $0<b<1$，$\sigma_c=\sqrt{r_*}$。对 $p>3/2$ 与 $\sigma>0$，记
-\[
-F(p;\sigma)=\sigma^2X(p)-2\sigma bp\sqrt{2p-3}+p^3,\qquad X(p)=p^3-6p^2+6p+2b(3p-4).
-\]
-则 $0<\sigma<\sigma_c$ 时 $F(p;\sigma)>0$；$\sigma=\sigma_c$ 时 $F(p;\sigma_c)\ge0$，且等号仅在 $p=2$ 成立。
-\end{lemma}
-\begin{proof}
-由式\eqref{eq:joint:rcont}，$\sigma_c=\frac{4}{b+\sqrt{b^2-8b+8}}\in(\sqrt2,2)$ 满足 $(1-b)\sigma_c^2+b\sigma_c-2=0$，即 $b=\frac{\sigma_c^2-2}{\sigma_c(\sigma_c-1)}$。令 $w=\sqrt{2p-3}$，代入并展开得
-\[
-F(p;\sigma_c)=\frac{(w-1)^2\,Q(w,\sigma_c)}{8(\sigma_c-1)},
-\]
-\[
-\begin{split}
-Q(w,\sigma)={}&(\sigma-1)(\sigma^2+1)w^3(w+2)+12(\sigma-1)w^2\\
-&-2(\sigma^3+3\sigma^2-11\sigma+3)w+(9\sigma^2+11\sigma-\sigma^3-27).
-\end{split}
-\]
-在 $\sigma\in(\sqrt2,2)$ 上，$Q$ 的常数项随 $\sigma$ 增，不小于 $9(\sqrt2-1)$；一次项系数随 $\sigma$ 减，不小于 $-2$；二次项系数大于 $12(\sqrt2-1)$；三、四次项非负。所以 $w\ge0$ 时 $Q\ge9(\sqrt2-1)-2w+12(\sqrt2-1)w^2>0$，从而 $F(p;\sigma_c)\ge0$，等号仅在 $w=1$ 即 $p=2$ 成立。
-
-再看 $0<\sigma<\sigma_c$。由 $p^4-16(2p-3)=(p-2)^2(p^2+4p+12)\ge0$，$p^2\ge4w$；又 $0<b<1$、$\sigma_c<2$，故 $0<\sigma\le\sigma_c$ 时 $bw\sigma<p^2$，从而
-\[
-\frac{\partial}{\partial\sigma}\frac{F(p;\sigma)}{\sigma^2}
-=\frac{2p(bw\sigma-p^2)}{\sigma^3}<0.
-\]
-因此 $0<\sigma<\sigma_c$ 时 $F(p;\sigma)/\sigma^2>F(p;\sigma_c)/\sigma_c^2\ge0$，即 $F(p;\sigma)>0$。
-\end{proof}
+两端的值为 $E(1,\zeta)=-\frac{(\zeta-1)(\zeta+1-2b)}{\zeta^2}<0$ 与 $E(\zeta,\zeta)=r\varphi(\zeta)$。后者在 $1<\zeta<\zeta_{\rm sw}$ 时为正，在 $\zeta=\zeta_{\rm sw}$ 时为零，在 $\zeta>\zeta_{\rm sw}$ 时为负（命题~\ref{prop:joint:global-structure}的证明）。
 
 \begin{proof}[\normalfont\bfseries 定理~\ref{thm:joint:cost-structure}的证明]
-\emph{第一步：内部驻点曲线。}由 $\varphi'(p)=-\frac{2(2p-3)(p-b)}{p^4}$，$\varphi$ 在 $(1,\zeta_{\rm sw})$ 上为正，最大值为 $\varphi(3/2)=\frac{9-8b}{27}$，在 $p\ge\zeta_{\rm sw}$ 时不为正。又 $(b+\sqrt{b^2-8b+8})^2\ge2(2-b)^2$，故 $r_*\le\frac{8}{(2-b)^2}<\frac{27}{9-8b}$，后一不等式即 $27b^2-44b+36>0$。所以 $r\le r_*$ 时，对所有 $p>1$ 有 $r\varphi(p)<1$。固定 $p>1$，由式\eqref{eq:proof:cost-E}，$E(p,\cdot)$ 在 $[p,\infty)$ 上严格减，且
+\emph{第一步：成本导数的符号。}固定状态 $\zeta>1$，考察 $E(\cdot,\zeta)$ 在允许区间 $[1,\zeta]$ 上的符号变化。由式\eqref{eq:proof:cost-E}，为判断 $E_p$ 何时在整个允许区间上非负，先求 $\psi$ 在 $p\ge1$ 上的最大值。对 $\psi$ 求导，得
 \[
-E(p,p)=r\varphi(p),\qquad
-\lim_{\zeta\to\infty}E(p,\zeta)=r\varphi(p)-1<0.
+\psi'(p)=\frac{6(2-p)}{p^5},
 \]
-因此满足 $1<p<\zeta$、$E(p,\zeta)=0$ 的点恰好组成一条曲线 $\zeta=\zeta_s(p)$，$p\in(1,\zeta_{\rm sw})$。由隐函数定理，$\zeta_s$ 连续可微，且 $\zeta_s'=-E_p/E_\zeta$，所以沿曲线 $\zeta_s'$ 与 $E_p$ 同号。在两个端点，$E(1,1)=E(\zeta_{\rm sw},\zeta_{\rm sw})=0$，且 $E_\zeta(1,1)=-2(1-b)<0$、$E_\zeta(\zeta_{\rm sw},\zeta_{\rm sw})=-\frac{2(\zeta_{\rm sw}-b)}{\zeta_{\rm sw}^2}<0$。由隐函数定理，这两点附近 $E=0$ 的解是连续曲线；它在 $1<p<\zeta_{\rm sw}$ 时位于 $\zeta>p$ 一侧，由零点的唯一性就是 $\zeta_s$。因此
-\[
-\lim_{p\to1^{+}}\zeta_s(p)=1,\qquad
-\lim_{p\to\zeta_{\rm sw}^{-}}\zeta_s(p)=\zeta_{\rm sw}.
-\]
+故 $\psi$ 在 $[1,2]$ 上严格递增、在 $[2,\infty)$ 上严格递减，最大值为 $\psi(2)=1/16$。令 $\frac{1}{\widehat\zeta^{\,2}}=\frac{r}{16}$，得 $\widehat\zeta=4/\sqrt r$；由第~\ref{sec:joint:cost-structure}~节的 $r_*<4$ 及 $0<r\le r_*$，有 $\widehat\zeta>2>b$。
 
-\emph{第二步：曲线单调。}$p\le3/2$ 时 $\psi(p)\le0$，故 $E_p>0$。若曲线上某点 $p>3/2$ 处 $E_p=0$，则 $1/\zeta=\sqrt{r\psi(p)}$；代入 $E=0$ 并乘以 $-p^3$，得 $F(p;\sqrt r)=0$。先设 $r<r_*$。由引理~\ref{lem:proof:fold-free}，曲线上处处 $E_p\ne0$；而 $p\le3/2$ 时 $E_p>0$，由 $E_p$ 沿曲线连续，曲线上处处 $E_p>0$。再设 $r=r_*$。由引理~\ref{lem:proof:fold-free}，曲线上 $E_p$ 的零点只可能在 $p=2$。由隐函数定理及 $E_\zeta<0$，对每个固定的 $p$，$\zeta_s(p)$ 随 $r$ 连续变化；在 $r<r_*$ 时的不等式 $E_p(p,\zeta_s(p))>0$ 中令 $r$ 从左侧趋于 $r_*$，得曲线上 $E_p\ge0$，因而 $\zeta_s'\ge0$，且至多在 $p=2$ 处为零，$\zeta_s$ 仍严格递增。结合第一步的两个端点极限，$\zeta_s$ 在两种情形下都是 $(1,\zeta_{\rm sw})$ 到自身的严格递增连续双射。
+分两种情形讨论 $E(\cdot,\zeta)$ 在 $[1,\zeta]$ 上的变化。若 $\zeta\le\widehat\zeta$，则对一切 $p\in[1,\zeta]$ 有 $\frac{1}{\zeta^2}\ge\frac{1}{\widehat\zeta^{\,2}}=\frac{r}{16}\ge r\psi(p)$，由式\eqref{eq:proof:cost-E}得 $E_p(p,\zeta)\ge0$，且等号至多在 $p=2$（当 $\zeta=\widehat\zeta$ 时）成立，因此 $E(\cdot,\zeta)$ 在 $[1,\zeta]$ 上严格递增。
 
-\emph{第三步：最小点及其连续性。}对 $1<\zeta<\zeta_{\rm sw}$，$E(\cdot,\zeta)$ 在 $(1,\zeta)$ 内恰有一个零点 $p^*(\zeta)=\zeta_s^{-1}(\zeta)$；又 $E(1,\zeta)<0<E(\zeta,\zeta)$，所以 $E$ 在 $p^*$ 处由负变正，$G(\cdot;\zeta)$ 先严格减、后严格增，最小点唯一且在内部。对 $\zeta\ge\zeta_{\rm sw}$，$E(\cdot,\zeta)$ 在 $(1,\zeta)$ 内没有零点且 $E(1,\zeta)<0$，故在整个内部区间上 $G_p<0$。因此，$G$ 在 $[1,\zeta]$ 上严格递减，唯一最小点为 $p=\zeta$。由第二步，$p^*$ 是 $(1,\zeta_{\rm sw})$ 到自身的严格增连续双射，故
+若 $\zeta>\widehat\zeta$，则 $2<\widehat\zeta<\zeta$。先看 $p\in[1,2]$。由于 $\psi$ 在 $[1,2]$ 上严格递增，且 $\psi(1)=-1<1/(r\zeta^2)<\psi(2)$，由式\eqref{eq:proof:cost-E}知 $E(\cdot,\zeta)$ 先严格递增、后严格递减。为判断其最大值的符号，取 $\widehat\zeta$ 为参考状态。由式\eqref{eq:proof:cost-E}，在 $[\widehat\zeta,\zeta]$ 上有 $E_\zeta<0$（因 $\widehat\zeta>b$），结合已证的 $E(\cdot,\widehat\zeta)$ 在 $[1,2]$ 上严格递增，有
 \[
-\lim_{\zeta\to1^{+}}p^*(\zeta)=1,\qquad
-\lim_{\zeta\to\zeta_{\rm sw}^{-}}p^*(\zeta)=\zeta_{\rm sw}.
+E(p,\zeta)<E(p,\widehat\zeta)\le E(2,\widehat\zeta)=\frac{(1-b)r+b\sqrt r-2}{2}.
 \]
-回到原变量，$S_c<S<S_{\rm sw}$ 时 $c_c^*(S)=\frac{c_0S_cp^*(S/S_c)}{S}$，$S\ge S_{\rm sw}$ 时 $c_c^*(S)=c_0$。由上述两个极限，
-\[
-\lim_{S\to S_c^{+}}c_c^*(S)=\lim_{S\to S_{\rm sw}^{-}}c_c^*(S)=c_0,
-\]
-故 $c_c^*$ 在 $(S_c,\infty)$ 上连续；再由定理~\ref{thm:joint:cost-minimum}，成本最优控制唯一，即得 (i)(ii)。
-\end{proof}
+函数 $\sigma\mapsto(1-b)\sigma^2+b\sigma-2$ 在 $(0,\infty)$ 上严格递增，由式\eqref{eq:joint:rcont}，其唯一正根为 $\sqrt{r_*}$，故上式右端在 $r\le r_*$ 时非正。由第一个严格不等号，$E(p,\zeta)<0$ 在 $[1,2]$ 上成立。再看 $p\in[2,\zeta]$。此时已有 $E(2,\zeta)<0$；因 $\psi$ 在 $[2,\zeta]$ 上严格递减，式\eqref{eq:proof:cost-E}中的 $\frac{1}{\zeta^2}-r\psi(p)$ 从 $p=2$ 处的 $\frac{1}{\zeta^2}-\frac{r}{16}<0$ 起随 $p$ 严格递增。若 $\frac{1}{\zeta^2}-r\psi(\zeta)\le0$，则 $E_p(\cdot,\zeta)\le0$ 在 $[2,\zeta]$ 上成立且至多在 $p=\zeta$ 处为零，$E(\cdot,\zeta)$ 在 $[2,\zeta]$ 上严格递减，结合 $E(2,\zeta)<0$ 在 $[1,\zeta]$ 上恒为负；若 $\frac{1}{\zeta^2}-r\psi(\zeta)>0$，则存在唯一 $p_0\in(2,\zeta)$ 使 $E_p(p_0,\zeta)=0$，$E(\cdot,\zeta)$ 在 $[2,p_0]$ 上严格递减（从而在 $[1,p_0]$ 上恒为负）、在 $[p_0,\zeta]$ 上严格递增。
 
-\label{sec:proof:terminal-allocation}
-\begin{proof}[\normalfont\bfseries 命题~\ref{prop:joint:terminal-allocation}的证明]
-令 $\epsilon=1-S_c/S\in(0,1)$，把允许接触率写为
-$c=c_0(1-\epsilon x)$、$0\le x\le1$，则
+综合两种情形，对一切 $\zeta>1$，$E(\cdot,\zeta)$ 在 $[1,\zeta]$ 上至多有一个零点；若在 $(1,\zeta)$ 内达到零，则 $E(\cdot,\zeta)$ 此后严格递增，因而 $E(\zeta,\zeta)>0$。
+
+\emph{第二步：最小点与分段结构。}因 $G_p$ 与 $E$ 同号，由第一步对一切 $\zeta>1$ 成立的结论及 $E(1,\zeta)<0$，唯一最小点落在内部还是右端点由 $E(\zeta,\zeta)=r\varphi(\zeta)$ 的符号决定。当 $1<\zeta<\zeta_{\rm sw}$ 时，$E(1,\zeta)<0<E(\zeta,\zeta)$，由连续性与第一步，$E(\cdot,\zeta)$ 在 $(1,\zeta)$ 内有唯一零点 $p^*(\zeta)$，且在 $[1,p^*(\zeta))$ 上为负、在 $(p^*(\zeta),\zeta]$ 上为正；因此 $G(\cdot;\zeta)$ 在 $[1,p^*(\zeta)]$ 上严格递减、在 $[p^*(\zeta),\zeta]$ 上严格递增，唯一最小点为 $p^*(\zeta)\in(1,\zeta)$。当 $\zeta\ge\zeta_{\rm sw}$ 时，$E(\zeta,\zeta)\le0$，由第一步，$E(\cdot,\zeta)$ 在 $(1,\zeta)$ 内没有零点；结合 $E(1,\zeta)<0$，它在 $[1,\zeta)$ 上恒为负，因此 $G(\cdot;\zeta)$ 在 $[1,\zeta]$ 上严格递减，唯一最小点为 $p^*(\zeta)=\zeta$。
+
+\emph{第三步：连续性、右极限与控制唯一性。}令 $p=1+x(\zeta-1)$，$x\in[0,1]$，记
 \[
-\frac{q-q_0}{1-q_0}=\frac{\epsilon(1-x)}{1-\epsilon x},\qquad
-\frac{f(S,c_0(1-\epsilon x))}{\epsilon^2}
-=\frac{w_cx^2+w_q\left(\frac{1-x}{1-\epsilon x}\right)^2}
-{c_0[S(1-\epsilon x)-\bar S]}.
+\tilde G(\zeta,x)=G\bigl(1+x(\zeta-1);\zeta\bigr).
 \]
-记上式右侧为 $g_S(x)$，并记
+$\tilde G$ 在 $(1,\infty)\times[0,1]$ 上连续，且由第二步，对每个 $\zeta>1$，$\tilde G(\zeta,\cdot)$ 在 $[0,1]$ 上有唯一最小点 $x^*(\zeta)=\frac{p^*(\zeta)-1}{\zeta-1}$。任取 $\zeta>1$ 与序列 $\{\zeta_n\}\subset(1,\infty)$ 满足 $\lim_{n\to\infty}\zeta_n=\zeta$。由 $[0,1]$ 紧性，$\{x^*(\zeta_n)\}$ 的任一子列都有收敛子列 $\{x^*(\zeta_{n_k})\}$，设其极限为 $\bar x\in[0,1]$。对任意 $x\in[0,1]$，在 $\tilde G(\zeta_{n_k},x^*(\zeta_{n_k}))\le\tilde G(\zeta_{n_k},x)$ 中令 $k$ 趋于无穷，由 $\tilde G$ 连续得 $\tilde G(\zeta,\bar x)\le\tilde G(\zeta,x)$，故 $\bar x$ 是 $\tilde G(\zeta,\cdot)$ 的最小点；由唯一性，$\bar x=x^*(\zeta)$。因此 $\lim_{n\to\infty}x^*(\zeta_n)=x^*(\zeta)$，$x^*$ 进而 $p^*(\zeta)=1+x^*(\zeta)(\zeta-1)$ 在 $(1,\infty)$ 上连续。
+
+回到原变量，$c_c^*(S)=\frac{c_0S_cp^*(S/S_c)}{S}$ 在 $(S_c,\infty)$ 上连续；由第二步，$S\ge S_{\rm sw}$ 时 $c_c^*(S)=c_0$，$S_c<S<S_{\rm sw}$ 时 $\frac{c_0S_c}{S}<c_c^*(S)<c_0$。对后一不等式应用夹逼定理，得
 \[
-g(x)=\frac{w_cx^2+w_q(1-x)^2}{c_0(S_c-\bar S)},
+\lim_{S\to S_c^{+}}c_c^*(S)=c_0.
 \]
-$g_S$ 的分母不小于 $c_0(S_c-\bar S)>0$，所以 $S\to S_c^{+}$ 时 $g_S$ 在 $[0,1]$ 上一致收敛于 $g$。$g$ 严格凸，唯一最小点为 $x^*=\frac{w_q}{w_c+w_q}$，因此 $g_S$ 的全部最小点一致趋于 $x^*$：否则有 $S_n\to S_c^{+}$ 与 $g_{S_n}$ 的最小点 $x_n\to\bar x\ne x^*$，由 $g_{S_n}(x_n)\le g_{S_n}(x^*)$ 取极限得 $g(\bar x)\le g(x^*)$，矛盾。式\eqref{eq:joint:terminal-ratio}中的两个比值分别等于 $x$ 与 $\frac{1-x}{1-\epsilon x}$，令 $S\to S_c^{+}$ 即得。
+由定理~\ref{thm:joint:cost-minimum}，任一成本最优控制的状态反馈函数 $c_c$ 对几乎所有 $S\in[S_c,S^*]$ 都满足 $c_c(S)=c_c^*(S)$。再由定理~\ref{thm:joint:representation}(i)的一一对应，成本最优控制在几乎处处相等的意义下唯一，即得 (i)(ii)。
 \end{proof}
 
 \label{sec:proof:weight-monotone}
@@ -276,6 +237,4 @@ A(p_2)+r_2B(p_2)&\le A(p_1)+r_2B(p_1).
 [G(p_1;\zeta_2)-G(p_2;\zeta_2)]-[G(p_1;\zeta_1)-G(p_2;\zeta_1)]\ge0,
 \]
 而左侧等于 $\int_{\zeta_1}^{\zeta_2}\int_{p_2}^{p_1}G_{p\zeta}\,dp\,d\zeta<0$，矛盾。所以最优的 $p$ 随 $\zeta$ 不减，由 $q=1-\frac{1-q_0}{p}$，隔离比例随 $S$ 不减，即随时间不增。
-
-(iii) 由 (i) 与定理~\ref{thm:joint:comparison}，控制时长与阈值控制期累计感染随 $r$ 不减，新增隔离易感者人数不增。对任一允许控制，$J/w_c$ 是 $r$ 的不减仿射函数，斜率为 $\int_{t_1}^{t_2}u_q^2\,dt$；$J_{\min}/w_c$ 是这族函数的下确界，因而凹且不减。仅隔离控制的 $J[c_0]/w_c$ 与 $r$ 成正比，由 $0\le J_{\min}\le J[c_0]$，$\lim_{r\to0^{+}}J_{\min}/w_c=0$，再由凹性，$J_{\min}/J[c_0]$ 随 $r$ 不增。
 \end{proof}

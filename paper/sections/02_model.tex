@@ -136,13 +136,13 @@ $\mathcal A(\eta)$ 中的任一控制使 $I(t)\le\eta$ 对一切 $t\ge0$ 成立�
 $t<t_1$ 时由 $t_1$ 的定义，在 $[t_1,t_2]$ 上由定义~\ref{def:model:threshold-strategy}(ii)，$t>t_2$ 时由 $S(t_2)=S_c$ 与命题~\ref{prop:model:threshold-rationale}(ii)。
 \end{proof}
 
-阈值 $\eta$ 约束仍在社区中传播的 $I$，而不是 $I+I_q$，因为社区传播只来自非隔离感染者。阈值策略下始终有 $c\le c_0$、$I\le\eta$（定义~\ref{def:model:threshold-strategy}与推论~\ref{cor:model:below-threshold}），又 $S\le S_0$，所以进入 $I$ 与 $I_q$ 的新增感染总速率 $\beta cSI/N$ 不超过 $\beta c_0S_0\eta/N$，限制 $I$ 也就限制了新增感染的速率。补充材料第~\ref{sec:sup:medical-link}~节据此并参照 Angulo 等的比例近似，给出使重症监护需求不超过床位数的一个充分条件。
+阈值 $\eta$ 约束仍在社区中传播的 $I$，而不是 $I+I_q$，因为社区传播只来自非隔离感染者。阈值策略下始终有 $c\le c_0$、$I\le\eta$（定义~\ref{def:model:threshold-strategy}与推论~\ref{cor:model:below-threshold}），又 $S\le S_0$，所以进入 $I$ 与 $I_q$ 的新增感染速率 $\beta cSI/N$ 不超过 $\beta c_0S_0\eta/N$，限制 $I$ 也就限制了新增感染的速率。补充材料第~\ref{sec:sup:medical-link}~节据此并参照 Angulo 等的比例近似，给出使重症监护需求不超过床位数的一个充分条件。
 
 \subsection{评价指标}
 \label{sec:cost}
 本文从时间、人数和干预成本三方面比较 $\mathcal A(\eta)$ 中的控制。时间指标是控制时长 $\Delta t=t_2-t_1$ 与清零时间。由命题~\ref{prop:model:positive}，$I$ 始终为正，不会在有限时刻归零。参照 Zhou 等\cite{Zhou2024SPCI}，本文以非隔离感染者降到 $1$ 人并继续减少作为清零标准，把满足 $I(t_{\rm end})=1$、$\dot I(t_{\rm end})<0$ 的时刻 $t_{\rm end}$ 称为清零时间，不要求 $I_q$ 同时归零。阈值以人数计，后文设 $\eta>1$，使 $I$ 在退出后能从 $\eta$ 降到 $1$。由定理~\ref{thm:s1:tend}，对 $\mathcal A(\eta)$ 中的控制，清零时间唯一且大于 $t_2$。
 
-人数指标是总累计感染。进入 $I$ 与进入 $I_q$ 的新增感染总速率为 $\beta cSI/N$，自 $t=0$ 起积分得到 $T$ 时刻的总累计感染（不含初始感染者）为
+人数指标是总累计感染。进入 $I$ 与进入 $I_q$ 的新增感染速率为 $\beta cSI/N$，自 $t=0$ 起积分得到 $T$ 时刻的总累计感染（不含初始感染者）为
 \[
 I_{\rm cum}(T)=\int_0^T\frac{\beta c}{N}SI\,dt,
 \]

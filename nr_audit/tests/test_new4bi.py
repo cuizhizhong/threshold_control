@@ -25,15 +25,16 @@ def active_tex():
 def test_notation():
     tex = active_tex()
     allt = ''.join(tex.values())
-    assert 'r_{\\rm cont}' not in allt and allt.count('r_*') >= (37 if AU16 else 38)
+    # 2026-12-03 附录 A.3 换用固定 S 分段导数法（减 4）与第 5.2 节命题/定理对调去重（减 1），r_* 次数降至 32，记号本身不变
+    assert 'r_{\\rm cont}' not in allt and allt.count('r_*') >= (32 if AU16 else 38)
     assert '_{\\rm TDINN}' not in allt
     xt = tex['07_xian.tex']
     assert '（这里记为 $c_{\\rm D}(t),q_{\\rm D}(t)$）' in xt
     assert 'c_{\\rm D}(t)&=(12.8872-3.4625)e^{-(0.0463t)^2}+3.4625' in xt
     assert 'q_{\\rm D}(t)&=(0.3230-0.9844)e^{-(0.0452t)^2}+0.9844' in xt
     assert 'r_*(b)=\\frac{16}{\\bigl(b+\\sqrt{b^2-8b+8}\\bigr)^2}' in tex['05_quadratic_cost.tex']
-    # S_sw、zeta_sw 不改（2026-12-01 第 5.2 节去重删去两处重复出现的 S_{\rm sw}，记号本身不变）
-    assert allt.count('S_{\\rm sw}') >= (68 if AU16 else 70) and 'zeta_{\\rm sw}' in allt
+    # S_sw、zeta_sw 不改（2026-12-01 与 2026-12-03 第 5.2 节去重及对调后共减 3 处，记号本身不变）
+    assert allt.count('S_{\\rm sw}') >= (67 if AU16 else 70) and 'zeta_{\\rm sw}' in allt
 
 
 def test_figure_s5_relabel():

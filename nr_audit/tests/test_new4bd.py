@@ -55,11 +55,12 @@ def test_appendix_wording():
         # NEW-4bk（N65）：命题 5.4(ii) 并入命题 5.3(iii)，A.8 的严格成本差随之删去
         *(() if (ROOT / 'paper/revision_notes/NEW_4bk_ch5.md').exists() else ('$(S_c,\\min\\{S_c+\\delta,S^*\\})$',)),
         '在 $\\zeta=\\zeta_{\\rm sw}$ 时为零',
-        '$p^4-16(2p-3)=(p-2)^2(p^2+4p+12)\\ge0$',
-        'E_\\zeta(1,1)=-2(1-b)<0',
+        '\\psi\'(p)=\\frac{6(2-p)}{p^5}',
+        'E(p,\\zeta)<E(p,\\widehat\\zeta)\\le E(2,\\widehat\\zeta)=\\frac{(1-b)r+b\\sqrt r-2}{2}',
+        '故上式右端在 $r\\le r_*$ 时非正',
         '$\\zeta_s(p_2)-\\zeta_s(p_1)=\\int_{p_1}^{p_2}\\zeta_s\'(p)\\,dp>0$',
-        '\\emph{第三步：最小点及其连续性。}',
-        '故在整个内部区间上 $G_p<0$',
+        '\\emph{第三步：连续性、右极限与控制唯一性。}',
+        '它在 $[1,\\zeta)$ 上恒为负，因此 $G(\\cdot;\\zeta)$ 在 $[1,\\zeta]$ 上严格递减',
         '任取 $\\zeta_i$ 下的最小点 $p_i$',
         '其斜率为 $\\int_{t_1}^{t_2}u_q(t)^2\\,dt\\ge0$' if BF else '隔离项归一化强度平方的时间积分',
         '补充命题~\\ref{prop:contact-effects}(i)(ii)；命题~\\ref{prop:threshold-tradeoff}(i)',
@@ -73,20 +74,23 @@ def test_appendix_wording():
     for lab in ('tab:sensitivity', 'tab:s1:lambda-sensitivity', 'tab:s1:inflection-roles',
                 'eq:s1:Sstar-eta-sign', 'eq:cost:state', 'eq:cumulative-eta',
                 *(() if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() else ('eq:joint:balance',)),
-                'eq:proof:cost-E', 'lem:proof:fold-free', 'eq:s1:post-orbit'):
+                'eq:proof:cost-E', 'eq:s1:post-orbit'):
         assert a.count('\\label{' + lab + '}') == 1, lab
     assert '本附录对一般权重 $w_c,w_q>0$' in b and r'$dt=-\frac{N\,dS}{c_0\eta(S_c-\bar S)}$' in b
     assert '\\begin{proof}' not in b                     # 附录 B 是计算，不套证明环境
 
 
 def test_shorter_proofs_algebra():
-    """A.9 两个新证明用到的恒等式与端点导数。"""
+    """附录 A.3 定理 5.2 新证明用到的代数恒等式与偏导数。"""
     p, s, b, z = sp.symbols('p sigma b zeta', positive=True)
-    assert sp.expand(p**4 - 16 * (2 * p - 3) - (p - 2)**2 * (p**2 + 4 * p + 12)) == 0
-    w = sp.sqrt(2 * p - 3)
-    X = p**3 - 6 * p**2 + 6 * p + 2 * b * (3 * p - 4)
-    F = s**2 * X - 2 * s * b * p * w + p**3
-    assert sp.simplify(sp.diff(F / s**2, s) - 2 * p * (b * w * s - p**2) / s**3) == 0
+    psi = (2 * p - 3) / p**4
+    assert sp.simplify(sp.diff(psi, p) - 6 * (2 - p) / p**5) == 0
+    phi = (p - 1) * (3 * p - p**2 - 2 * b) / p**3
+    E = (p**2 - 2 * b * p) / z**2 + 2 * b / z - 1 + s**2 * phi
+    assert sp.simplify(E.subs({p: 2, z: 4 / s}) - ((1 - b) * s**2 + b * s - 2) / 2) == 0
+    s_c = 4 / (b + sp.sqrt(b**2 - 8 * b + 8))
+    assert sp.simplify((1 - b) * s_c**2 + b * s_c - 2) == 0
     Ez = -2 * ((p - b)**2 + b * (z - b)) / z**3
+    assert sp.simplify(sp.diff(E, z) - Ez) == 0
     assert sp.simplify(Ez.subs({p: 1, z: 1}) + 2 * (1 - b)) == 0
     assert sp.simplify(Ez.subs(p, z) + 2 * (z - b) / z**2) == 0

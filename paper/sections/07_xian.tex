@@ -83,13 +83,13 @@ $\eta$ & 阈值（人） & $0.001N=\num{13163}$ & 按重症监护床位与重症
 \end{threeparttable}
 \end{table}
 
-与基准算例相比，西安参数下成本最优控制的结构在更小的权重比上就开始改变（图~\ref{fig:xian:joint}(a)）。$r_*$ 与 $\hat r$ 只通过 $b=(1-\beta)(1-q_0)$ 依赖参数，$r_*$ 随 $b$ 增加（第~\ref{sec:joint:cost-structure}~节）。西安的常规隔离比例高，$b$ 较小，于是 $r_*\approx\nrCostRcontXian$、$\hat r\approx\nrCostRhatXian$。仅隔离段消失的权重还取决于启动时的易感者人数 $S^*$；在西安参数下，该权重约为 $\nrWtXianBToCApx$。$r=1$ 时成本最优控制只比仅隔离控制节省约 $\nrCostGapOneXian\%$，因此隔离的相对代价不高于接触时，仅隔离控制在这组参数下的成本也接近最小成本。
+与基准算例相比，西安参数下成本最优控制的结构在更小的权重比上就开始改变（图~\ref{fig:xian:joint}(a)）。$r_*$ 与 $\hat r$ 只通过 $b=(1-\beta)(1-q_0)$ 依赖参数，$r_*$ 随 $b$ 增加（第~\ref{sec:joint:cost-structure}~节）。西安的常规隔离比例高，$b$ 较小，于是 $r_*\approx\nrCostRcontXian$、$\hat r\approx\nrCostRhatXian$。仅隔离段消失的权重还取决于启动时的易感者人数 $S^*$；在西安参数下，该权重约为 $\nrWtXianBToCApx$。
 
 图~\ref{fig:xian:joint}(b)(c) 给出五个权重下的接触率与隔离比例，结构随权重的变化与基准算例相同（第~\ref{sec:joint:weights-numerics}~节）。$r=1,2$ 时，控制在 $S_{\rm sw}$ 处连续地转入两者并用；$r=2.63$ 介于 $r_*$ 与 $\hat r$ 之间，转入两者并用后又跳变一次。$r=4$ 时仅隔离段提前到 $S/S_c\approx\nrXianWtFourSwitch$ 处结束，接触率在此相对 $c_0$ 一次降低约 $\nrXianWtFourCutPct\%$。$r=10$ 时没有仅隔离段，启动时接触率相对 $c_0$ 即降低约 $\nrXianWtTenCutPct\%$，隔离比例升到约 $\nrXianWtTenStartQ$。隔离的相对代价越高，控制越偏重减少接触。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4bn/Main8.pdf}
-\caption{西安参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 颜色、红色点划等高线、实线与标记同图~\ref{fig:joint:phase}(a)，黑色数字标注等高线的 $y$ 值。(b) 接触率 $c_c^*(S)$；(c) 隔离比例 $q_c^*(S)$，均取 $r=1,2,2.63,4,10$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，点划线为 $c_0$ 与 $q_0$。随时间推进，$S$ 从右向左减小。}
+\includegraphics[width=\textwidth]{figures/new4bq/Main8.pdf}
+\caption{西安参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 颜色、红色点划等高线、实线与标记同图~\ref{fig:joint:phase}(a)，黑色数字标注等高线的 $u_c^*(S)$ 值。(b) 接触率 $c_c^*(S)$；(c) 隔离比例 $q_c^*(S)$，均取 $r=1,2,2.63,4,10$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，点划线为 $c_0$ 与 $q_0$。随时间推进，$S$ 从右向左减小。}
 \label{fig:xian:joint}
 \end{figure}
 

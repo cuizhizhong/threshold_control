@@ -59,6 +59,8 @@ def test_output_fonts_sizes_and_use(rec, name):
         return
     if NB.fig_superseded_by_new4bp(name, text):                                     # NEW-4bp
         return
+    if NB.fig_superseded_by_new4bq(name, text):                                     # NEW-4bq
+        return
     assert f'\\includegraphics[width=\\textwidth]{{figures/new4bj/{name}.pdf}}' in text
 
 

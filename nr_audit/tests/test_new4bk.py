@@ -25,23 +25,26 @@ def test_ch5_statements():
     gs = stmt(ch5, 'prop:joint:global-structure')
     assert '几乎所有' not in gs and '不退化为两种单控制' in gs
     assert '成本严格小于两种单控制的成本' in ch5
-    term = stmt(ch5, 'prop:joint:terminal-allocation')
-    assert '\\item' not in term and 'eq:joint:terminal-ratio' in term and 'eq:joint:terminal-interior' not in ch5
+    if not (ROOT / 'nr_audit/results/new4bq_phase_uc.json').exists():
+        term = stmt(ch5, 'prop:joint:terminal-allocation')
+        assert '\\item' not in term and 'eq:joint:terminal-ratio' in term and 'eq:joint:terminal-interior' not in ch5
+    else:
+        assert 'prop:joint:terminal-allocation' not in ch5 and 'eq:joint:terminal-ratio' not in ch5
     assert '每个状态上 $f(S,\\cdot)$ 的最小点与 $\\eta$ 无关' in stmt(ch5, 'prop:joint:minimum-threshold')
     wm = stmt(ch5, 'prop:joint:weight-monotone')
-    assert wm.count('\\item') == 3 and '设条件\\eqref{eq:model:trigger}成立' in wm
-    assert '$J_{\\min}/J[c_0]$ 随 $r$ 不增' in wm
+    assert wm.count('\\item') == 2 and '设条件\\eqref{eq:model:trigger}成立' in wm
+    assert '$J_{\\min}/J[c_0]$' not in wm and '固定 $r$ 时' in wm
 
 
 def test_term_and_sync():
     files = ('paper/sections/05_quadratic_cost.tex', 'paper/sections/06_numerics.tex',
              'paper/appendices/A_proofs_sensitivity.tex', 'paper/supplement_sections/S8_numerics.tex')
     assert all('逐状态最小化选择' not in text(f) for f in files)
-    assert '（命题~\\ref{prop:joint:weight-monotone}(iii)）' in text('paper/sections/06_numerics.tex')
+    assert 'prop:joint:weight-monotone}(iii)' not in text('paper/sections/06_numerics.tex')
     a = text('paper/appendices/A_proofs_sensitivity.tex')
     if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists():   # NEW-4bm（N67）：定理 4.1、5.1 的证明移到正文
         a += text('paper/sections/04_joint_control.tex') + text('paper/sections/05_quadratic_cost.tex')
-    assert '下半连续' in a and '\\lim_{r\\to0^{+}}J_{\\min}/w_c=0' in a and 'terminal-interior' not in a
+    assert '下半连续' in a and '\\lim_{r\\to0^{+}}J_{\\min}/w_c=0' not in a and 'terminal-interior' not in a
 
 
 def test_source_note():
