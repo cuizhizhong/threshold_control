@@ -48,9 +48,9 @@ def test_chapter6_structure_and_pointers():
     if (RES / 'new4at_scope.json').exists():
         expected[1] = '三种控制的比较'                  # NEW-4at（N48）：删去显式族
     assert re.findall(r'\\subsection\{([^}]*)\}', num) == expected
-    # 6.4 节第 2 段的补充引用合为段末一句；单控制的可行条件改引第 4 章
+    # 6.3 节第 2 段：首次引入 \hat r 处引补充命题 S3.2，其余汇总见段末的补充材料第 S3 节
     assert num.count(r'\ref{sec:sup:weight-structure}') == 1
-    assert r'\ref*{prop:sup:rhat}' not in num and r'\ref*{tab:joint:weight-transitions}' not in num
+    assert num.count(r'\ref*{prop:sup:rhat}') == 1 and r'\ref*{tab:joint:weight-transitions}' not in num
     assert (r'\ref{cor:joint:single-endpoints}' in num) != bool(new4ap()) and '逐点的数值核对' not in num
     assert r'\ref*{lem:sup:infected-bound}' in num
 

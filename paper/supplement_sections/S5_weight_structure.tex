@@ -2,64 +2,44 @@
 \label{sec:sup:weight-structure}
 
 \subsection{结构边界}
-本节补充正文第~\ref{sec:joint:cost-structure}~节的权重分析，刻画仅隔离控制在 $S>S_{\rm sw}$ 时保持全局最优的权重界限 $\hat r$。表~\ref{tab:joint:weight-transitions}比较前两处结构变化的解析界限与数值区间。A$\to$A$'$ 的界限是正文定理~\ref{thm:joint:cost-structure}的权重界限 $r_*$（式\eqref{eq:joint:rcont}），它保证控制连续；A$'\to$B 的界限 $\hat r$ 由命题~\ref{prop:sup:rhat}给出，其证明先用下面的引理。
+正文定理~\ref{thm:joint:cost-structure}已证，当权重比 $r=w_q/w_c$ 满足 $0<r\le r_*$ 时，每个 $S>S_c$ 上的最小点唯一且随 $S$ 连续变化，其中 $S\ge S_{\rm sw}$ 时仅隔离控制最优。当 $r>r_*$ 时，定理~\ref{thm:joint:cost-structure}不再保证状态反馈函数连续（第~\ref{sec:sup:weight-jumps}~节将证明其出现跳变），但仅隔离控制在 $S>S_{\rm sw}$ 上仍可保持唯一全局最优。本节确定使这一性质成立的最大权重比 $\hat r$（命题~\ref{prop:sup:rhat}）。下述引理表明，只要仅隔离控制在 $S=S_{\rm sw}$ 处全局最优，它就在每个 $S>S_{\rm sw}$ 上唯一最优。
 \begin{lemma}
 \label{lem:sup:upper-set}
 设 $w_c,w_q>0$ 且 $S>S_c$。若 $c=c_0$ 是 $f(S,\cdot)$ 在 $[\frac{c_0S_c}{S},c_0]$ 上的全局最小点，则对任意 $S'>S$，$c=c_0$ 是 $f(S',\cdot)$ 在 $[\frac{c_0S_c}{S'},c_0]$ 上的唯一全局最小点。
 \end{lemma}
 \begin{proof}
-沿用正文附录~\ref{sec:proof:cost-structure}的记号，记 $\zeta=S/S_c$、$\zeta'=S'/S_c$。由正文命题~\ref{prop:joint:global-structure}证明中的右端点导数公式，$\zeta\ge\zeta_{\rm sw}$。对固定 $p<\zeta$，$A$ 关于 $\zeta$ 严格增；$B$ 与 $\zeta$ 无关，且 $B'(p)=-\frac{(p-1)(p^2-3p+2b)}{p^3(p-b)^2}$，故 $B$ 在 $[\zeta_{\rm sw},\infty)$ 上严格减。$p\le\zeta$ 时，$G(p;\zeta')>G(p;\zeta)\ge rB(\zeta)\ge rB(\zeta')=G(\zeta';\zeta')$；$\zeta<p<\zeta'$ 时，$G(p;\zeta')\ge rB(p)>rB(\zeta')$。故 $p=\zeta'$，即 $c=c_0$，是 $G(\cdot;\zeta')$ 在 $[1,\zeta']$ 上的唯一全局最小点。
-\end{proof}
-记
+沿用正文附录~\ref{sec:proof:cost-structure}的记号，令 $\zeta=S/S_c$、$\zeta'=S'/S_c$，则 $\zeta'>\zeta>1$，且归一化成本为 $G(p;\zeta)=A(p;\zeta)+rB(p)$，其中 $A(p;\zeta)=\frac{(1-p/\zeta)^2}{p-b}\ge 0$、$G(\zeta;\zeta)=rB(\zeta)$。由正文命题~\ref{prop:joint:global-structure}证明中的右端点导数公式，当 $1<\zeta<\zeta_{\rm sw}$ 时右端点 $p=\zeta$ 不是局部最小点；由假设知其为全局最小点，故 $\zeta\ge\zeta_{\rm sw}$。又 $B$ 与 $\zeta$ 无关，且 $B'(p)=-\frac{(p-1)(p^2-3p+2b)}{p^3(p-b)^2}$，故 $B$ 在 $[\zeta_{\rm sw},\infty)$ 上严格递减。
+
+下面分两段将 $p\in[1,\zeta')$ 与新右端点 $\zeta'$ 比较。对原允许区间内的 $1\le p\le\zeta$，由 $0\le 1-p/\zeta<1-p/\zeta'$ 得 $A(p;\zeta')>A(p;\zeta)$，再由 $p=\zeta$ 的全局最优性与 $B$ 的严格递减性，有
 \[
-\hat r=\Bigl(\frac{S_{\rm sw}}{S_{\rm sw}-S_c}\Bigr)^2 .
+G(p;\zeta')>G(p;\zeta)\ge rB(\zeta)>rB(\zeta')=G(\zeta';\zeta').
 \]
+对新增区间内的 $\zeta<p<\zeta'$，由 $A(p;\zeta')\ge 0$ 与 $B$ 的严格递减性，有 $G(p;\zeta')\ge rB(p)>rB(\zeta')=G(\zeta';\zeta')$。因此，$p=\zeta'$（即 $c=c_0$）是 $G(\cdot;\zeta')$ 在 $[1,\zeta']$ 上的唯一全局最小点。
+\end{proof}
+记 $\hat r=\bigl(\frac{S_{\rm sw}}{S_{\rm sw}-S_c}\bigr)^2$。
 \begin{proposition}
 \label{prop:sup:rhat}
 设 $w_c,w_q>0$，$r=w_q/w_c$，则
 \begin{enumerate}
 \renewcommand{\labelenumi}{(\roman{enumi})}
-\item 对一切 $S>S_{\rm sw}$，$c=c_0$ 都是 $f(S,\cdot)$ 在 $[\frac{c_0S_c}{S},c_0]$ 上的唯一全局最小点，当且仅当 $r\le\hat r$；
-\item $r<\hat r$ 时 $c_0$ 在 $S=S_{\rm sw}$ 处也是唯一全局最小点，$r=\hat r$ 时它在该处与 $c=\frac{c_0S_c}{S_{\rm sw}-S_c}$ 并列全局最优；
-\item $9/4<\hat r<4$，且 $r_*<\hat r$。
+\item 对一切 $S>S_{\rm sw}$，$c=c_0$ 是 $f(S,\cdot)$ 在 $[\frac{c_0S_c}{S},c_0]$ 上的唯一全局最小点，当且仅当 $r\le\hat r$；
+\item 在 $S=S_{\rm sw}$ 处，若 $r<\hat r$，则 $c=c_0$ 是唯一全局最小点；若 $r=\hat r$，则恰有两个全局最小点 $c=c_0$ 与 $c=\frac{c_0S_c}{S_{\rm sw}-S_c}$。
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-沿用正文附录~\ref{sec:proof:cost-structure}的记号，仅隔离控制对应 $p=\zeta$。先看 $S_{\rm sw}$ 处，记 $\zeta=\zeta_{\rm sw}$、$a=\frac{\zeta}{\zeta-1}=\sqrt{\hat r}$。由 $\zeta_{\rm sw}^2-3\zeta_{\rm sw}+2b=0$，即 $2(\zeta-b)=\zeta(\zeta-1)$，直接计算得
+沿用正文附录~\ref{sec:proof:cost-structure}的记号，仅隔离控制对应 $p=\zeta$。先分析 $S=S_{\rm sw}$（即 $\zeta=\zeta_{\rm sw}$）处，记 $a=\frac{\zeta_{\rm sw}}{\zeta_{\rm sw}-1}=\sqrt{\hat r}$。由 $\zeta_{\rm sw}^2-3\zeta_{\rm sw}+2b=0$ 得 $2(\zeta_{\rm sw}-b)=\zeta_{\rm sw}(\zeta_{\rm sw}-1)$；将 $G(p;\zeta_{\rm sw})-G(\zeta_{\rm sw};\zeta_{\rm sw})$ 通分并代入该式，得
 \[
-G(p;\zeta)-G(\zeta;\zeta)=\frac{(\zeta-p)^2}{\zeta^2p^2(p-b)}\Bigl[(p-a)^2+(\hat r-r)\Bigl(\frac{2(\zeta-1)p}{\zeta}-1\Bigr)\Bigr].
+G(p;\zeta_{\rm sw})-G(\zeta_{\rm sw};\zeta_{\rm sw})
+=\frac{(\zeta_{\rm sw}-p)^2}{\zeta_{\rm sw}^2p^2(p-b)}
+\Bigl[(p-a)^2+(\hat r-r)\Bigl(\frac{2(\zeta_{\rm sw}-1)p}{\zeta_{\rm sw}}-1\Bigr)\Bigr].
 \]
-对 $1\le p<\zeta$，$\frac{2(\zeta-1)p}{\zeta}-1\ge\frac{\zeta-2}{\zeta}>0$；又 $\zeta\in(2,3)$ 给出 $1<a<\zeta$。
+由 $\zeta_{\rm sw}\in(2,3)$，有 $a=1+\frac{1}{\zeta_{\rm sw}-1}\in(3/2,2)$，从而 $1<a<\zeta_{\rm sw}$；同时对一切 $p\in[1,\zeta_{\rm sw})$，有 $\frac{2(\zeta_{\rm sw}-1)p}{\zeta_{\rm sw}}-1\ge\frac{\zeta_{\rm sw}-2}{\zeta_{\rm sw}}>0$。
 
-(ii) 由此，若 $r<\hat r$，方括号对一切 $p\in[1,\zeta)$ 严格为正，$p=\zeta_{\rm sw}$（即 $c_0$）是 $S_{\rm sw}$ 处的唯一全局最小点；若 $r=\hat r$，方括号只在 $p=a$ 处为零，此时 $p=\zeta_{\rm sw}$ 与 $p=a$ 是两个全局最小点，分别对应 $c=c_0$ 与 $c=\frac{c_0S_c}{S_{\rm sw}-S_c}$。
+(ii) 由上式，若 $r<\hat r$，方括号在 $[1,\zeta_{\rm sw})$ 上严格为正，故 $p=\zeta_{\rm sw}$（即 $c=c_0$）是唯一全局最小点；若 $r=\hat r$，方括号在 $[1,\zeta_{\rm sw})$ 上仅于 $p=a$ 处为零，故全局最小点恰为 $p=\zeta_{\rm sw}$ 与 $p=a$，分别对应 $c=c_0$ 与 $c=\frac{c_0S_c}{S_{\rm sw}-S_c}$。
 
-(i) $r\le\hat r$ 时，由 (ii) 与引理~\ref{lem:sup:upper-set}，对一切 $S>S_{\rm sw}$，$c_0$ 都是唯一全局最小点。若 $r>\hat r$，取 $p=a$，由上式 $G(a;\zeta_{\rm sw})<G(\zeta_{\rm sw};\zeta_{\rm sw})$；由连续性，这一严格不等式在 $S_{\rm sw}$ 稍上方仍成立，$c_0$ 在那里不是全局最小点。
-
-(iii) $S_{\rm sw}/S_c\in(2,3)$ 给出 $9/4<\hat r<4$；由 $\zeta_{\rm sw}=S_{\rm sw}/S_c$ 得 $b=\frac{\zeta_{\rm sw}(3-\zeta_{\rm sw})}{2}$，不等式 $r_*<\hat r$ 化为 $(\zeta_{\rm sw}-1)(\zeta_{\rm sw}-2)^2>0$。
+(i) 若 $r\le\hat r$，由 (ii) 与引理~\ref{lem:sup:upper-set}，对一切 $S>S_{\rm sw}$，$c=c_0$ 都是唯一全局最小点。若 $r>\hat r$，在上式中取 $p=a$ 得 $G(a;\zeta_{\rm sw})<G(\zeta_{\rm sw};\zeta_{\rm sw})$；由 $1<a<\zeta_{\rm sw}$ 及 $G$ 的连续性，存在 $\delta>0$，使对一切 $\zeta\in(\zeta_{\rm sw},\zeta_{\rm sw}+\delta)$ 均有 $a\in(1,\zeta)$ 且 $G(a;\zeta)<G(\zeta;\zeta)$，故 $c=c_0$ 在这些状态上不是全局最小点。
 \end{proof}
-当隔离的相对权重超过 $\hat r$ 时，在 $S_{\rm sw}$ 稍上方，两种措施并用比仅隔离控制的成本更低。若存在仅隔离段，它会在 $S$ 降到 $S_{\rm sw}$ 前结束。
-\begin{table}[htbp]
-\centering\small
-\renewcommand{\arraystretch}{1.2}
-\begin{threeparttable}
-\caption{权重网格上成本最优控制的结构转折}
-\label{tab:joint:weight-transitions}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccc@{}}
-\toprule
- & & \multicolumn{2}{c}{基准} & \multicolumn{2}{c}{西安}\\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
-转折 & 结构变化 & 解析值 & 数值区间 & 解析值 & 数值区间\\
-\midrule
-A$\to$A$'$ & 出现内部跳变 & $r_*=\nrCostRcontBase$ & $[\nrWtBaseAToApLo,\nrWtBaseAToApHi]$ & $r_*=\nrCostRcontXian$ & $[\nrWtXianAToApLo,\nrWtXianAToApHi]$\\
-A$'\to$B & 切换提前并跳变 & $\hat r=\nrCostRhatBase$ & $[\nrWtBaseApToBLo,\nrWtBaseApToBHi]$ & $\hat r=\nrCostRhatXian$ & $[\nrWtXianApToBLo,\nrWtXianApToBHi]$\\
-B$\to$C & 仅隔离段消失 & — & $[\nrWtBaseBToCLo,\nrWtBaseBToCHi]$ & — & $[\nrWtXianBToCLo,\nrWtXianBToCHi]$\\
-\bottomrule
-\end{tabular*}
-\begin{tablenotes}[flushleft]\footnotesize
-\item 注：$w_c=1$，$r=w_q/w_c$。结构 A：在 $S_{\rm sw}$ 处连续切换，此后控制连续；A$'$：在 $S_{\rm sw}$ 处连续切换，随后在 $S_{\rm jump}$（命题~\ref{prop:sup:jump}）处于两个内部取值之间跳变一次；B：切换提前到 $S_{\rm sw}$ 以上，接触率在切换处跳变，此后连续；C：没有仅隔离段。临界情形 $r=\hat r$ 时，状态反馈函数在 $S_{\rm sw}$ 处由仅隔离控制直接跳入两者并用（命题~\ref{prop:sup:jump}(iii)）。数值区间由所检验网格上的结构分类确定，未取整的区间宽度均小于 $10^{-3}$，表中端点保留四位小数；解析值列中 $r_*$ 为状态反馈函数在 $(S_c,\infty)$ 上连续的最大权重比（正文定理~\ref{thm:joint:cost-structure}、命题~\ref{prop:sup:jump}），$\hat r$ 见命题~\ref{prop:sup:rhat}。
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+当 $r=\hat r$ 时，由命题~\ref{prop:sup:rhat}(ii)，$S=S_{\rm sw}$ 处有两个全局最小点；而由正文定理~\ref{thm:joint:cost-structure}的证明，$0<r\le r_*$ 时每个 $S>S_c$ 上的全局最小点均唯一，故 $r_*<\hat r$。当隔离的相对权重超过 $\hat r$ 时，在 $S_{\rm sw}$ 稍上方，两种措施并用比仅隔离控制的成本更低；若存在仅隔离段，它会在 $S$ 降到 $S_{\rm sw}$ 前结束。
 
 \subsection{跳变的次数与位置}
 \label{sec:sup:weight-jumps}
@@ -128,16 +108,13 @@ $1<\zeta<\zeta_0$ 时两端点都不是全局最小点。由引理~\ref{lem:sup:
 \end{proof}
 在跳变处，减少接触突然加强，追踪隔离同时放松，控制由偏重隔离转向偏重减少接触。允许区间内部的最优选择是五次多项式 $\Phi(S,\cdot)$（正文式\eqref{eq:joint:stationary}）的根，两个内部取值之间的跳变状态却有闭式表达式\eqref{eq:sup:jump-state}。
 
-对一次疫情，阈值控制期只经过 $S\in[S_c,S^*]$。$r_*<r<\hat r$ 时，控制期内部有跳变当且仅当 $S^*>S_{\rm jump}$；$r\ge\hat r$ 时，当且仅当 $S^*>S_c\zeta_0$，这也是存在仅隔离段的条件。由正文命题~\ref{prop:joint:weight-monotone}(i)，存在仅隔离段的权重构成一个区间；由 (iii) 证明中与 $p=1$ 的比较，$r\ge\frac{S^*-\bar S}{S_c-\bar S}$ 时没有仅隔离段。两组算例中仅隔离段消失处的权重见表~\ref{tab:joint:weight-transitions}的 B$\to$C 数值区间。
+对一次疫情，阈值控制期只经过 $S\in[S_c,S^*]$。$r_*<r<\hat r$ 时，控制期内部有跳变当且仅当 $S^*>S_{\rm jump}$；$r\ge\hat r$ 时，当且仅当 $S^*>S_c\zeta_0$，这也是存在仅隔离段的条件。由正文命题~\ref{prop:joint:weight-monotone}(i)，存在仅隔离段的权重构成一个区间；由 (iii) 证明中与 $p=1$ 的比较，$r\ge\frac{S^*-\bar S}{S_c-\bar S}$ 时没有仅隔离段。
 
 图~\ref{fig:sup:phase-detail}放大正文图~\ref{fig:joint:phase}(a) 与图~\ref{fig:xian:joint}(a) 的转折区。由命题~\ref{prop:sup:jump}(ii)，两个内部取值之间的跳变（紫线）位于曲线 $S/S_c=\zeta_{\rm j}(r)$ 上，在 $r=\hat r$ 处与 $S_{\rm sw}$ 处的连续切换边界及由仅隔离控制出发的跳变分支相接。
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/new4bq/S6.pdf}
-\caption{正文图~\ref{fig:joint:phase}(a) 与图~\ref{fig:xian:joint}(a) 转折区的局部加密。(a) 基准参数；(b) 西安参数。背景颜色表示减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$，在各分支内作双线性插值；点为表~\ref{tab:joint:weight-transitions}所涉加密权重及西安两处补充计算点上的局部分类，黑线表示由仅隔离控制连续转为两者并用的边界，红线表示由仅隔离控制跳变为两者并用的位置，紫线表示两者并用时两个取值之间的跳变。各结构边界由相应的离散节点连接。空心圆位于 $r=r_*$（正文式\eqref{eq:joint:rcont}）、$S/S_c=b+\sqrt{b^2-8b+8}$，空心菱形为 $(S_{\rm sw}/S_c,\hat r)$（命题~\ref{prop:sup:rhat}）。随时间推进，$S$ 从右向左减小。}
+\caption{正文图~\ref{fig:joint:phase}(a) 与图~\ref{fig:xian:joint}(a) 转折区的局部放大。(a) 基准参数；(b) 西安参数。背景颜色表示减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$；黑线表示由仅隔离控制连续转为两者并用的边界，红线表示由仅隔离控制跳变为两者并用的位置，紫线表示两者并用时两个取值之间的跳变。空心圆位于 $r=r_*$（正文式\eqref{eq:joint:rcont}）、$S/S_c=b+\sqrt{b^2-8b+8}$，空心菱形为 $(S_{\rm sw}/S_c,\hat r)$（命题~\ref{prop:sup:rhat}）。随时间推进，$S$ 从右向左减小。}
 \label{fig:sup:phase-detail}
 \end{figure}
 \FloatBarrier
-
-\subsection{网格与分类}
-正文图~\ref{fig:joint:phase}与图~\ref{fig:xian:joint}(a) 在 $r\in[0.9,20]$ 的 $300$ 个对数等距点与 $S\in(S_c,S^*]$ 的 $300$ 个等距点上逐状态求解，跳变位置在 $S$ 上二分定位；正文只讨论 $r\ge1$ 的部分。表~\ref{tab:joint:weight-transitions}中的数值区间这样确定：在 $r\in[0.1,20]$ 的 $161$ 个对数等距点上按表注的四种结构分类，在类别不同的相邻网格点之间再取 $20$ 个细分点，然后在 $\log r$ 上二分，直至所得 $r$ 区间的宽度小于 $10^{-3}$。将用于结构分类的状态网格从 $N_z=8001$ 个点加密到 $16001$ 个点时，各数值区间两端的分类均保持不变。

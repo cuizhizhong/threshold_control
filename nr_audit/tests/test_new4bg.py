@@ -28,9 +28,8 @@ def test_supplement_wording():
         (s1, '乘以平均停留时间 $1/\\delta_q$' if '模型没有单设住院与重症监护仓室。' in s1 else '乘以感染者在该仓室中的平均停留时间 $1/\\delta_q$'), (s1, '在基准算例中偏宽，因为仅隔离控制的控制时长只有数天' if (ROOT / 'nr_audit/results/new4bl_fig4.json').exists()      # NEW-4bl（N66）
          else '所得峰值与上界 $\\kappa_I\\approx4.42$ 相距较大'),
         (s2, '常规峰值趋于 $\\eta$'), (s2, '左侧至少一处为正、右侧至少一处为负'), (s2, '黑色数字标注相应的指标值'),
-        (s3, '设 $w_c,w_q>0$ 且 $S>S_c$。'), (s3, '证明中的右端点导数公式'), (s3, r'a=\frac{\zeta}{\zeta-1}=\sqrt{\hat r}'),
-        (s3, '临界情形 $r=\\hat r$ 时'), (s3, '未取整的区间宽度均小于 $10^{-3}$'), (s3, '解析值 & 数值区间'),
-        (s3, '允许区间内部的最优选择是五次' + ('多项式 $\\Phi(S,\\cdot)$' if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() else '驻点方程的根')), (s3, '直至所得 $r$ 区间的宽度小于 $10^{-3}$'),
+        (s3, '设 $w_c,w_q>0$ 且 $S>S_c$。'), (s3, '证明中的右端点导数公式'), (s3, r'a=\frac{\zeta_{\rm sw}}{\zeta_{\rm sw}-1}=\sqrt{\hat r}'),
+        (s3, '允许区间内部的最优选择是五次' + ('多项式 $\\Phi(S,\\cdot)$' if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() else '驻点方程的根')),
         (s4, '分别纳入 $580$ 例和 $651$ 例成人确诊者'), (s4, '按全国的床位密度换算'),
         (s5, '$\\omega>0$ 时，隔离易感者的停留时间'), (s5, '未感染接触者的隔离与解除隔离只在'),
         (s5, '按接触率降幅首次超过仅减少接触时降幅的 $1\\%$ 定位'), (s5, '三种未重新优化的控制'),
@@ -49,6 +48,6 @@ def test_supplement_wording():
     ]
     for src, s in gone:
         assert s not in src, s
-    for lab in ('lem:sup:upper-set', 'prop:sup:rhat', 'prop:sup:jump', 'tab:joint:weight-transitions',
+    for lab in ('lem:sup:upper-set', 'prop:sup:rhat', 'prop:sup:jump',
                 'sec:sup:threshold-scale', 'tab:sup:eta', 'rem:release-at-exit', 'eq:return:U', 'tab:sup:convergence'):
         assert any(('\\label{' + lab + '}') in t for t in (s3, s4, s5, s6)), lab
