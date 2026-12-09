@@ -29,7 +29,7 @@ def test_supplement_wording():
          else '所得峰值与上界 $\\kappa_I\\approx4.42$ 相距较大'),
         (s2, '常规峰值趋于 $\\eta$'), (s2, '左侧至少一处为正、右侧至少一处为负'), (s2, '黑色数字标注相应的指标值'),
         (s3, '设 $w_c,w_q>0$ 且 $S>S_c$。'), (s3, '证明中的右端点导数公式'), (s3, r'a=\frac{\zeta_{\rm sw}}{\zeta_{\rm sw}-1}=\sqrt{\hat r}'),
-        (s3, '允许区间内部的最优选择是五次' + ('多项式 $\\Phi(S,\\cdot)$' if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() else '驻点方程的根')),
+        (s3, '位于允许区间内部的最优接触率 $c$ 是五次' + ('多项式 $\\Phi(S,\\cdot)$' if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() else '驻点方程的根')),
         (s4, '分别纳入 $580$ 例和 $651$ 例成人确诊者'), (s4, '按全国的床位密度换算'),
         (s5, '$\\omega>0$ 时，隔离易感者的停留时间'), (s5, '未感染接触者的隔离与解除隔离只在'),
         (s5, '按接触率降幅首次超过仅减少接触时降幅的 $1\\%$ 定位'), (s5, '三种未重新优化的控制'),

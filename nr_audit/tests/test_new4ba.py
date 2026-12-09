@@ -16,8 +16,8 @@ def test_ch6_wording():
     for s in (
         '计算采用模型\\eqref{eq:model:full}',
         '比较三种控制时，成本权重取默认值',
-        '积分时控制作为预先算出的时间函数输入',
-        '的相图在 $(r,S)$ 网格上计算',
+        '对每个 $S$，比较允许区间端点与式\\eqref{eq:joint:stationary}区间内实根的函数值',
+        '将预先算出的控制代入模型\\eqref{eq:model:full}，用八阶 Runge--Kutta 方法数值积分得到',
         # NEW-4au 追加第 22 节（N49）：控制时长的排序由定理(i) 给出，引用不再限于 (iii)
         '与 $\\Delta S_q$ 的排序与定理~\\ref{thm:joint:comparison}' + ('' if '推论 4.4（陈述变化，作者决定）' in text('paper/revision_notes/NEW_4au_ch4.md') else '(iii)')
         + '及推论~\\ref{cor:joint:whole-epidemic}一致',
@@ -34,7 +34,6 @@ def test_ch6_wording():
          if (ROOT / 'nr_audit/results/new4bq_phase_uc.json').exists()
          else r'在 $S_c$ 一端的 $r$ 值因而趋于 $\frac{y}{1-y}$'),
         # 保留的说明
-        '$\\delta_q$ 只出现在 $I_q$ 与 $R$ 的方程中',
         '$\\nrCostRcontBase$', '$\\nrCostRhatBase$',
     ):
         assert s in ch6, s

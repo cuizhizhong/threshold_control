@@ -1,0 +1,199 @@
+{
+ "generated": "2026-12-09T16:57:19",
+ "git_head": "eede3d7235d0d24bf4bc93cf05926118f3f24bdb",
+ "script": "nr_audit/plot_new4br_s6_trajectories.py",
+ "authorization": "作者 2026-12-09 确认选项 2 + 做法 A（含常规轨迹全貌小插图）及图例置于 (b) 右上角、(a)(b) 前后常规控制用黑色实线并在退出时刻 t2 处加同色圆点，同意正式写入正文第 6.3 节与补充第 S3.2 节",
+ "case": "base",
+ "representative_r": [
+  1.0,
+  2.0,
+  3.17,
+  5.0,
+  15.0
+ ],
+ "parameters": {
+  "N": 763.0,
+  "S0": 762.0,
+  "I0": 1.0,
+  "beta": 0.155,
+  "gamma": 0.3504,
+  "delta_q": 0.3504,
+  "c0": 10.0,
+  "q0": 0.01526,
+  "eta": 38.15,
+  "S_c": 175.1601700006617,
+  "S_bar": 145.75170580645158
+ },
+ "output": {
+  "pdf": "paper/figures/new4br/S6_weight_trajectories.pdf",
+  "sha256": "6f8dcfd362155d99877c4099609ea187a1a23156290ac67ad313cf8b864165b0",
+  "size_mm": [
+   159.79700916666667,
+   166.0
+  ],
+  "fonts": [
+   "BIWFUN+TimesNewRomanPSMT",
+   "CZRBLR+STIXGeneral-Regular",
+   "FTXWZA+STIXGeneral-Italic"
+  ],
+  "text_sizes_pt": {
+   "8.5": 11,
+   "10": 15,
+   "9": 6,
+   "8": 2
+  }
+ },
+ "trajectories": [
+  {
+   "r": 1.0,
+   "t1": 3.1754067956361913,
+   "t2": 9.955094299954018,
+   "dt": 6.779687504317827,
+   "t_end": 34.65031437229264,
+   "q_only_duration": 1.613811263712841,
+   "S_star": 708.3469575874326,
+   "S_star_over_Sc": 4.043995604621511,
+   "I_peak_routine": 300.3801288993814,
+   "J": 1.0865999598909897,
+   "total_infections_to_clearance": 295.6322375472323,
+   "arc_Sq_new": 373.96113157018414,
+   "plateau_abs_dev": 3.704059281517402e-11,
+   "plateau_rel_dev": 9.709198640936834e-13,
+   "exit_S_error": 2.456590486588084e-12,
+   "exit_I_error": 2.583655511756433e-12,
+   "mass_residual_persons": 5.446854078883234e-11,
+   "dt_sim_vs_state_rel": 8.921495326010595e-14,
+   "J_sim_vs_state_rel": 3.1163080711372213e-13,
+   "breakpoints": [
+    {
+     "z": 2.26536879999122,
+     "continuous": true,
+     "c_left": 10.0,
+     "c_right": 10.0
+    }
+   ]
+  },
+  {
+   "r": 2.0,
+   "t1": 3.1754067956361913,
+   "t2": 10.929004705450604,
+   "dt": 7.753597909814412,
+   "t_end": 35.624224777790026,
+   "q_only_duration": 1.6138112637128401,
+   "S_star": 708.3469575874326,
+   "S_star_over_Sc": 4.043995604621511,
+   "I_peak_routine": 300.3801288993814,
+   "J": 2.118274558497622,
+   "total_infections_to_clearance": 306.633293022286,
+   "arc_Sq_new": 362.96007609513015,
+   "plateau_abs_dev": 1.411848415955319e-11,
+   "plateau_rel_dev": 3.7007822174451353e-13,
+   "exit_S_error": 1.4951317961475752e-11,
+   "exit_I_error": 2.954261835164118e-12,
+   "mass_residual_persons": 5.446854078883234e-11,
+   "dt_sim_vs_state_rel": 4.7996654222075585e-14,
+   "J_sim_vs_state_rel": 1.863758906855961e-13,
+   "breakpoints": [
+    {
+     "z": 2.2653687999912213,
+     "continuous": true,
+     "c_left": 9.999999999985228,
+     "c_right": 10.0
+    }
+   ]
+  },
+  {
+   "r": 3.17,
+   "t1": 3.1754067956361913,
+   "t2": 12.237215810299103,
+   "dt": 9.061809014662913,
+   "t_end": 36.932435882637975,
+   "q_only_duration": 1.6138112637128392,
+   "S_star": 708.3469575874326,
+   "S_star_over_Sc": 4.043995604621511,
+   "I_peak_routine": 300.3801288993814,
+   "J": 3.244158012644825,
+   "total_infections_to_clearance": 321.4105280289619,
+   "arc_Sq_new": 348.1828410884497,
+   "plateau_abs_dev": 1.0054179711005418e-11,
+   "plateau_rel_dev": 2.6354337381403453e-13,
+   "exit_S_error": -5.823813653549337e-12,
+   "exit_I_error": -3.9707820365109114e-12,
+   "mass_residual_persons": 5.446854078883234e-11,
+   "dt_sim_vs_state_rel": 3.9989454053964686e-14,
+   "J_sim_vs_state_rel": 3.531733525147008e-14,
+   "breakpoints": [
+    {
+     "z": 2.2620666295363625,
+     "continuous": false,
+     "c_left": 8.166700593684755,
+     "c_right": 9.6377932210812
+    },
+    {
+     "z": 2.265368799991221,
+     "continuous": true,
+     "c_left": 10.0,
+     "c_right": 10.0
+    }
+   ]
+  },
+  {
+   "r": 5.0,
+   "t1": 3.1754067956361913,
+   "t2": 14.622197859932527,
+   "dt": 11.446791064296335,
+   "t_end": 39.317417932285224,
+   "q_only_duration": 1.2534506582737066,
+   "S_star": 708.3469575874326,
+   "S_star_over_Sc": 4.043995604621511,
+   "I_peak_routine": 300.3801288993814,
+   "J": 4.798315741016988,
+   "total_infections_to_clearance": 348.35070618815047,
+   "arc_Sq_new": 321.24266292924796,
+   "plateau_abs_dev": 7.950973213155521e-12,
+   "plateau_rel_dev": 2.084134525073531e-13,
+   "exit_S_error": 2.044476254958738e-10,
+   "exit_I_error": -2.2765817009329226e-13,
+   "mass_residual_persons": 5.446854078883234e-11,
+   "dt_sim_vs_state_rel": 1.1907255013341823e-12,
+   "J_sim_vs_state_rel": 1.8880416316708107e-14,
+   "breakpoints": [
+    {
+     "z": 2.54834266248714,
+     "continuous": false,
+     "c_left": 5.374057944726744,
+     "c_right": 10.0
+    }
+   ]
+  },
+  {
+   "r": 15.0,
+   "t1": 3.1754067956361913,
+   "t2": 28.141281350651298,
+   "dt": 24.965874555015105,
+   "t_end": 52.83650142298951,
+   "q_only_duration": 0.0,
+   "S_star": 708.3469575874326,
+   "S_star_over_Sc": 4.043995604621511,
+   "I_peak_routine": 300.3801288993814,
+   "J": 8.933723999939806,
+   "total_infections_to_clearance": 501.0589908656764,
+   "arc_Sq_new": 168.53437825173657,
+   "plateau_abs_dev": 3.19033688356285e-12,
+   "plateau_rel_dev": 8.362613063074312e-14,
+   "exit_S_error": -1.3892442751739509e-11,
+   "exit_I_error": -3.0919156124298297e-12,
+   "mass_residual_persons": 5.446854078883234e-11,
+   "dt_sim_vs_state_rel": 2.7464439048492232e-14,
+   "J_sim_vs_state_rel": 1.3719768141420246e-14,
+   "breakpoints": []
+  }
+ ],
+ "max_diagnostics": {
+  "plateau_abs_dev": 3.704059281517402e-11,
+  "exit_S_error_abs": 2.044476254958738e-10,
+  "mass_residual_persons": 5.446854078883234e-11,
+  "dt_sim_vs_state_rel": 1.1907255013341823e-12,
+  "J_sim_vs_state_rel": 3.1163080711372213e-13
+ }
+}

@@ -16,7 +16,7 @@
       "new4g_baseline_sha256": "4ada262f80854fc6a78bdc27ee133a5d035ec9025f629553f6a397bea8bad2b8",
       "current_path": "paper/sections/06_numerics.tex",
       "current_sha256": "c3bc8f0d35ab96db36723ffec28618d89ef8d8e68d60053a8ad9009d62a3f2a2",
-      "current_content_sha256": "dfe209468151e33888c6120cbd6222fb5f170a368002784c074e0431ef2bf97a"
+      "current_content_sha256": "2c326a4fbd7456621dadb83e02d3b82925f15b29d7e42d19a878ec70042cfdb5"
     },
     "model_section": {
       "historical_path": "paper/sections/02_model.tex",
@@ -176,7 +176,7 @@
             "fig:sup:phase-detail"
           ],
           "current_sha256": "5b7db9952e30df4c07d9993f321269b85034dba83d810ff376b81c9e4d90b541",
-          "current_content_sha256": "43068110bbbc7fdb95cb3e95b97de9b7c24ef88fb43eab4e72dac57523d48d67"
+          "current_content_sha256": "7a562e4a31bc227c1e8086d070b9dbe16fbd86916699090307c5e692819a8dcb"
         },
         {
           "path": "paper/supplement_sections/S8_numerics.tex",
