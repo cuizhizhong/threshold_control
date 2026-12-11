@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=19mm,right=19mm,top=18mm,bottom=19mm,footskip=9mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,xcolor,booktabs,graphicx,hyperref,fancyhdr}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.7pt
+\definecolor{blue}{HTML}{145C78}
+\definecolor{ink}{HTML}{202E38}
+\definecolor{gray}{HTML}{546773}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,pdftitle={冰岛秋季疫情的双源重构与阈值控制比较}}
+\color{ink}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\baselinestretch}{1.25}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\sffamily\color{gray}阈值控制研究　／　冰岛数值分析}
+\fancyfoot[R]{\footnotesize\sffamily\color{gray}\thepage\,/\,4}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{27}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\minor}[1]{\par\vspace{4pt}{\sffamily\bfseries\fontsize{12.5}{16}\selectfont\color{blue}#1\par}}
+\newcommand{\capn}[1]{{\small\color{gray}#1\par}}
+\newcommand{\fig}[1]{\begin{center}\includegraphics[width=\linewidth]{results/#1.pdf}\end{center}}
+\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.16}
+\begin{document}
+\fontsize{10.8}{14.2}\selectfont
+\titleline{冰岛秋季疫情的双源重构与阈值控制比较}
+{\sffamily\large 2020 年 9 月 1 日至 11 月 30 日｜基于确诊时隔离状态的条件分析\par}
+\vspace{4pt}
+在第三波开始后的 77 天内，给定下述模型参数、以首周估计常规控制，成本最优阈值策略累计新增感染约 11,218 人，历史干预重构值约 2,948 人。前者多约 8,270 人，而二次干预强度积分少 17.39 天（8.67 对 26.06 天）。两条轨迹承担不同的终点任务。成本最优性仅指论文给定的阈值策略类。
+
+\minor{第三波的同窗比较}
+冰岛首席流行病学家将 9 月 15 日划为第三波起点。各策略从该日相同的传播状态出发，均计算到 11 月 30 日结束。窗口内实际报告 2,955 例，历史列采用的 2,948.22 是平滑重构的两路流量之和。阈值固定为非隔离感染者 $\eta=0.001N=368.01$ 人。
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+策略 & 累计新增感染（人） & $J$（天） & $I$ 峰值（人） & 窗末 $I$（人）\\\midrule
+历史干预重构 & 2,948 & 26.06 & 176.09 & 27.11\\
+仅减少接触 & 9,241 & 11.11 & 368.01 & 368.01\\
+仅加强隔离 & 13,749 & 15.25 & 368.01 & 368.01\\
+成本最优阈值 & 11,218 & 8.67 & 368.01 & 368.01\\
+维持常规控制 & 40,460 & 0 & 4,194.75 & 145.35\\\bottomrule
+\end{tabular}\end{center}
+\capn{新增感染包括进入隔离和非隔离感染仓室的两路流量。$I$ 为非隔离感染存量。人数四舍五入，差额按未取整值计算。}
+\minor{从启动到退出}
+共同初态 $S=363{,}900.97$、$I=8.995$。常规有效接触率 $c_0=10.613$ 次／人／天，常规隔离比例 $q_0=0.459$，对应初始有效再生数约 1.99。三种阈值策略均在起点后 19.07 天触及阈值，在第 77 天末仍维持平台。维持常规控制的轨迹早期越过阈值，随后自行回落；它的窗末人数较低，全程峰值仍超过阈值十倍。
+
+若依论文的无回流模型继续计算，成本最优策略在第 154.89 天到达 $S_c$ 并恢复常规控制，累计已新增约 22,627 例。至第 324.03 天，$I$ 在下降段达到 1 人，累计约 28,102 例，完整 $J=10.99$ 天。仅减少接触与仅加强隔离分别在第 196.06、118.69 天到达 $S_c$，完整 $J$ 分别为 18.52、16.57 天。以上时间均从 9 月 15 日起算。历史重构止于 11 月 30 日，未将历史控制外推至这些终点。
+\minor{91 天内的月度重构值}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+月份 & 隔离外报告数 & 已隔离报告数 & 日平均 $c$（次／人／天） & 日平均 $q$\\\midrule
+9 月 & 282 & 325 & 9.56 & 0.577\\
+10 月 & 760 & 1,200 & 7.94 & 0.620\\
+11 月 & 149 & 281 & 7.08 & 0.657\\\bottomrule
+\end{tabular}\end{center}
+\capn{两列控制值均为逐日估计的算术平均。各月日平均接触率依次下降，日平均隔离比例依次上升，逐日变化见图 1。}
+
+\newpage
+\normalsize\titleline{由两类报告病例重构有效控制}
+91 个连续报告日中，确诊时隔离外 1,191 例、已隔离 1,806 例。两条日计数分别用 Poisson 对数均值的二阶差分惩罚平滑，按每 7 天留出一个位置轮换验证，以偏差选择平滑强度。基准设定采用相同且完全的报告率，忽略感染到报告的延迟，将两组平滑日流量分别映射为进入 $I$ 与 $I_q$ 的新感染者。这一假设用于将冰岛资料接入 He 等与论文第七章的观测方程。
+\fig{iceland_reconstruction}
+\capn{图 1　上排为空心点表示的报告数与平滑流量。下排为每日平均接触率、隔离比例，虚线表示按 9 月 1–14 日估计的常规水平。原数据中，隔离状态分类总数与按检测途径的独立总数在 10 月 2 日、11 月 10 日和 11 月 28 日各差 1 例，采用隔离状态表原计数。}
+\minor{能由这些数据识别什么}
+以 $x,z$ 表示两路新感染流量。在给定报告映射后，设 $F=x+z$，则
+\[
+ q=\frac{z}{F},\qquad \dot I=x-\gamma I,\qquad \dot S=-x-z/\beta,\qquad c=\frac{NF}{\beta S I}.
+\]
+对不同可行的 $\beta,\gamma,S(0),I(0)$，同一对流量可对应不同的 $c(t)$。隔离感染者移出率 $\delta_q$ 不进入这组方程。模型中 $q$ 是感染性接触发生时的隔离分流比例；冰岛的标签记录确诊时状态，无法独立观测这种分流或隔离前的传播。
+
+基准取 $N=368{,}010$、$\beta=0.07$、$1/\gamma=5$ 天、$S(0)=0.99N$。9 月 1 日的 $I(0)=3.25$ 用 6 月 15 日以来隔离外病例随 $\gamma$ 指数衰减估计。传播概率、移出时间和初始易感比例是情景输入。此时日平均 $c(t)$ 为 5.34–17.32 次／人／天，$q(t)$ 为 0.367–0.804。将所得控制正向积分，逐日两路流量与平滑目标的最大差低于 $10^{-10}$ 人；预测能力尚需另行验证。
+
+\newpage
+\titleline{常规控制的定义如何改变比较}
+$J$ 只累计相对常规水平加强的干预。取 $(y)_+=\max(y,0)$、$w_c=1,w_q=2$，
+\[
+ J(0,T)=\int_0^T\left[\left(1-c/c_0\right)_+^2+
+       2\left(\frac{q-q_0}{1-q_0}\right)_+^2\right]\,dt .
+\]
+单位为天。接触率升高或隔离比例下降时，对应分量贡献为零。因而 $c_0,q_0$ 同时影响成本标尺、阈值策略的常规传播速度及其退出状态。
+\fig{iceland_91day_comparison}
+\capn{图 2　两排分别从 9 月 1 日和 9 月 15 日起算，均计至 11 月 30 日结束。历史重构使用同一组日控制，并按各自的常规水平重新计算 $J$。}
+\minor{两种完整 91 天口径}
+用前 14 天原始计数合并估计常规水平，可得 $c_0=8.80$、$q_0=0.595$。91 天的历史拟合新增 2,997 人、$J=12.31$ 天；阈值策略新增 2,444 人、$J=0$。常规轨迹全程最高仅 321.44 人，低于 $\eta=368.01$，三种阈值方案均无须启动。第 91 天末常规轨迹仍有 165.79 名非隔离感染者，历史重构为 27.11 人。
+
+若仿照西安案例，把 9 月 1 日拟合函数的起点作为常规水平，则 $c_0=23.11$、$q_0=0.388$、初始有效再生数 4.91。历史轨迹仍产生 2,997 例，但 $J$ 成为 71.22 天。成本最优阈值策略第 6.08 天启动，91 天新增 24,055 例、$J=47.13$ 天。该日处于前一波尾声，少量病例与初始存量决定的瞬时比值，难以代表一个暴发期的常规接触水平。
+
+\newpage
+\fontsize{10.8}{14.2}\selectfont\titleline{敏感性与实证边界}
+下表只改变指定条件。均以 9 月 15 日为共同模拟起点，使用 77 天窗口。除改变基线天数的两行外，常规水平均由该起点后首 7 天原始计数重新估计。$q_0$ 取两路汇总中的隔离比例，$c_0$ 取汇总新增感染数除以同期累积传播暴露 $\int\beta SI/N\,dt$。
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+设定 & 历史新增 & 阈值最优新增 & 历史 $J$ & 阈值最优 $J$\\\midrule
+基准（首 7 天） & 2,948 & 11,218 & 26.06 & 8.67\\
+用首 3 天定基线 & 2,948 & 13,759 & 46.03 & 30.97\\
+用首 14 天定基线 & 2,948 & 6,665 & 14.18 & 0.43\\
+接触传播概率 $\beta=0.05$ & 2,948 & 10,925 & 25.59 & 7.05\\
+接触传播概率 $\beta=0.15$ & 2,948 & 11,615 & 26.70 & 11.11\\
+设计阈值 $\eta=0.0005N$ & 2,948 & 6,137 & 26.06 & 11.79\\
+设计阈值 $\eta=0.002N$ & 2,948 & 19,957 & 26.06 & 4.79\\
+平均社区移出时间 3 天 & 2,948 & 15,268 & 19.60 & 1.79\\
+平均社区移出时间 7 天 & 2,948 & 9,726 & 33.73 & 17.63\\
+两路报告率均为 87\% & 3,389 & 11,329 & 25.88 & 8.75\\
+报告延迟分别为 5、3 天 & 2,880 & 5,375 & 16.37 & 0\\\bottomrule
+\end{tabular}\end{center}
+\capn{新增单位为人，$J$ 单位为天。延迟情景将隔离外报告向前移动 5 天、隔离内报告向前移动 3 天，使用了至 12 月 5 日的相邻报告。此行按近似感染日计数，其他行采用同期报告日映射。}
+延迟情景下，重新估计的常规轨迹即使推演至波峰也只有 194.19 名非隔离感染者，阈值策略全程未启动。两类报告都含独立的时间信息，然而确诊相对感染的时点差异足以左右对干预强度和启动必要性的判断。
+
+\minor{用于论文时保留的条件}
+冰岛当时针对医院压力调整限制，9 月 14 日起还允许境内密接者在隔离满 7 天且检测阴性后结束隔离。论文的长期阈值轨迹假设隔离易感者在直至模型清零均不回流。$\eta$ 是沿用西安章节的设计比例，未用冰岛床位推算。估计实际控制强度及其因果效应还需要独立的接触调查、确诊延迟和漏报资料。现有资料支持的是同一组显式假设下的历史干预重构和阈值策略反事实比较。
+
+\minor{数据和文献}
+{\small
+\href{https://infogram.com/juni-covid-isl-1hzj4ozg8nqo2pw}{冰岛官方疫情统计图表}（确诊时隔离状态、检测途径）。\quad
+\href{https://www.statice.is/publications/news-archive/inhabitants/population-in-the-3rd-quarter-2020/}{冰岛统计局，2020 年第三季度人口}。\par
+\href{https://assets.ctfassets.net/8k0h54kbe6bj/51XL4hIGRxb6o1iXqMLUbV/3c5df93b3e401cf9d715109ea4035297/EPI-ICE_November_2020.pdf}{冰岛首席流行病学家，EPI-ICE，2020 年 11 月}（第三波起点、隔离期限和医院负担）。\par
+\href{https://doi.org/10.1371/journal.pcbi.1011535}{He、Tang 与 Xiao，2023}（双源观测模型）。\quad
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC8849849/}{Hjorleifsson 等，2022}（冰岛单一传播簇，估计发现比例 87\%）。\par
+\href{https://doi.org/10.1056/NEJMoa2026116}{Gudbjartsson 等，2020}（按整段暴露估计家庭、非家庭感染比例）。\quad
+\href{https://github.com/cuizhizhong/threshold_control/blob/paper/submission-ready/paper/sections/07_xian.tex}{阈值控制论文，第七章}。\par}
+\end{document}

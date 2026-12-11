@@ -1,0 +1,9 @@
+{
+  "MATLAB": "25.2.0.2998904 (R2025b)",
+  "OpenOCL_root": "E:/work/optimal-threshold-control/optimal/OpenOCL-master 0104",
+  "CasADi": "3.4.5",
+  "solver": "IPOPT",
+  "linear_solver": "mumps",
+  "radau_nodes": 3,
+  "controls_regularization": false
+}

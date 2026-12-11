@@ -1,0 +1,1278 @@
+{
+  "script": "nr_audit/multi_region_experiment/run_multi_region.py",
+  "settings": {
+    "theta": 0.001,
+    "i0_frac": 1e-10,
+    "r_switch": 2.63,
+    "r_start": 5.0
+  },
+  "regions": [
+    {
+      "key": "hainan",
+      "cn": "海南",
+      "best_pair": [
+        "c3",
+        "q3"
+      ],
+      "data_note": "含不完整分类数据（54 d 总新增，其中 23 d 有两类明细）",
+      "params": {
+        "beta": 0.1281,
+        "gamma": 0.283,
+        "delta_q": 0.2737,
+        "c0": 10.0992,
+        "q0": 0.2483,
+        "theta": 0.001,
+        "i0_frac": 1e-10
+      },
+      "derived": {
+        "Rc": 3.436324886162544,
+        "b": 0.65540723,
+        "two_b": 1.31081446,
+        "z_star": 3.4189621654371365,
+        "s_star": 0.9949472994258127,
+        "lambertw_vs_brentq_rel": 1.1158611368319407e-16,
+        "z_sw": 2.4691158547872387,
+        "r_star": 2.6865060319259166,
+        "r_hat": 2.824690341713234,
+        "r_front_vanish": 5.930315171892705,
+        "r_front_vanish_upper": 8.019770511833828,
+        "r_dis_bracket_ok": true
+      },
+      "inflection": {
+        "q_inf": 0.4265397407959628,
+        "q1": 0.7801379589399784,
+        "has_internal_inflection": true,
+        "shape": "先凹后凸（反S形，存在唯一内部拐点）"
+      },
+      "weights": {
+        "2.0": {
+          "r": 2.0,
+          "regime": "continuous",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.7801379589399784,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.4691158547872387,
+              "kind": "label",
+              "method": "brentq_endpoint_stationary",
+              "continuous": true,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 1.0,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "z_sw": 2.4691158547872387,
+            "switch_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 1.4799766055397315e-16,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true
+          },
+          "all_ok": true
+        },
+        "2.63": {
+          "r": 2.63,
+          "regime": "continuous",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.7801379589399784,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.4691158547872383,
+              "kind": "label",
+              "method": "brentq_endpoint_stationary",
+              "continuous": true,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 1.0,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "z_sw": 2.4691158547872387,
+            "switch_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 0.0,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true
+          },
+          "all_ok": true
+        },
+        "5.0": {
+          "r": 5.0,
+          "regime": "direct_jump_from_q_only",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.7801379589399784,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 3.111103400451615,
+              "kind": "label",
+              "method": "bisect",
+              "continuous": false,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 0.4081911791414493,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "zeta_0": 3.1111034004516216,
+            "tie_rel_gap": 3.6710173136156666e-15,
+            "x_left": 0.4081911791444429,
+            "x_right": 1.0,
+            "uc_left": 0.5918088208555571,
+            "uc_right": 0.0,
+            "q_left": 0.40807526394173976,
+            "q_right": 0.7583815440236156,
+            "jump_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 3.4953848325372956e-16,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true,
+            "jump_both_decrease": true
+          },
+          "all_ok": true
+        }
+      },
+      "default_r2_reference": {
+        "dt_q": 206.14601225688935,
+        "dt_opt": 272.7630599814962,
+        "dt_c": 695.0818393371583,
+        "J_q": 76.34545852126031,
+        "J_opt": 69.77365083928183,
+        "J_c": 191.890890614313,
+        "save_pct": 8.60798770387684,
+        "dt_ratio_c_over_q": 3.371793767569854,
+        "J_ratio_c_over_q": 2.5134552117579614,
+        "J_ratio_c_over_opt": 2.7501913445280186
+      }
+    },
+    {
+      "key": "xian",
+      "cn": "西安",
+      "best_pair": [
+        "c2",
+        "q2"
+      ],
+      "data_note": "完整双源分类数据（40 d 观测窗口）",
+      "params": {
+        "beta": 0.1498,
+        "gamma": 0.2953,
+        "delta_q": 0.3531,
+        "c0": 12.8872,
+        "q0": 0.323,
+        "theta": 0.001,
+        "i0_frac": 1e-10
+      },
+      "derived": {
+        "Rc": 4.425838920149001,
+        "b": 0.5755854000000001,
+        "two_b": 1.1511708000000003,
+        "z_star": 4.40189151785054,
+        "s_star": 0.9945891834902897,
+        "lambertw_vs_brentq_rel": 3.3487887553605064e-16,
+        "z_sw": 2.548250542570811,
+        "r_star": 2.5476956241561206,
+        "r_hat": 2.7089548638662406,
+        "r_front_vanish": 7.511379427073257,
+        "r_front_vanish_upper": 9.01549126220102,
+        "r_dis_bracket_ok": true
+      },
+      "inflection": {
+        "q_inf": 0.4119030816278523,
+        "q1": 0.8462024797170418,
+        "has_internal_inflection": true,
+        "shape": "先凹后凸（反S形，存在唯一内部拐点）"
+      },
+      "weights": {
+        "2.0": {
+          "r": 2.0,
+          "regime": "continuous",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.8462024797170418,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.548250542570811,
+              "kind": "label",
+              "method": "brentq_endpoint_stationary",
+              "continuous": true,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 1.0,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "z_sw": 2.548250542570811,
+            "switch_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 0.0,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true
+          },
+          "all_ok": true
+        },
+        "2.63": {
+          "r": 2.63,
+          "regime": "continuous_then_internal_jump",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.8462024797170418,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.5277404343926895,
+              "kind": "jump",
+              "method": "bisect",
+              "continuous": false,
+              "label_left": "int",
+              "label_right": "int",
+              "x_left": 0.6846575377652411,
+              "x_right": 0.9370699362574364
+            },
+            {
+              "z": 2.548250542570811,
+              "kind": "label",
+              "method": "brentq_endpoint_stationary",
+              "continuous": true,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 1.0,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "z_sw": 2.548250542570811,
+            "zeta_j": 2.5277404343926966,
+            "p_minus": 1.7306365419210312,
+            "p_plus": 2.3686695677316427,
+            "x_left": 0.6846575377652754,
+            "x_right": 0.9370699362574103,
+            "uc_left": 0.3153424622347246,
+            "uc_right": 0.06293006374258969,
+            "q_left": 0.6088144543345189,
+            "q_right": 0.7141855456654811,
+            "jump_inside_trajectory": true,
+            "switch_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 2.275617876405617e-16,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true,
+            "jump_both_decrease": true
+          },
+          "all_ok": true
+        },
+        "5.0": {
+          "r": 5.0,
+          "regime": "direct_jump_from_q_only",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.8462024797170418,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 3.3758739032489533,
+              "kind": "label",
+              "method": "bisect",
+              "continuous": false,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 0.36736783146199836,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "zeta_0": 3.3758739032489493,
+            "tie_rel_gap": 7.53216649701851e-16,
+            "x_left": 0.3673678314649938,
+            "x_right": 1.0,
+            "uc_left": 0.6326321685350063,
+            "uc_right": 0.0,
+            "q_left": 0.45411479024503776,
+            "q_right": 0.7994593342635062,
+            "jump_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 4.897203647709726e-15,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true,
+            "jump_both_decrease": true
+          },
+          "all_ok": true
+        }
+      },
+      "default_r2_reference": {
+        "dt_q": 170.6301096465465,
+        "dt_opt": 218.10274434111668,
+        "dt_c": 621.9730633652787,
+        "J_q": 82.11923298084555,
+        "J_opt": 76.6236576907061,
+        "J_c": 221.34459611502163,
+        "save_pct": 6.6921902344379,
+        "dt_ratio_c_over_q": 3.6451542148901575,
+        "J_ratio_c_over_q": 2.6954050601842643,
+        "J_ratio_c_over_opt": 2.8887239631457735
+      }
+    },
+    {
+      "key": "guangzhou",
+      "cn": "广州",
+      "best_pair": [
+        "c3",
+        "q2"
+      ],
+      "data_note": "完整双源分类数据（29 d 观测窗口）",
+      "params": {
+        "beta": 0.1893,
+        "gamma": 0.2337,
+        "delta_q": 0.2507,
+        "c0": 10.8316,
+        "q0": 0.4199,
+        "theta": 0.001,
+        "i0_frac": 1e-10
+      },
+      "derived": {
+        "Rc": 5.089643699563545,
+        "b": 0.47028707000000003,
+        "two_b": 0.9405741400000001,
+        "z_star": 5.059066568191872,
+        "s_star": 0.9939922844944343,
+        "lambertw_vs_brentq_rel": 1.116933241780483e-16,
+        "z_sw": 2.644301472515001,
+        "r_star": 2.4001810314965075,
+        "r_hat": 2.586181747491806,
+        "r_front_vanish": 7.60486001305535,
+        "r_front_vanish_upper": 8.662766638888487,
+        "r_dis_bracket_ok": true
+      },
+      "inflection": {
+        "q_inf": 0.3832490440360182,
+        "q1": 0.8853345785866324,
+        "has_internal_inflection": false,
+        "shape": "全程严格凹（下降越来越快，无内部拐点）"
+      },
+      "weights": {
+        "2.0": {
+          "r": 2.0,
+          "regime": "continuous",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.8853345785866324,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.644301472515002,
+              "kind": "label",
+              "method": "brentq_endpoint_stationary",
+              "continuous": true,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 1.0,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "z_sw": 2.644301472515001,
+            "switch_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 1.8400668107298365e-15,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true
+          },
+          "all_ok": true
+        },
+        "2.63": {
+          "r": 2.63,
+          "regime": "direct_jump_from_q_only",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.8853345785866324,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.6590548880179714,
+              "kind": "label",
+              "method": "bisect",
+              "continuous": false,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 0.5929821920027527,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "zeta_0": 2.659054888017972,
+            "tie_rel_gap": 1.1867446309396098e-15,
+            "x_left": 0.592982191994452,
+            "x_right": 1.0,
+            "uc_left": 0.407017808005548,
+            "uc_right": 0.0,
+            "q_left": 0.6320965061258579,
+            "q_right": 0.7818397797600938,
+            "jump_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 7.313845844574768e-15,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true,
+            "jump_both_decrease": true
+          },
+          "all_ok": true
+        },
+        "5.0": {
+          "r": 5.0,
+          "regime": "direct_jump_from_q_only",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.8853345785866324,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 3.7341061839289,
+              "kind": "label",
+              "method": "bisect",
+              "continuous": false,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 0.3238478485268743,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "zeta_0": 3.7341061839289065,
+            "tie_rel_gap": 8.110733467084578e-16,
+            "x_left": 0.32384784852973275,
+            "x_right": 1.0,
+            "uc_left": 0.6761521514702673,
+            "uc_right": 0.0,
+            "q_left": 0.5202939610214271,
+            "q_right": 0.8446482313500691,
+            "jump_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 6.211013874988873e-15,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true,
+            "jump_both_decrease": true
+          },
+          "all_ok": true
+        }
+      },
+      "default_r2_reference": {
+        "dt_q": 199.3273519024722,
+        "dt_opt": 250.3824180790921,
+        "dt_c": 707.4454964075932,
+        "J_q": 110.3244331167253,
+        "J_opt": 103.33283069074508,
+        "J_c": 282.1783976537958,
+        "save_pct": 6.3373109912860155,
+        "dt_ratio_c_over_q": 3.5491641746875526,
+        "J_ratio_c_over_q": 2.5577144580044733,
+        "J_ratio_c_over_opt": 2.730771970220195
+      }
+    },
+    {
+      "key": "yangzhou",
+      "cn": "扬州",
+      "best_pair": [
+        "c3",
+        "q2"
+      ],
+      "data_note": "完整双源分类数据（30 d 观测窗口）",
+      "params": {
+        "beta": 0.1493,
+        "gamma": 0.2994,
+        "delta_q": 0.195,
+        "c0": 13.2506,
+        "q0": 0.4416,
+        "theta": 0.001,
+        "i0_frac": 1e-10
+      },
+      "derived": {
+        "Rc": 3.689682236045424,
+        "b": 0.47503088,
+        "two_b": 0.95006176,
+        "z_star": 3.6577588762361337,
+        "s_star": 0.9913479379071122,
+        "lambertw_vs_brentq_rel": 1.1199125777867738e-16,
+        "z_sw": 2.640148341225825,
+        "r_star": 2.406133172754399,
+        "r_hat": 2.5911371449246046,
+        "r_front_vanish": 4.877679232254037,
+        "r_front_vanish_upper": 6.0626956424334715,
+        "r_dis_bracket_ok": true
+      },
+      "inflection": {
+        "q_inf": 0.4122487363347831,
+        "q1": 0.8473382147664696,
+        "has_internal_inflection": false,
+        "shape": "全程严格凹（下降越来越快，无内部拐点）"
+      },
+      "weights": {
+        "2.0": {
+          "r": 2.0,
+          "regime": "continuous",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.8473382147664696,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.640148341225825,
+              "kind": "label",
+              "method": "brentq_endpoint_stationary",
+              "continuous": true,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 1.0,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "z_sw": 2.640148341225825,
+            "switch_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 1.6504257155831866e-16,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true
+          },
+          "all_ok": true
+        },
+        "2.63": {
+          "r": 2.63,
+          "regime": "direct_jump_from_q_only",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.8473382147664696,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.6530752239099593,
+              "kind": "label",
+              "method": "bisect",
+              "continuous": false,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 0.5960974275415323,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "zeta_0": 2.653075223909966,
+            "tie_rel_gap": 8.289019044815907e-16,
+            "x_left": 0.5960974275326342,
+            "x_right": 1.0,
+            "uc_left": 0.40390257246736583,
+            "uc_right": 0.0,
+            "q_left": 0.6469155446239745,
+            "q_right": 0.78952726444859,
+            "jump_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 0.0,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true,
+            "jump_both_decrease": true
+          },
+          "all_ok": true
+        },
+        "5.0": {
+          "r": 5.0,
+          "regime": "direct_jump_from_q_only",
+          "has_q_only_front": false,
+          "start_control": {
+            "x": 0.33030157660064685,
+            "uc": 0.6696984233993531,
+            "q": 0.5378109096399892,
+            "label": "int"
+          },
+          "breakpoints": [],
+          "theory": {
+            "zeta_0": 3.717765633344335,
+            "tie_rel_gap": 1.212646374849518e-15,
+            "x_left": 0.3256022912543686,
+            "x_right": 1.0,
+            "uc_left": 0.6743977087456314,
+            "uc_right": 0.0,
+            "q_left": 0.5387079725292914,
+            "q_right": 0.8498022589181642,
+            "jump_inside_trajectory": false
+          },
+          "max_grid_gap_rel": 3.2591826873755065e-15,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true
+          },
+          "all_ok": true
+        }
+      },
+      "default_r2_reference": {
+        "dt_q": 136.005503649635,
+        "dt_opt": 177.9107977903009,
+        "dt_c": 382.0729357488317,
+        "J_q": 58.01663337477486,
+        "J_opt": 52.316662427967714,
+        "J_c": 113.66424004807614,
+        "save_pct": 9.824718559566481,
+        "dt_ratio_c_over_q": 2.809246137076138,
+        "J_ratio_c_over_q": 1.9591664223918306,
+        "J_ratio_c_over_opt": 2.172620247030761
+      }
+    },
+    {
+      "key": "xinjiang",
+      "cn": "新疆",
+      "best_pair": [
+        "c2",
+        "q1"
+      ],
+      "data_note": "含不完整分类数据（54 d 总新增，其中 24 d 有两类明细）",
+      "params": {
+        "beta": 0.1977,
+        "gamma": 0.1773,
+        "delta_q": 0.3519,
+        "c0": 13.0733,
+        "q0": 0.721,
+        "theta": 0.001,
+        "i0_frac": 1e-10
+      },
+      "derived": {
+        "Rc": 4.06712353857868,
+        "b": 0.22384170000000003,
+        "two_b": 0.44768340000000006,
+        "z_star": 3.9909986197440976,
+        "s_star": 0.9812828604510043,
+        "lambertw_vs_brentq_rel": 2.0365192594995525e-15,
+        "z_sw": 2.842503854743069,
+        "r_star": 2.1535700310391586,
+        "r_hat": 2.3800457997537063,
+        "r_front_vanish": 4.15284784643533,
+        "r_front_vanish_upper": 4.853593551398082,
+        "r_dis_bracket_ok": true
+      },
+      "inflection": {
+        "q_inf": 0.376791723794092,
+        "q1": 0.930092684417443,
+        "has_internal_inflection": false,
+        "shape": "全程严格凹（下降越来越快，无内部拐点）"
+      },
+      "weights": {
+        "2.0": {
+          "r": 2.0,
+          "regime": "continuous",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.930092684417443,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.8425038547430694,
+              "kind": "label",
+              "method": "brentq_endpoint_stationary",
+              "continuous": true,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 1.0,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "z_sw": 2.842503854743069,
+            "switch_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 1.8631324141987148e-16,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true
+          },
+          "all_ok": true
+        },
+        "2.63": {
+          "r": 2.63,
+          "regime": "direct_jump_from_q_only",
+          "has_q_only_front": true,
+          "start_control": {
+            "x": 1.0,
+            "uc": 0.0,
+            "q": 0.930092684417443,
+            "label": "hi"
+          },
+          "breakpoints": [
+            {
+              "z": 2.978734818069799,
+              "kind": "label",
+              "method": "bisect",
+              "continuous": false,
+              "label_left": "int",
+              "label_right": "hi",
+              "x_left": 0.4775431324492738,
+              "x_right": 1.0
+            }
+          ],
+          "theory": {
+            "zeta_0": 2.978734818069778,
+            "tie_rel_gap": 3.4260293567833557e-15,
+            "x_left": 0.4775431324509963,
+            "x_right": 1.0,
+            "uc_left": 0.5224568675490038,
+            "uc_right": 0.0,
+            "q_left": 0.8038628964593424,
+            "q_right": 0.9063360731853289,
+            "jump_inside_trajectory": true
+          },
+          "max_grid_gap_rel": 6.1335251665250994e-15,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true,
+            "jump_both_decrease": true
+          },
+          "all_ok": true
+        },
+        "5.0": {
+          "r": 5.0,
+          "regime": "direct_jump_from_q_only",
+          "has_q_only_front": false,
+          "start_control": {
+            "x": 0.2887245850891546,
+            "uc": 0.7112754149108453,
+            "q": 0.7578754314913277,
+            "label": "int"
+          },
+          "breakpoints": [],
+          "theory": {
+            "zeta_0": 4.604875235851059,
+            "tie_rel_gap": 1.587347681844287e-15,
+            "x_left": 0.25186642402822035,
+            "x_right": 1.0,
+            "uc_left": 0.7481335759717797,
+            "uc_right": 0.0,
+            "q_left": 0.7594440744801189,
+            "q_right": 0.9394120392605086,
+            "jump_inside_trajectory": false
+          },
+          "max_grid_gap_rel": 2.75451154059173e-16,
+          "checks": {
+            "grid_ok": true,
+            "n_bp_ok": true,
+            "bp_match_ok": true
+          },
+          "all_ok": true
+        }
+      },
+      "default_r2_reference": {
+        "dt_q": 120.83554795060529,
+        "dt_opt": 156.55812408153935,
+        "dt_c": 294.7682338352276,
+        "J_q": 59.45627757211286,
+        "J_opt": 52.99011010786503,
+        "J_c": 95.8269997475135,
+        "save_pct": 10.875499994773808,
+        "dt_ratio_c_over_q": 2.4394165362308935,
+        "J_ratio_c_over_q": 1.611722153834599,
+        "J_ratio_c_over_opt": 1.80839404848284
+      }
+    }
+  ],
+  "group_intervals": {
+    "switch_three_group": [
+      2.5911371449246046,
+      2.6865060319259166
+    ],
+    "start_two_group": [
+      4.877679232254037,
+      5.930315171892705
+    ]
+  },
+  "candidate_sensitivity": {
+    "hainan": {
+      "cn": "海南",
+      "c_func": "c3",
+      "rows": [
+        {
+          "q_func": "q1",
+          "is_best": false,
+          "q0": 0.202,
+          "b": 0.6957762000000001,
+          "two_b": 1.3915524000000001,
+          "z_star": 3.6330127444494034,
+          "r_star": 2.768631708668424,
+          "r_hat": 2.8934161294770804,
+          "r_front_vanish": 7.188226391354366,
+          "has_inflection": true,
+          "regime_263": "连续转入",
+          "start_5": "先仅隔离"
+        },
+        {
+          "q_func": "q2",
+          "is_best": false,
+          "q0": 0.2854,
+          "b": 0.62305974,
+          "two_b": 1.24611948,
+          "z_star": 3.2473142947400726,
+          "r_star": 2.6268617161396355,
+          "r_hat": 2.7749105481390246,
+          "r_front_vanish": 5.083371661479628,
+          "has_inflection": true,
+          "regime_263": "连续后内部跳变",
+          "start_5": "先仅隔离"
+        },
+        {
+          "q_func": "q3",
+          "is_best": true,
+          "q0": 0.2483,
+          "b": 0.65540723,
+          "two_b": 1.31081446,
+          "z_star": 3.4189621654371365,
+          "r_star": 2.6865060319259166,
+          "r_hat": 2.824690341713234,
+          "r_front_vanish": 5.930315171892705,
+          "has_inflection": true,
+          "regime_263": "连续转入",
+          "start_5": "先仅隔离"
+        }
+      ],
+      "inflection_all_same": true,
+      "inflection_always_true": true,
+      "inflection_always_false": false,
+      "regime_263_all_same": false,
+      "start_5_all_same": true
+    },
+    "xian": {
+      "cn": "西安",
+      "c_func": "c2",
+      "rows": [
+        {
+          "q_func": "q1",
+          "is_best": false,
+          "q0": 0.2299,
+          "b": 0.6547390200000001,
+          "two_b": 1.3094780400000001,
+          "z_star": 5.015662508904235,
+          "r_star": 2.6852218179603966,
+          "r_hat": 2.823617486209477,
+          "r_front_vanish": 10.597890654456043,
+          "has_inflection": true,
+          "regime_263": "连续转入",
+          "start_5": "先仅隔离"
+        },
+        {
+          "q_func": "q2",
+          "is_best": true,
+          "q0": 0.323,
+          "b": 0.5755854000000001,
+          "two_b": 1.1511708000000003,
+          "z_star": 4.40189151785054,
+          "r_star": 2.5476956241561206,
+          "r_hat": 2.7089548638662406,
+          "r_front_vanish": 7.511379427073257,
+          "has_inflection": true,
+          "regime_263": "连续后内部跳变",
+          "start_5": "先仅隔离"
+        },
+        {
+          "q_func": "q3",
+          "is_best": false,
+          "q0": 0.307,
+          "b": 0.5891886000000001,
+          "two_b": 1.1783772000000001,
+          "z_star": 4.507414718185764,
+          "r_star": 2.569450913971869,
+          "r_hat": 2.727069960099393,
+          "r_front_vanish": 7.965509580279413,
+          "has_inflection": true,
+          "regime_263": "连续后内部跳变",
+          "start_5": "先仅隔离"
+        }
+      ],
+      "inflection_all_same": true,
+      "inflection_always_true": true,
+      "inflection_always_false": false,
+      "regime_263_all_same": false,
+      "start_5_all_same": true
+    },
+    "guangzhou": {
+      "cn": "广州",
+      "c_func": "c3",
+      "rows": [
+        {
+          "q_func": "q1",
+          "is_best": false,
+          "q0": 0.2912,
+          "b": 0.5746241599999999,
+          "two_b": 1.1492483199999999,
+          "z_star": 6.195321661774722,
+          "r_star": 2.546184796802239,
+          "r_hat": 2.7076970457415435,
+          "r_front_vanish": 11.769816112768396,
+          "has_inflection": true,
+          "regime_263": "连续后内部跳变",
+          "start_5": "先仅隔离"
+        },
+        {
+          "q_func": "q2",
+          "is_best": true,
+          "q0": 0.4199,
+          "b": 0.47028707000000003,
+          "two_b": 0.9405741400000001,
+          "z_star": 5.059066568191872,
+          "r_star": 2.4001810314965075,
+          "r_hat": 2.586181747491806,
+          "r_front_vanish": 7.60486001305535,
+          "has_inflection": false,
+          "regime_263": "直接跳入并用",
+          "start_5": "先仅隔离"
+        },
+        {
+          "q_func": "q3",
+          "is_best": false,
+          "q0": 0.387,
+          "b": 0.4969591,
+          "two_b": 0.9939182,
+          "z_star": 5.349641840421224,
+          "r_star": 2.4344205679893283,
+          "r_hat": 2.6146828330340868,
+          "r_front_vanish": 8.516760730756422,
+          "has_inflection": false,
+          "regime_263": "直接跳入并用",
+          "start_5": "先仅隔离"
+        }
+      ],
+      "inflection_all_same": false,
+      "inflection_always_true": false,
+      "inflection_always_false": false,
+      "regime_263_all_same": false,
+      "start_5_all_same": true
+    },
+    "yangzhou": {
+      "cn": "扬州",
+      "c_func": "c3",
+      "rows": [
+        {
+          "q_func": "q1",
+          "is_best": false,
+          "q0": 0.3383,
+          "b": 0.5629081899999999,
+          "two_b": 1.1258163799999998,
+          "z_star": 4.347144751063537,
+          "r_star": 2.528041660160987,
+          "r_hat": 2.692594010456185,
+          "r_front_vanish": 7.2133016530191565,
+          "has_inflection": true,
+          "regime_263": "连续后内部跳变",
+          "start_5": "先仅隔离"
+        },
+        {
+          "q_func": "q2",
+          "is_best": true,
+          "q0": 0.4416,
+          "b": 0.47503088,
+          "two_b": 0.95006176,
+          "z_star": 3.6577588762361337,
+          "r_star": 2.406133172754399,
+          "r_hat": 2.5911371449246046,
+          "r_front_vanish": 4.877679232254037,
+          "has_inflection": false,
+          "regime_263": "直接跳入并用",
+          "start_5": "启动即并用"
+        },
+        {
+          "q_func": "q3",
+          "is_best": false,
+          "q0": 0.3972,
+          "b": 0.51280196,
+          "two_b": 1.02560392,
+          "z_star": 3.9542342507452464,
+          "r_star": 2.455688595307848,
+          "r_hat": 2.63238224686678,
+          "r_front_vanish": 5.793712327904148,
+          "has_inflection": true,
+          "regime_263": "连续后内部跳变",
+          "start_5": "先仅隔离"
+        }
+      ],
+      "inflection_all_same": false,
+      "inflection_always_true": false,
+      "inflection_always_false": false,
+      "regime_263_all_same": false,
+      "start_5_all_same": false
+    },
+    "xinjiang": {
+      "cn": "新疆",
+      "c_func": "c2",
+      "rows": [
+        {
+          "q_func": "q1",
+          "is_best": true,
+          "q0": 0.721,
+          "b": 0.22384170000000003,
+          "two_b": 0.44768340000000006,
+          "z_star": 3.9909986197440976,
+          "r_star": 2.1535700310391586,
+          "r_hat": 2.3800457997537063,
+          "r_front_vanish": 4.15284784643533,
+          "has_inflection": false,
+          "regime_263": "直接跳入并用",
+          "start_5": "启动即并用"
+        },
+        {
+          "q_func": "q2",
+          "is_best": false,
+          "q0": 0.7219,
+          "b": 0.22311963,
+          "two_b": 0.44623926,
+          "z_star": 3.977725283740191,
+          "r_star": 2.1529892080098434,
+          "r_hat": 2.379557222088651,
+          "r_front_vanish": 4.131409281542433,
+          "has_inflection": false,
+          "regime_263": "直接跳入并用",
+          "start_5": "启动即并用"
+        },
+        {
+          "q_func": "q3",
+          "is_best": false,
+          "q0": 0.7149,
+          "b": 0.22873573000000003,
+          "two_b": 0.45747146000000005,
+          "z_star": 4.080939888412352,
+          "r_star": 2.157524075117169,
+          "r_hat": 2.38337132837852,
+          "r_front_vanish": 4.2986441879021156,
+          "has_inflection": false,
+          "regime_263": "直接跳入并用",
+          "start_5": "启动即并用"
+        }
+      ],
+      "inflection_all_same": true,
+      "inflection_always_true": false,
+      "inflection_always_false": true,
+      "regime_263_all_same": true,
+      "start_5_all_same": true
+    }
+  },
+  "i0_sensitivity": {
+    "grid": {
+      "hainan": {
+        "cn": "海南",
+        "rows": [
+          {
+            "i0_frac": 1e-12,
+            "z_star": 3.418962164057335,
+            "r_front_vanish": 5.930315167765572
+          },
+          {
+            "i0_frac": 1e-10,
+            "z_star": 3.4189621654371365,
+            "r_front_vanish": 5.930315171892705
+          },
+          {
+            "i0_frac": 1e-08,
+            "z_star": 3.418962303417233,
+            "r_front_vanish": 5.930315584572259
+          },
+          {
+            "i0_frac": 1e-06,
+            "z_star": 3.418976101415985,
+            "r_front_vanish": 5.93035685249872
+          }
+        ],
+        "max_z_star_diff": 1.393735865029555e-05,
+        "max_r_dis_diff": 4.168473314791754e-05
+      },
+      "xian": {
+        "cn": "西安",
+        "rows": [
+          {
+            "i0_frac": 1e-12,
+            "z_star": 4.401891515916716,
+            "r_front_vanish": 7.5113794224126345
+          },
+          {
+            "i0_frac": 1e-10,
+            "z_star": 4.40189151785054,
+            "r_front_vanish": 7.511379427073257
+          },
+          {
+            "i0_frac": 1e-08,
+            "z_star": 4.401891711233228,
+            "r_front_vanish": 7.5113798931187965
+          },
+          {
+            "i0_frac": 1e-06,
+            "z_star": 4.401911049489979,
+            "r_front_vanish": 7.511426497631939
+          }
+        ],
+        "max_z_star_diff": 1.9533573263785797e-05,
+        "max_r_dis_diff": 4.7075219304915095e-05
+      },
+      "guangzhou": {
+        "cn": "广州",
+        "rows": [
+          {
+            "i0_frac": 1e-12,
+            "z_star": 5.059066565667111,
+            "r_front_vanish": 7.604860008167587
+          },
+          {
+            "i0_frac": 1e-10,
+            "z_star": 5.059066568191872,
+            "r_front_vanish": 7.60486001305535
+          },
+          {
+            "i0_frac": 1e-08,
+            "z_star": 5.0590668206679155,
+            "r_front_vanish": 7.604860501799769
+          },
+          {
+            "i0_frac": 1e-06,
+            "z_star": 5.059092068257223,
+            "r_front_vanish": 7.604909376254219
+          }
+        ],
+        "max_z_star_diff": 2.5502590111692314e-05,
+        "max_r_dis_diff": 4.936808663202896e-05
+      },
+      "yangzhou": {
+        "cn": "扬州",
+        "rows": [
+          {
+            "i0_frac": 1e-12,
+            "z_star": 3.6577588734370297,
+            "r_front_vanish": 4.877679226536738
+          },
+          {
+            "i0_frac": 1e-10,
+            "z_star": 3.6577588762361337,
+            "r_front_vanish": 4.877679232254037
+          },
+          {
+            "i0_frac": 1e-08,
+            "z_star": 3.6577591561465628,
+            "r_front_vanish": 4.877679803997665
+          },
+          {
+            "i0_frac": 1e-06,
+            "z_star": 3.65778714714948,
+            "r_front_vanish": 4.877736978217937
+          }
+        ],
+        "max_z_star_diff": 2.8273712450399557e-05,
+        "max_r_dis_diff": 5.77516811990364e-05
+      },
+      "xinjiang": {
+        "cn": "新疆",
+        "rows": [
+          {
+            "i0_frac": 1e-12,
+            "z_star": 3.990998612589166,
+            "r_front_vanish": 4.152847836391803
+          },
+          {
+            "i0_frac": 1e-10,
+            "z_star": 3.9909986197440976,
+            "r_front_vanish": 4.15284784643533
+          },
+          {
+            "i0_frac": 1e-08,
+            "z_star": 3.990999335237267,
+            "r_front_vanish": 4.152848850784647
+          },
+          {
+            "i0_frac": 1e-06,
+            "z_star": 3.991070884338272,
+            "r_front_vanish": 4.152949285160192
+          }
+        ],
+        "max_z_star_diff": 7.227174910617862e-05,
+        "max_r_dis_diff": 0.00010144876838857897
+      }
+    },
+    "xian_fit_vs_uniform": {
+      "i0_frac_fit": 7.647131266974626e-11,
+      "i0_frac_uniform": 1e-10,
+      "z_star_fit": 4.401891517390941,
+      "z_star_uniform": 4.40189151785054,
+      "z_star_rel_diff": 1.0440954025729753e-10,
+      "r_dis_fit": 7.5113794259654245,
+      "r_dis_uniform": 7.511379427073257,
+      "r_dis_rel_diff": 1.4748716387428878e-10
+    }
+  },
+  "checks": {
+    "all_weights_ok": true,
+    "all_r_dis_bracket_ok": true,
+    "switch_interval_valid": true,
+    "start_interval_valid": true,
+    "xian_fit_consistent": true,
+    "hainan_always_inflection": true,
+    "xinjiang_never_inflection": true
+  },
+  "all_checks_ok": true
+}
