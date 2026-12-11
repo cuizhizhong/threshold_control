@@ -1,16 +1,6 @@
 \section{隔离易感者解除隔离}
 \label{sec:sup:return}
-正文研究隔离易感者在清零前不释放的情形（第~\ref{sec:model}~节）。下面的注记说明退出时一次性释放隔离易感者的后果。随后通过数值比较，考察未感染接触者陆续返回社区时，两组参数下控制结构与各指标的变化。
-\begin{remarkn}
-\label{rem:release-at-exit}
-设在 $t_2$ 恢复常规控制的同时，另把比例 $\xi\in[0,1]$ 的隔离易感者一次性转回 $S$。记 $S_q(t_2^-)$ 为转回前的隔离易感者人数，转回时 $I,I_q,R$ 连续，总人口不变，则
-\[
-S(t_2^+)=S_c+\xi S_q(t_2^-),\qquad
-R_e(t_2^+)=1+\frac{\xi S_q(t_2^-)}{S_c},\qquad
-\dot I(t_2^+)=\gamma\eta\,\frac{\xi S_q(t_2^-)}{S_c}.
-\]
-因此，只要 $\xi S_q(t_2^-)>0$，退出时一次性释放未感染接触者就会使 $I$ 立即重新上升并超过阈值。$\mathcal A(\eta)$ 中的退出不作这种释放（$\xi=0$），正文定理~\ref{thm:s1:tend}针对的正是这一情形。
-\end{remarkn}
+正文研究隔离易感者在清零前不返回社区的情形（第~\ref{sec:model}~节）。阈值策略退出时有 $S=S_c$、$I=\eta$；若此时一次性将部分隔离易感者转回社区，则 $S$ 立即超过 $S_c$，常规控制下的有效再生数大于 $1$，$I$ 随之反弹并越过阈值，因此退出时不作额外释放。本节考察未感染接触者陆续解除隔离返回社区时，两组参数下控制结构与各指标的变化。
 
 \subsection{模型与设定}
 含解除隔离的模型在式\eqref{eq:model:full}的 $S$、$S_q$ 方程中加入解除隔离项 $\omega S_q$：
@@ -27,7 +17,7 @@ R_e(t_2^+)=1+\frac{\xi S_q(t_2^-)}{S_c},\qquad
 \end{equation}
 解除隔离率 $\omega$ 为常数。$\omega>0$ 时，隔离易感者的停留时间服从均值 $1/\omega$ 的指数分布；$\omega=0$ 时，模型退化为式\eqref{eq:model:full}。本节取 $1/\omega=14$ d，与既有隔离时长研究涉及的时间尺度相近\cite{Ashcroft2021,Wells2021}。指数停留是简化的解除隔离机制，与固定期限或检测后解除不同。
 
-阈值策略的实施方式与正文相同。$I$ 首次到达 $\eta$ 时启动；此后取 $\frac{c_0S_c}{S}\le c\le c_0$，隔离比例由平衡条件\eqref{eq:model:balance}确定，从而维持 $I\equiv\eta$；$S$ 首次降到 $S_c$ 时恢复 $(c_0,q_0)$ 并一直保持。退出时不额外释放隔离易感者，$S_q$ 继续按解除隔离机制演化；此后仍要求 $I$ 不超过 $\eta$，不解除隔离时这由定理~\ref{thm:s1:tend}自动满足。存在解除隔离时阈值控制期内的 $S$ 可能回升，上述接触率范围对 $S\ge S_c$ 照样适用。两组参数的初值同正文，$S_q(0)=0$。累计感染计至退出后 $I$ 首次降到 $1$ 的时刻，与正文清零时间的约定相同：
+阈值策略的实施方式与正文相同。$I$ 首次到达 $\eta$ 时启动；此后取 $\frac{c_0S_c}{S}\le c\le c_0$，隔离比例由平衡条件\eqref{eq:model:balance}确定，从而维持 $I\equiv\eta$；$S$ 首次降到 $S_c$ 时恢复 $(c_0,q_0)$ 并一直保持。退出时不额外释放隔离易感者，$S_q$ 继续按解除隔离机制演化；由于 $\omega S_q$ 仍向 $S$ 补充易感者，可能使 $S$ 重新超过 $S_c$ 并引起 $I$ 反弹，故须额外要求退出后 $I\le\eta$。在不解除隔离时，该条件由正文定理~\ref{thm:s1:tend}自动满足。存在解除隔离时阈值控制期内的 $S$ 可能回升，上述接触率范围对 $S\ge S_c$ 仍然适用。两组参数的初值同正文，$S_q(0)=0$。累计感染计至退出后 $I$ 首次降到 $1$ 的时刻，与正文清零时间的约定相同：
 \begin{equation}
 T_{\rm cut}=\inf\{t>t_2:I(t)=1,\ \dot I(t)<0\}.
 \label{eq:return:cut}
@@ -39,31 +29,31 @@ I_{\rm cum}(T)=U(0)-U(T).
 \label{eq:return:U}
 \end{equation}
 
-比较五种控制：仅隔离控制、仅减少接触、不解除隔离时的成本最优律，以及在含解除隔离的模型中分别以控制时长与成本 $J$ 为目标重新优化的两种控制。不解除隔离时的成本最优律取正文定理~\ref{thm:joint:cost-minimum}在 $w_c=1$、$w_q=2$ 时给出的状态反馈函数，并按含解除隔离模型中的当前 $S$ 取值。重新优化在阈值策略内进行，在时间区间上采用 Radau 配点法。区间数由 $20$ 逐级加密到 $160$，粗网格上从十组初始猜测出发求解。退出后的积分网格上施加约束 $I\le\eta$。将所得控制代入完整五仓室方程积分，并采用分段常值控制的打靶法独立核对。下文的“解除隔离下的成本最优控制”即这样求得的数值解；其仅隔离前段的结束位置，在离散网格上按接触率降幅首次超过仅减少接触时降幅的 $1\%$ 定位。
+比较五种控制：仅隔离控制、仅减少接触、不解除隔离时的成本最优律，以及在含解除隔离的模型中分别以控制时长与成本 $J$ 为目标重新优化的两种控制。不解除隔离时的成本最优律取正文定理~\ref{thm:joint:cost-minimum}在 $w_c=1$、$w_q=2$ 时给出的状态反馈函数，并按含解除隔离模型中的当前 $S$ 取值。当 $\omega>0$ 时，$\dot S$ 依赖 $S_q$ 且 $S$ 未必单调递减，无法再按正文第~\ref{sec:joint}、\ref{sec:joint:cost}~节那样以 $S$ 参数化并逐状态最小化，因此须在时间区间上重新优化。重新优化在阈值策略内采用 Radau 配点法求解，并在退出后施加约束 $I\le\eta$；所得控制再代入完整五仓室方程积分，并以分段常值控制的打靶法独立核对。下文的“解除隔离下的成本最优控制”即这样求得的数值解。
 
 \subsection{数值结果}
-表~\ref{tab:sup:return:term}列出四种控制的结果；解除隔离下重新优化得到的控制时长最短的控制收敛到仅隔离控制，表中不再单列。
+表~\ref{tab:sup:return:term}与图~\ref{fig:sup:return-controls}给出四种控制的结果与控制轨迹；解除隔离下以控制时长为目标重新优化的控制收敛到仅隔离控制，表中不再单列。
 \begin{table}[htbp]
 \centering\small
-\renewcommand{\arraystretch}{1.2}
+\renewcommand{\arraystretch}{1.25}
 \begin{threeparttable}
 \caption{平均隔离 $14$ d 后解除隔离情景下各控制的结果}
 \label{tab:sup:return:term}
-\begin{tabular*}{0.8\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=4.2]S[table-format=3.3]S[table-format=3.4]@{}}
 \toprule
-控制 & $\Delta t$（d） & $J$（d） & $I_{\rm cum}(T_{\rm cut})$\\
+控制 & {$\Delta t$（d）} & {$J$（d）} & {$I_{\rm cum}(T_{\rm cut})$}\\
 \midrule
-\multicolumn{4}{@{}l}{基准参数（人）}\\
-仅隔离控制 & $\nrRwBaseQDt$ & $\nrRwBaseQJ$ & $\nrRwBaseQInf$\\
-解除隔离下的成本最优控制 & $\nrRwBaseODt$ & $\nrRwBaseOJ$ & $\nrRwBaseOInf$\\
-不解除隔离时的成本最优律 & $\nrRwBaseMDt$ & $\nrRwBaseMJ$ & $\nrRwBaseMInf$\\
-仅减少接触 & $\nrRwBaseCDt$ & $\nrRwBaseCJ$ & $\nrRwBaseCInf$\\
-\midrule
-\multicolumn{4}{@{}l}{西安参数（$\eta=0.001N$，$10^6$ 人）}\\
-仅隔离控制 & $\nrRwXianQDt$ & $\nrRwXianQJ$ & $\nrRwXianQInf$\\
-解除隔离下的成本最优控制 & $\nrRwXianODt$ & $\nrRwXianOJ$ & $\nrRwXianOInf$\\
-不解除隔离时的成本最优律 & $\nrRwXianMDt$ & $\nrRwXianMJ$ & $\nrRwXianMInf$\\
-仅减少接触 & $\nrRwXianCDt$ & $\nrRwXianCJ$ & $\nrRwXianCInf$\\
+\multicolumn{4}{@{}l}{\textbf{基准参数}}\\
+仅隔离控制 & \nrRwBaseQDt & \nrRwBaseQJ & \nrRwBaseQInf\\
+解除隔离下的成本最优控制 & \nrRwBaseODt & \nrRwBaseOJ & \nrRwBaseOInf\\
+不解除隔离时的成本最优律 & \nrRwBaseMDt & \nrRwBaseMJ & \nrRwBaseMInf\\
+仅减少接触 & \nrRwBaseCDt & \nrRwBaseCJ & \nrRwBaseCInf\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textbf{西安参数}（$\eta=0.001N$，$I_{\rm cum}$ 以 $10^6$ 计）}\\
+仅隔离控制 & \nrRwXianQDt & \nrRwXianQJ & \nrRwXianQInf\\
+解除隔离下的成本最优控制 & \nrRwXianODt & \nrRwXianOJ & \nrRwXianOInf\\
+不解除隔离时的成本最优律 & \nrRwXianMDt & \nrRwXianMJ & \nrRwXianMInf\\
+仅减少接触 & \nrRwXianCDt & \nrRwXianCJ & \nrRwXianCInf\\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
@@ -72,8 +62,14 @@ I_{\rm cum}(T)=U(0)-U(T).
 \end{threeparttable}
 \end{table}
 
-两组参数下，在所比较的控制中，仅隔离控制的控制时长最短，仅减少接触最长。解除隔离下的成本最优控制先仅隔离（基准约前 $\nrRwBaseFrontPct\%$、西安约前 $\nrRwXianFrontPct\%$ 的控制期），随后两种措施并用；与解除隔离下重新优化得到的最低成本相比，直接沿用不解除隔离时的成本最优律的成本在基准与西安参数下分别高约 $\nrRwBaseMigGapPct\%$ 与 $\nrRwXianMigGapPct\%$。三种未重新优化的控制在退出后的数值轨迹中均未出现 $I>\eta$。
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/new4bt/S5_return_controls.pdf}
+\caption{平均隔离 $14$ d 后解除隔离情景下四种控制的时间轨迹（$w_c=1,w_q=2$）。(a)(b) 基准参数下的接触率 $c(t)$ 与隔离比例 $q(t)$；(c)(d) 西安参数（$\eta=0.001N$）下的 $c(t)$ 与 $q(t)$。启动前及退出后的常规控制段用黑色实线表示，彩色圆点标出各控制的退出时刻 $t_2$，竖点线连接启动跳变；(a)(b) 中的灰色竖点线标出共同的启动时刻 $t_1$。$t$ 以天计。}
+\label{fig:sup:return-controls}
+\end{figure}
 
-解除隔离使两组参数下仅隔离控制的控制时长明显延长。累计感染接近 $U(0)-S_c$，后者基准为 $\nrRwBaseL$ 人、西安为 $\nrRwXianL\times10^6$ 人。
+与不解除隔离（正文表~\ref{tab:joint:compare}、\ref{tab:xian:joint-compare}）相比，解除隔离使仅隔离控制的控制时长在基准参数下由 $\nrRwBaseQDtNoret$~d 增至 $\nrRwBaseQDt$~d，在西安参数下由 $\nrRwXianQDtNoret$~d 增至 $\nrRwXianQDt$~d；但在所比较的控制中，仅隔离控制仍时长最短、仅减少接触仍最长，前者约为后者的一半（表~\ref{tab:sup:return:term}）。解除隔离下的成本最优控制仍保持先仅隔离（基准约前 $\nrRwBaseFrontPct\%$、西安约前 $\nrRwXianFrontPct\%$）、后两者并用的结构，但其具体轨迹偏离不解除隔离时的成本最优律（图~\ref{fig:sup:return-controls}）。在基准参数下，重新优化后的接触率降幅较小且控制期略短；在西安参数下，由于控制期远长于平均隔离期 $14$~d，重新优化后的控制更早降低接触率且降幅更大，以延长控制期换取更低的隔离强度成本。不过，直接沿用不解除隔离时的成本最优律，其成本仍接近最低成本，在基准与西安参数下分别只高约 $\nrRwBaseMigGapPct\%$ 与 $\nrRwXianMigGapPct\%$；其中，基准下其成本略高于仅隔离控制，而西安下已取得相对仅隔离控制的大部分成本降幅。三种未重新优化的控制在退出后的数值轨迹中均未出现 $I>\eta$。
 
-原因在于终止时总易感者已低于 $S_c$：各轨迹在 $T_{\rm cut}$ 时 $U/S_c$ 在基准参数下为 $\nrRwBaseUMin$--$\nrRwBaseUMax$，西安参数下约为 $\nrRwXianUMax$。由式\eqref{eq:return:U}，累计感染因而都超过 $U(0)-S_c$。不解除隔离时，大量未感染接触者一直留在 $S_q$，退出时 $S$ 降到 $S_c$ 并不需要这么多感染；解除隔离后他们返回社区，重新面临感染风险，追踪隔离对他们的保护是暂时的。
+与不解除隔离时不同，各控制截至 $T_{\rm cut}$ 的累计感染十分接近，均略高于 $U(0)-S_c$（基准为 $\nrRwBaseL$ 人，西安为 $\nrRwXianL\times10^6$ 人）。相比正文表~\ref{tab:joint:compare}、\ref{tab:xian:joint-compare}，仅减少接触比仅隔离控制多出的累计感染，在基准参数下由约 $\nrRwBaseDiffPctNoret\%$ 降至约 $\nrRwBaseDiffPct\%$，在西安参数下由约 $\nrRwXianDiffPctNoret\%$ 降至约 $\nrRwXianDiffPct\%$。原因在于终止时总易感者已低于 $S_c$：在 $T_{\rm cut}$ 时，基准参数下各轨迹的 $U/S_c$ 为 $\nrRwBaseUMin$--$\nrRwBaseUMax$，西安参数下约为 $\nrRwXianUMax$。由式\eqref{eq:return:U}可知，各控制的累计感染均超过 $U(0)-S_c$。不解除隔离时，大量未感染接触者一直留在 $S_q$，退出时 $S$ 降到 $S_c$ 并不需要这么多感染；解除隔离后他们返回社区，重新面临感染风险，追踪隔离对他们的保护是暂时的。
+\FloatBarrier

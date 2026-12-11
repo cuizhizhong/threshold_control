@@ -5,7 +5,7 @@
 \title{基于医疗容量的阈值策略下接触与追踪隔离的最优控制}
 % English title: Optimal control of contact reduction and contact tracing under a capacity-based threshold strategy
 \author{XXX \and XXX}
-\institute{School of Mathematics and Statistics, Shaanxi Normal University}
+\institute{xxx}
 \date{}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,graphicx,float,placeins,array,tabularx,multirow,makecell,threeparttable,siunitx,xurl,xr-hyper,needspace}
@@ -29,7 +29,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-优化的非药物干预措施对控制新发传染病、使医疗需求不超出医疗资源承载能力至关重要。容量约束下的多项最优控制研究表明，最优干预策略均含有沿容量运行的阶段：感染人数保持在容量水平，干预逐步放松。本文把密切接触者追踪与隔离纳入经典 SIR 模型，研究这一阈值策略下接触控制与追踪隔离应如何组合。该策略从非隔离感染者首次达到依据医疗容量选取的阈值起使其保持不变，直到按常规措施计算的有效再生数降至 1，再恢复常规措施。本文先求仅隔离控制的解析解，再以易感者人数代替时间，把双控制最优问题化为可逐状态求解的单控制问题。结果表明，同一阈值下控制期累计感染由控制时长唯一确定，时长越长感染越多。仅隔离控制使控制时长和累计感染最小，代价是被隔离的未感染者最多；使二次干预强度成本最小的控制在后期同时加强两种措施。本文进一步给出其唯一、连续并呈“先仅加强隔离、后同时加强两者”结构的充分条件。数值模拟展示了这些结论。本文的结果为权衡控制时长与干预成本、组合接触控制与追踪隔离提供了理论依据。
+医疗资源承载能力约束下的多项最优控制研究表明，最优非药物干预策略均含有沿容量运行的阶段：感染人数保持在容量水平，干预逐步放松。本文把密切接触者追踪与隔离纳入经典 SIR 模型，研究此类阈值策略下接触控制与追踪隔离的组合：使非隔离感染者自达到依据医疗容量选取的阈值起保持不变，直至常规措施下的有效再生数降至 1 后恢复常规措施。为此，先求仅隔离控制的解析解，再以易感者人数代替时间，将双控制最优问题化为可逐状态求解的单控制问题。结果表明，同一阈值下控制期累计感染由控制时长唯一确定，时长越长感染越多；仅隔离控制使时长和累计感染最小，代价是被隔离的未感染者最多。使二次干预成本最小的控制在后期同时加强两种措施；隔离相对权重不大时，该控制唯一且连续，启动时易感者足够多则先仅加强隔离、后两者并用。数值模拟验证了上述结果，并展示了高隔离权重下的控制跳变及阈值缓解与早期压制策略的差异。上述结果明确了阈值策略下组合两类干预时，控制时长、未感染者隔离人数与干预成本之间的取舍。
 \par\medskip\noindent 关键词：非药物干预；接触追踪；隔离；医疗资源承载能力；阈值策略；最优控制
 % Keywords: non-pharmaceutical interventions; contact tracing; quarantine; healthcare capacity; threshold strategy; optimal control
 \end{abstract}

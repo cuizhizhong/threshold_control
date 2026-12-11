@@ -19,17 +19,18 @@ def test_ch6_wording():
         '对每个 $S$，比较允许区间端点与式\\eqref{eq:joint:stationary}区间内实根的函数值',
         '将预先算出的控制代入模型\\eqref{eq:model:full}，用八阶 Runge--Kutta 方法数值积分得到',
         # NEW-4au 追加第 22 节（N49）：控制时长的排序由定理(i) 给出，引用不再限于 (iii)
-        '与 $\\Delta S_q$ 的排序与定理~\\ref{thm:joint:comparison}' + ('' if '推论 4.4（陈述变化，作者决定）' in text('paper/revision_notes/NEW_4au_ch4.md') else '(iii)')
+        '与 $\\Delta S_q$ 排序与定理~\\ref{thm:joint:comparison}' + ('' if '推论 4.4（陈述变化，作者决定）' in text('paper/revision_notes/NEW_4au_ch4.md') else '(iii)')
         + '及推论~\\ref{cor:joint:whole-epidemic}一致',
         '启动时的易感者人数 $S^*$ 大于 $S_{\\rm sw}$',
         '该段 $c=c_0$，$S$ 越大，下降越快',
         '接触率相对 $c_0$ 的最大降幅约为 $19.8\\%$',
         *(() if BL else ('被追踪的新感染者直接进入 $I_q$', '成本最优控制的峰值出现在转入两者并用后不久')),
-        '各控制共用的 $I+I_q$ 上界',
+        '$I+I_q$ 公共上界',
         '(b)、(c)、(d) 中的红色虚线分别为',
         '$r_*<r<\\hat r$' if (ROOT / 'paper/revision_notes/NEW_4bi_notation.md').exists() else '$r_{\\rm cont}<r<\\hat r$',   # NEW-4bi（N63）
-        '$r>\\hat r$ 且仍有仅隔离段时，切换提前：在切换状态与 $S_{\\rm sw}$ 之间',
-        '跳变位置的闭式表达式及转折区放大图',
+        '$r>\\hat r$ 且仍有仅隔离段时，切换提前发生',
+        '在切换状态，仅隔离控制与一个接触率、隔离比例均较低的组合',
+        '跳变位置的闭式表达式见补充材料',
         ('减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$'
          if (ROOT / 'nr_audit/results/new4bq_phase_uc.json').exists()
          else r'在 $S_c$ 一端的 $r$ 值因而趋于 $\frac{y}{1-y}$'),
@@ -48,10 +49,10 @@ def test_ch6_wording():
         assert '$1.02$、$1.92$ 与 $1.89$' in s1
         assert 'max_t(I+I_q)' not in ch6 and '重症床位' not in ch6
     # 术语一轮
-    for s in ('表~\\ref{tab:joint:compare}中 $\\Delta t$', '维持阈值所需的隔离比例降低',
+    for s in ('基准参数下，成本最低的控制并非最快（表~\\ref{tab:joint:compare}）', '维持阈值所需的隔离比例降低',
               *(() if BL else ('这些感染者不参与社区传播',)), '两种权重只通过其比值 $r=w_q/w_c$ 影响最优控制',
-              '允许区间内部另一个局部最小点上的 $f(S,c)$ 更低', '跳到该点',
-              '接触率随时间的变化则依赖权重',
+              '而介于两者之间的接触率单位成本更高', '跳降至该组合',
+              '接触率的变化则因权重而异',
               ('黑色数字标注等高线的 $u_c^*(S)$ 值'
                if (ROOT / 'nr_audit/results/new4bq_phase_uc.json').exists()
                else '黑色数字标注等高线的 $y$ 值')):

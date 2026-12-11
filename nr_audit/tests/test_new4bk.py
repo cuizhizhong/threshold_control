@@ -24,7 +24,7 @@ def test_ch5_statements():
     assert '成本最优控制唯一' in cs and '几乎处处' not in cs
     gs = stmt(ch5, 'prop:joint:global-structure')
     assert '几乎所有' not in gs and '不退化为两种单控制' in gs
-    assert '成本严格小于两种单控制的成本' in ch5
+    assert '成本严格低于二者' in ch5
     if not (ROOT / 'nr_audit/results/new4bq_phase_uc.json').exists():
         term = stmt(ch5, 'prop:joint:terminal-allocation')
         assert '\\item' not in term and 'eq:joint:terminal-ratio' in term and 'eq:joint:terminal-interior' not in ch5

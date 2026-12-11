@@ -49,6 +49,9 @@ def test_output_fonts_sizes_and_use(rec, name):
         sizes = out['text_sizes_pt']
     assert min(float(s) for s in sizes) >= 8.5, sizes
     text = (ROOT / USES[name]).read_text(encoding='utf-8')
+    if name in NB.RETIRED_SINGLE_CONTROL_FIGURES:
+        NB.assert_single_control_figure_retired(name, text)
+        return
     if name == 'joint_compare_baseline' and NB.fig4_superseded_by_new4bl(text):     # NEW-4bl（N66）
         return
     if name == 'Main6' and NB.fig5_superseded_by_new4bn(text):                      # NEW-4bn
@@ -60,6 +63,10 @@ def test_output_fonts_sizes_and_use(rec, name):
     if NB.fig_superseded_by_new4bp(name, text):                                     # NEW-4bp
         return
     if NB.fig_superseded_by_new4bq(name, text):                                     # NEW-4bq
+        return
+    if NB.fig_superseded_by_new4bs(name, text):                                     # NEW-4bs
+        return
+    if name == 'S6' and NB.s6_removed_by_new4bs(text):                              # NEW-4bs 退出单独旧图 S5
         return
     assert f'\\includegraphics[width=\\textwidth]{{figures/new4bj/{name}.pdf}}' in text
 

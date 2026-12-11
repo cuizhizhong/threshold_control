@@ -83,9 +83,7 @@ $\Delta t$ 在 $(c_{0,\min}(\eta),\infty)$ 内为正且连续，两端极限为�
 \FloatBarrier
 \subsection{基准参数扫描}
 \label{sec:sup:baseline-scan}
-基准参数取自 Zhou 等\cite{Zhou2024SPCI}。其模型另设住院仓室，非隔离感染者的自然康复率 $\gamma_I=0.1$ 与确诊率 $\delta_I=0.2504$ 之和对应本模型的移出率 $\gamma$；这组参数不含 $\delta_q$，取 $\delta_q=\gamma$。除 $c_0$ 与 $\eta/N$ 外，本小节参数取正文图~\ref{fig:scenario1:single-sim}的基准值。
-
-常规接触率对控制时长的影响不是单调的（命题~\ref{prop:contact-effects}，图~\ref{fig:scenario1_summary_c0}）。$c_0$ 越大，常规轨迹越早触及阈值，$S^*$ 与 $q_1$ 越高。在所考察的范围内，控制时长随 $c_0$ 先增后减，基准阈值 $\eta/N=5\%$ 下（图中未画出）在 $c_0\approx5.1$ 处取得数值极大值约 $7.579$ d。当 $c_0$ 不超过触发边界 $c_{0,\min}(\eta)$（式\eqref{eq:s1:c0-min-def}）时，无需加强干预。该边界随阈值升高，基准阈值下约为 $3.327$。
+除 $c_0$ 与 $\eta/N$ 外，本小节其余参数均取基准值（正文图~\ref{fig:scenario1:single-sim}）。常规接触率对控制时长的影响不是单调的（命题~\ref{prop:contact-effects}，图~\ref{fig:scenario1_summary_c0}）。$c_0$ 越大，常规轨迹越早触及阈值，$S^*$ 与 $q_1$ 越高；在图示四个阈值下，控制时长均随 $c_0$ 先增后减，例如 $\eta/N=2\%$ 时在 $c_0\approx4.6\ \mathrm d^{-1}$ 处取得极大值约 $20.28$ d。当 $c_0\le c_{0,\min}(\eta)$（式\eqref{eq:s1:c0-min-def}）时，无需加强干预；$\eta/N$ 由 $0.2\%$ 升至 $2\%$ 时，该边界由约 $2.39$ 增至约 $2.86\ \mathrm d^{-1}$。
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/new4bp/S1.pdf}
@@ -93,27 +91,13 @@ $\Delta t$ 在 $(c_{0,\min}(\eta),\infty)$ 内为正且连续，两端极限为�
 \label{fig:scenario1_summary_c0}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/new4bp/S2.pdf}
-\caption{基准参数下仅隔离控制的各指标随阈值比例 $\eta/N$ 的变化（横轴为对数刻度），$c_0=5,8,10,12\ \mathrm d^{-1}$ 的曲线依次为绿色、品红色、蓝色和黑色，其余参数同正文图~\ref{fig:scenario1:single-sim}。面板与单位同图~\ref{fig:scenario1_summary_c0}。}
-\label{fig:sup:eta-summary}
-\end{figure}
-
-图~\ref{fig:baseline:q-joint}给出 $\eta/N=5\%$ 时不同 $c_0$ 与 $c_0=10$ 时不同阈值下的隔离比例轨迹，图~\ref{fig:scenario1_heatmaps_c0_eta}给出 $(\eta/N,c_0)$ 平面上的四项指标。图~\ref{fig:baseline:q-joint}两幅子图中的内部拐点均位于 $q=\qinf$，与正文定理~\ref{thm:s1:inflection}一致。$c_0=4$ 时 $q_1=0.3413<\qinf$，即 $S^*<2\bar S$，隔离比例在整个控制期内低于拐点水平，没有内部拐点。
+图~\ref{fig:baseline:q-joint}给出 $\eta/N=5\%$ 时不同 $c_0$ 与 $c_0=10$ 时不同阈值下的隔离比例轨迹。两幅子图中的内部拐点均位于 $q=\qinf$，与正文定理~\ref{thm:s1:inflection}一致；图~\ref{fig:baseline:q-joint}(a) 中，$\eta/N=5\%$、$c_0=4\ \mathrm d^{-1}$ 时 $q_1=0.3413<\qinf$（即 $S^*<2\bar S$），隔离比例在整个控制期内低于拐点水平，没有内部拐点。
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/new4bj/S3.pdf}
 \caption{不同常规接触率与阈值下仅隔离控制的隔离比例轨迹，其余参数取基准值。(a) $\eta/N=5\%$，$c_0=4,5,8,10,12$ 的曲线依次为灰色、绿色、品红色、蓝色和黑色；(b) $c_0=10$，$\eta/N=0.2\%,0.6\%,1\%,2\%$ 的曲线依次为绿色、品红色、蓝色和黑色。三角形与短竖线分别标出 $t_1$、$t_2$，红点为内部拐点；红色水平虚线为 $q_0$，红色水平点线为 $\qinf\approx0.4083$。}
 \label{fig:baseline:q-joint}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/new4bq/S4.pdf}
-\caption{$(\eta/N,c_0)$ 平面上仅隔离控制的各项指标，其余参数取基准值：(a)--(d) 依次为启动时间 $t_1$、控制时长 $\Delta t$、清零时间 $t_{\rm end}$ 和截至清零时的总累计感染 $I_{\rm cum}(t_{\rm end})$。黑色实线为触发边界 $c_{0,\min}(\eta)$，白色区域无需加强隔离；红色点划线为等值线，黑色数字标注相应的指标值。时间以天计，累计感染以人计。}
-\label{fig:scenario1_heatmaps_c0_eta}
 \end{figure}
 
 \FloatBarrier

@@ -15,6 +15,12 @@ NEW4BN7 = ROOT / 'nr_audit/results/new4bn_fig7.json'   # NEW-4bn：图 7 同样�
 NEW4BO6 = ROOT / 'nr_audit/results/new4bo_fig6.json'   # NEW-4bo：图 6(b) 调右边距，取代 new4bj 的图 6
 NEW4BP = ROOT / 'nr_audit/results/new4bp_icum.json'    # NEW-4bp：总累计感染改记 I_cum，取代 5 幅 new4bj 图件
 NEW4BQ = ROOT / 'nr_audit/results/new4bq_phase_uc.json'  # NEW-4bq：图 5、图 7、补充图 S6 改画 u_c^*(S)
+NEW4BS = ROOT / 'nr_audit/results/new4bs_phase_insets.json'  # NEW-4bs：图 5、图 7 加入右下角放大插图，退出单独旧图 S5（S6.pdf）
+NEW4BU = ROOT / 'nr_audit/results/new4bu_fig8.json'  # 图 8 累计病例取各日的右端点
+RETIRED_SINGLE_CONTROL_FIGURES = {
+    'S2': 'fig:sup:eta-summary',
+    'S4': 'fig:scenario1_heatmaps_c0_eta',
+}
 
 # 旧图件（相对 paper/）→ NEW-4bj 图名
 OLD_TO_NEW = {
@@ -41,7 +47,7 @@ OLD_TO_NEW = {
 
 
 def _superseded_by(receipt, tex, path):
-    """收据登记的新图与现文件一致、被取代的 new4bj 图字节未变，且稿件实际引用新图。"""
+    """核对收据中两版图件的字节以及稿件实际引用的新路径。"""
     if not receipt.exists():
         return False
     rec = json.loads(receipt.read_text(encoding='utf-8'))
@@ -67,7 +73,7 @@ def fig6_superseded_by_new4bo(tex):
 
 
 def fig_superseded_by_new4bp(name, tex):
-    """NEW-4bp：5 幅含总累计感染记号的图件改为 I_cum，原 new4bj 字节未变且稿件引用 new4bp 路径。"""
+    """核对 new4bj、new4bp 两版图件，以及稿件现行引用。"""
     if not NEW4BP.exists():
         return False
     rec = json.loads(NEW4BP.read_text(encoding='utf-8'))['figures'].get(name)
@@ -75,6 +81,8 @@ def fig_superseded_by_new4bp(name, tex):
         return False
     ok = all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h for p, h in (
         (rec['output']['pdf'], rec['output']['sha256']), (rec['superseded']['path'], rec['superseded']['sha256'])))
+    if ok and name == 'xian_strategy_process' and _superseded_by(NEW4BU, tex, f'figures/new4bu/{name}.pdf'):
+        return True
     return ok and f'{{figures/new4bp/{name}.pdf}}' in tex
 
 
@@ -93,6 +101,38 @@ def fig_superseded_by_new4bq(name, tex):
     return ok and f'{{figures/new4bq/{name}.pdf}}' in tex
 
 
+def fig_superseded_by_new4bs(name, tex):
+    """NEW-4bs：Main6、Main8 加入转折区局部放大插图，被取代图件字节未变且稿件引用 new4bs 路径。"""
+    if not NEW4BS.exists():
+        return False
+    rec = json.loads(NEW4BS.read_text(encoding='utf-8'))['figures'].get(name)
+    if rec is None:
+        return False
+    pairs = [(rec['output']['pdf'], rec['output']['sha256']),
+             (rec['superseded']['path'], rec['superseded']['sha256'])]
+    if 'superseded_new4bj' in rec:
+        pairs.append((rec['superseded_new4bj']['path'], rec['superseded_new4bj']['sha256']))
+    ok = all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h for p, h in pairs)
+    return ok and f'{{figures/new4bs/{name}.pdf}}' in tex
+
+
+def s6_removed_by_new4bs(tex):
+    """NEW-4bs：单独补充图 S5（S6.pdf，fig:sup:phase-detail）由正文图 5/7 插图取代，历史文件只读保留。"""
+    if not NEW4BS.exists():
+        return False
+    ret = json.loads(NEW4BS.read_text(encoding='utf-8')).get('retired_figures', {}).get('S6')
+    if ret is None:
+        return False
+    ok = all(hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == h for p, h in ret['archived_pdfs'].items())
+    return ok and f"\\label{{{ret['label']}}}" not in tex and 'S6.pdf' not in tex
+
+
+def assert_single_control_figure_retired(name, tex):
+    """核对已移出补充材料的扫描图没有残留的标签、引用或插图路径。"""
+    assert RETIRED_SINGLE_CONTROL_FIGURES[name] not in tex
+    assert f'/{name}.pdf}}' not in tex
+
+
 def superseded(old, tex):
     """old 可带或不带 paper/ 前缀；tex 为应引用该图的稿件文本。"""
     old = old.replace(chr(92), '/').removeprefix('paper/')
@@ -101,11 +141,11 @@ def superseded(old, tex):
         return False
     if name == 'joint_compare_baseline' and fig4_superseded_by_new4bl(tex):
         return True
-    if name == 'Main6' and (fig_superseded_by_new4bq('Main6', tex) or fig5_superseded_by_new4bn(tex)):
+    if name == 'Main6' and (fig_superseded_by_new4bs('Main6', tex) or fig_superseded_by_new4bq('Main6', tex) or fig5_superseded_by_new4bn(tex)):
         return True
-    if name == 'Main8' and (fig_superseded_by_new4bq('Main8', tex) or fig7_superseded_by_new4bn(tex)):
+    if name == 'Main8' and (fig_superseded_by_new4bs('Main8', tex) or fig_superseded_by_new4bq('Main8', tex) or fig7_superseded_by_new4bn(tex)):
         return True
-    if name == 'S6' and fig_superseded_by_new4bq('S6', tex):
+    if name == 'S6' and (fig_superseded_by_new4bq('S6', tex) or s6_removed_by_new4bs(tex)):
         return True
     if name == 'S4' and fig_superseded_by_new4bq('S4', tex):
         return True

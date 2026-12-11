@@ -72,6 +72,9 @@ def test_approved_bytes_and_current_manuscript_use(adopted, name):
     assert abs(out['size_mm'][0] - factor * WIDTH_MM) < .05
     assert out['width'] == (r'0.8\textwidth' if factor == .8 else r'\textwidth')
     text = (ROOT / out['tex']).read_text(encoding='utf-8')
+    if name in NB.RETIRED_SINGLE_CONTROL_FIGURES:
+        NB.assert_single_control_figure_retired(name, text)
+        return
     new4am = SRC.HERE / 'results/new4am_scope.json'
     gone = json.loads(new4am.read_text(encoding='utf-8')) if new4am.exists() else None
     if gone and name in gone['removed_figures']:
@@ -88,6 +91,9 @@ def test_approved_bytes_and_current_manuscript_use(adopted, name):
     bj_current = {'Main6': 'figures/new4t/Main6.pdf', 'Main8': 'figures/new4ap/Main8.pdf', 'S1': 'figures/new4al/S1.pdf',
                   'S2': 'figures/new4al/S2.pdf', 'S3': 'figures/new4t/S3.pdf', 'S4': 'figures/new4t/S4.pdf',
                   'S6': 'figures/new4bi/S6.pdf'}
+    if name == 'S6' and NB.s6_removed_by_new4bs(text):
+        assert f"\\label{{{out['label']}}}" not in text
+        return
     if NB.superseded(bj_current.get(name, ''), text):
         assert f"\\label{{{out['label']}}}" in text
         return

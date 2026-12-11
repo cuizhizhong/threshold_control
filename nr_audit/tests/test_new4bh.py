@@ -25,11 +25,10 @@ def test_terms_round():
     present = [
         (s2, '积分前的系数 $1/\\beta_1^0$'), (s2, '其中系数 $N/(c_0\\eta)$ 不含 $\\beta,q_0$'),
         (s3, '故全局最小点恰为 $p=\\zeta_{\\rm sw}$ 与 $p=a$，分别对应 $c=c_0$ 与'),
-        (s3, '存在唯一的 $\\zeta_0>1$，使得仅隔离控制成为全局最小点当且仅当 $\\zeta\\ge\\zeta_0$'),
-        (s3, '黑线表示由仅隔离控制连续转为两者并用的边界'), (s3, '紫线表示两者并用时两个取值之间的跳变'),
-        (s5, '在时间区间上采用 Radau 配点法'), (s5, '从十组初始猜测出发求解'),
-        (s5, '退出后的积分网格上施加约束 $I\\le\\eta$'), (s5, '分段常值控制的打靶法'),
-        (s5, '两组参数下，在所比较的控制中，仅隔离控制'), (s5, '恢复 $(c_0,q_0)$ 并一直保持'),
+        (s3, '存在唯一的切换状态 $\\hat S\\ge S_{\\rm sw}$'),
+        (s5, '在时间区间上重新优化'), (s5, '采用 Radau 配点法求解'),
+        (s5, '并在退出后施加约束 $I\\le\\eta$'), (s5, '分段常值控制的打靶法'),
+        (s5, '在所比较的控制中，仅隔离控制仍时长最短'), (s5, '恢复 $(c_0,q_0)$ 并一直保持'),
         (s6, '再与求根法得到的最小值比较'), (s6, '网格搜索所得最小值低于求根法结果的最大相对差约为 $\\nrConvNxMaxGap$'),
         (s6, '阈值策略各指标'), (s6, '新增隔离易感者人数、'), (s6, '$N_x$ 只核对求根法'),
         (s6, '的向上穿越事件确定。退出按'),
@@ -49,6 +48,6 @@ def test_terms_round():
     for src, s in gone:
         assert s not in src, s
     # 标签保留
-    for lab in ('prop:sup:rhat', 'prop:sup:jump', 'fig:sup:phase-detail', 'tab:sup:convergence',
-                'fig:baseline:q-joint', 'fig:scenario1_heatmaps_c0_eta'):
+    for lab in ('prop:sup:rhat', 'prop:sup:jump', 'tab:sup:convergence',
+                'fig:baseline:q-joint'):
         assert any(('\\label{' + lab + '}') in t for t in (s2, s3, s6)), lab

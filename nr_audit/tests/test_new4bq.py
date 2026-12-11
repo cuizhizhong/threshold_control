@@ -8,6 +8,7 @@ import pytest
 
 import allocation
 from conftest import SRC
+import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
 RECEIPT = SRC.HERE / 'results/new4bq_phase_uc.json'
@@ -39,17 +40,20 @@ def test_receipt_and_outputs(name):
 
 def test_manuscript_uses_new4bq_and_uc():
     num = text('paper/sections/06_numerics.tex')
-    assert '{figures/new4bq/Main6.pdf}' in num and '{figures/new4bn/Main6.pdf}' not in num
+    assert ('{figures/new4bq/Main6.pdf}' in num or NB.fig_superseded_by_new4bs('Main6', num)) and '{figures/new4bn/Main6.pdf}' not in num
     assert '减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$' in num
     assert 'y=\\frac{1-c_c^*(S)/c_0}{1-S_c/S}' not in num
     xt = text('paper/sections/07_xian.tex')
-    assert '{figures/new4bq/Main8.pdf}' in xt and '{figures/new4bn/Main8.pdf}' not in xt
+    assert ('{figures/new4bq/Main8.pdf}' in xt or NB.fig_superseded_by_new4bs('Main8', xt)) and '{figures/new4bn/Main8.pdf}' not in xt
     assert '黑色数字标注等高线的 $u_c^*(S)$ 值' in xt
     s5 = text('paper/supplement_sections/S5_weight_structure.tex')
-    assert '{figures/new4bq/S6.pdf}' in s5 and '{figures/new4bj/S6.pdf}' not in s5
-    assert '背景颜色表示减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$' in s5
+    if NB.s6_removed_by_new4bs(s5):
+        assert '{figures/new4bj/S6.pdf}' not in s5 and '{figures/new4bq/S6.pdf}' not in s5
+    else:
+        assert '{figures/new4bq/S6.pdf}' in s5 and '{figures/new4bj/S6.pdf}' not in s5
+        assert '背景颜色表示减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$' in s5
     s2 = text('paper/supplement_sections/S2_single_control.tex')
-    assert '{figures/new4bq/S4.pdf}' in s2 and '{figures/new4bp/S4.pdf}' not in s2
+    NB.assert_single_control_figure_retired('S4', s2)
 
 
 def test_terminal_allocation_removed_cleanly():

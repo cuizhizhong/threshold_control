@@ -65,7 +65,7 @@ def test_r317_profile_has_jump_just_below_switch():
     r = 3.17
     z_j = 2 * (b + (1 - b) * math.sqrt(r))
     assert r_cont < r < r_hat and 0 < z_sw - z_j < 0.01
-    assert 'r=3.17$ 时也先降后回升，但在 $S_{\\rm sw}$ 稍下方先向下跳变一次' in text('paper/sections/06_numerics.tex')
+    assert '转折区内的 $r=3.17$ 在 $S_{\\rm sw}$ 处连续引入减少接触后，于下降过程中向下跳变一次，随后继续下降一段才回升' in text('paper/sections/06_numerics.tex')
 
 
 def test_tdinn_values_kept_elsewhere():

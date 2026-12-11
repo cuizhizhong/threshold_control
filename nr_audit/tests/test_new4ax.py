@@ -52,7 +52,8 @@ def test_new_readings_from_tables():
     if not (RES / 'new4ay_scope.json').exists():
         assert round(13163 / 153) == 86 and '约为 TDINN 峰值 $153$ 的 $86$ 倍' in xt
     assert '152.55' not in summ and '2105.63' not in summ
-    rows = {r.split('&')[0].strip(): r.split('&')[2].strip() for r in s6.split('\\midrule')[1].split('\\bottomrule')[0].strip().split('\\\\') if r.strip()}
+    rows = {re.sub(r'\\tnote\{[^}]*\}', '', r.split('&')[0]).strip(): r.split('&')[2].strip()
+            for r in s6.split('\\midrule')[1].split('\\bottomrule')[0].strip().split('\\\\') if r.strip()}
     assert rows['0.0010'] == '170.63' and rows['0.0005'] == '341.75'
     # NEW-4bg（N61）：“这里采用全国的床位密度”改为“按全国的床位密度换算”
     national = '按全国的床位密度换算' if (ROOT / 'paper/revision_notes/NEW_4bg_supp.md').exists() else '这里采用全国的床位密度'
@@ -67,13 +68,9 @@ def test_text_fixes():
     au20 = '## 20 ' in text('paper/revision_notes/NEW_4au_ch4.md')
     bound = r'接触率都不低于仅减少接触启动时的 $\frac{c_0S_c}{S^*}$' if au20 else '两种措施的强度有共同的上界'
     assert '两种措施的最大强度都出现在启动时' not in j and bound in j
-    # NEW-4bi（N63）：r_cont 改记 r_*
-    rc = '$r_*$' if (ROOT / 'paper/revision_notes/NEW_4bi_notation.md').exists() else '$r_{\\rm cont}$'
-    assert '隔离的相对权重不超过 ' + rc + ' 且启动时易感者多于 $S_{\\rm sw}$ 时' in d
+    # NEW-4bi（N63）：r_cont 改记 r_*；2026-12-11 第 8 章重排写为 0<r\le r_* 且 S^*>S_{\rm sw}
+    assert '当 $0<r\\le r_*$ 且 $S^*>S_{\\rm sw}$ 时' in d
     for m in ('nrRwBaseDiffPctNoret', 'nrRwBaseDiffPct', 'nrRwXianDiffPctNoret', 'nrRwXianDiffPct'):
         assert '\\' + m + '\\%' in d, m
-    # NEW-4bb（N56）：“两种阈值控制”写明为仅隔离控制与成本最优控制
-    bb = (ROOT / 'paper/revision_notes/NEW_4bb_ch7.md').exists()
-    assert '对阈值策略，$I_0$ 的误差' in xt and ('仅隔离控制与成本最优控制的启动时刻' if bb else '两种阈值控制的启动时刻') in xt
-    assert '不计感染到报告的延迟' in xt and '病例数据由 He、Tang 和 Xiao 提供' in xt
-    assert '对仅隔离控制，把 $\\eta/N$' in xt and '两类策略的差别不在强度' not in xt
+    assert '病例数据由 He、Tang 和 Xiao 提供' in xt
+    assert '补充表~\\ref*{tab:sup:eta}给出的是仅隔离控制在不同阈值下截至清零的总累计感染：将 $\\eta/N$' in xt and '两类策略的差别不在强度' not in xt

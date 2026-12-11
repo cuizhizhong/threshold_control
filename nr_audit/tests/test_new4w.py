@@ -66,12 +66,12 @@ def test_table3_and_text_match_results(w3):
     # NEW-4ap（N44）：删去能力约束后，能力代表点的结果不再入稿；结果文件中的值不变
     assert (rf"$J\approx {cap['J']:.2f}$ d、$\Delta t\approx {cap['dt']:.1f}$ d" in xt) == (not NEW4AP.exists())
     q = w3['laws']['q_only']
-    # NEW-4am（N41）：第 7.3 节重写后的写法，数值不变
-    assert rf"仅隔离控制约 ${q['total_to_clearance'] / 1e6:.2f}\times10^6$ 人" in xt
+    # 第 7.3 节去逐格抄表后，原始数值由表 4 与表注呈现，正文保留约一半与一年以上的量级对比
+    assert 0.45 < q['total_to_clearance'] / w3['strategies']['routine']['total'] < 0.55
+    assert '截至各自清零时，累计感染均约为常规控制的一半' in xt
     if NEW4AQ.exists():
-        # NEW-4aq（N45）：第 7.3 节第 2 段不再重复 7.2 节的控制时长，只留清零时间
         o = w3['laws']['opt']
-        assert rf"清零约需 ${q['t_end']:.0f}$ d（仅隔离控制）至 ${o['t_end']:.0f}$ d（成本最优控制）" in xt
+        assert q['t_end'] > 365 and o['t_end'] > 365 and '清零时间因此延长至一年以上' in xt
     else:
         assert rf"但要维持约 ${q['dt']:.0f}$ d，清零时间约 ${q['t_end']:.0f}$ d" in xt
     assert r'$0.001N=\num{13163}$' in xt and '0.002N' not in xt
@@ -161,14 +161,18 @@ def test_return14_claims_in_text():
     assert r'\label{tab:sup:return:term}' in s7 and r'\label{eq:return:cut}' in s7 and r'\nrRwXianQDt' in s7
     # NEW-4x：重新优化在退出后尾段网格上施加 I <= eta（collocation.py 的 postcap），S7 须写明
     # NEW-4bh（N62）：改写为“退出后的积分网格上施加约束 $I\le\eta$”
-    assert ('退出后的积分网格上施加约束' if (ROOT / 'paper/revision_notes/NEW_4bh_terms.md').exists()
-            else '尾段的积分网格上作为约束施加') in s7
+    # NEW-4bt：S5 完整打磨版精简为“并在退出后施加约束 $I\le\eta$”
+    if (SRC.HERE / 'results/new4bt_s5_return.json').exists():
+        assert r'并在退出后施加约束 $I\le\eta$' in s7
+    else:
+        assert ('退出后的积分网格上施加约束' if (ROOT / 'paper/revision_notes/NEW_4bh_terms.md').exists()
+                else '尾段的积分网格上作为约束施加') in s7
     d83 = text('paper/sections/08_discussion.tex')
     if (ROOT / 'paper/sections/09_conclusion.tex').exists():
         assert '仅隔离控制仍是控制时长最短的数值解' in d83 and 'eq:return:tail' not in d83
     else:
-        # NEW-4av（N50）：第 8、9 章合并，回流数值一段改写为两句，排序结论不变
-        assert '仅隔离控制的控制时长仍最短，仅减少接触仍最长' in d83 and 'eq:return:tail' not in d83
+        # NEW-4av（N50）：第 8、9 章合并；2026-12-11 第 8 章重排为 7 段，排序结论不变
+        assert '仅隔离控制仍时长最短、仅减少接触仍最长' in d83 and 'eq:return:tail' not in d83
 
 
 def test_new_figures_used_and_registered():

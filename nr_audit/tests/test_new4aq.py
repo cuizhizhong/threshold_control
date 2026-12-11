@@ -28,25 +28,21 @@ def test_routine_readings_match_table4(rec):
     xt = text('paper/sections/07_xian.tex')
     # 表 4 中的整数与正文的取整
     assert f"常规控制 & {round(r['routine_peak_I'])} & {round(r['routine_total'])} &" in xt
-    sentence = (rf"常规控制下 $I$ 的峰值约 ${r['routine_peak_I'] / 1e6:.2f}\times10^6$ 人，约为阈值的 "
-                rf"${r['routine_peak_over_eta']:.0f}$ 倍，总累计感染约 ${r['routine_total'] / 1e6:.2f}\times10^6$ 人")
-    assert sentence in xt
-    assert rf"仅隔离控制约 ${r['q_only_total'] / 1e6:.2f}\times10^6$ 人、成本最优控制约 ${r['opt_total'] / 1e6:.2f}\times10^6$ 人，约为常规控制的一半" in xt
+    # 第 7.3 节去逐格抄表后，原始数值由表 4 与表注呈现，正文保留量级对比
+    assert rf"常规控制下非隔离感染者人数的峰值约为设计阈值 $\eta$ 的 ${r['routine_peak_over_eta']:.0f}$ 倍" in xt
+    assert '截至各自清零时，累计感染均约为常规控制的一半' in xt
     assert 0.45 < r['q_only_over_routine'] < 0.55 and 0.45 < r['opt_over_routine'] < 0.55
-    assert rf"约 ${r['tdinn_t_end']:.0f}$ d 清零" in xt
-    assert rf"清零约需 ${r['q_only_t_end']:.0f}$ d（仅隔离控制）至 ${r['opt_t_end']:.0f}$ d（成本最优控制）" in xt
+    assert rf"在约 ${r['tdinn_t_end']:.0f}$ d 即达清零标准" in xt
+    assert r['q_only_t_end'] > 365 and r['opt_t_end'] > 365 and '清零时间因此延长至一年以上' in xt
 
 
 def test_section73_no_longer_repeats_72_numbers():
     xt = text('paper/sections/07_xian.tex')
-    s72, s73 = xt.split('\\subsection{控制组合}')[1].split('\\subsection{与实际干预的对照}')
-    # NEW-4bb（N56）：171 d、218 d 不再写在第 7.2 节，只留在表 3
-    bb = (ROOT / 'paper/revision_notes/NEW_4bb_ch7.md').exists()
-    for s in ('约 $0.85$', '约 $171$ d', '约 $218$ d'):
-        assert (bb and s != '约 $0.85$' or s in s72) and s not in s73, s
+    s72, s73 = xt.split('\\subsection{控制组合}')[1].split('\\subsection{缓解与压制策略的对照}')
+    for s in ('约 $171$ d', '约 $218$ d'):
+        assert s not in s73, s
     assert '170.63' not in s73.split('\\begin{table}')[1].split('\\end{table}')[0].split('tablenotes')[1]
-    # ⑫ 拆为两段：下界式之后另起一段
-    assert '\\]\n\n这一下界是在 $S_c$ 退出必须付出的感染。' in s73
+    assert '\\]\n\n当 $S_0\\approx N$ 时，这一下界约为' in s73
 
 
 def test_supplement_order_and_removed_figure(rec):

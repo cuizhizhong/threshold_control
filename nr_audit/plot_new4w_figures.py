@@ -116,9 +116,11 @@ def main8(w3):
 
 
 # ---------------------------------------------------------------- 图 9
-def strategy_process(w3):
+def draw_strategy_process(*, t1, t2, t2_opt, eta, observations_at_day_end):
     ts = pd.read_csv(XI / 'timeseries.csv')
     obs = pd.read_csv(XI / 'observed.csv')
+    # obs.t 是从 0 起算的日期序号，日累计数对应当天结束时刻。
+    observation_times = obs.t + 1 if observations_at_day_end else obs.t
     nt = pd.read_csv(W3 / 'xian_trajectories.csv')
     curves = {}
     for name in ('常规控制', 'TDINN控制'):
@@ -133,10 +135,7 @@ def strategy_process(w3):
     curves['成本最优控制'] = (opt, mc.t, [mc.I, mc.c, mc.q, mc.Ctotal, mc.Rt])
     order = ['仅隔离控制', '常规控制', 'TDINN控制', '成本最优控制']        # 与 NEW-4p 图例顺序相同
     curves = {k: curves[k] for k in order}
-    law = w3['laws']
-    t1, t2, eta = law['q_only']['t1'], law['q_only']['t2'], w3['settings']['eta']
-    t2_opt = law['opt']['t2']
-    t_obs_end = float(obs.t.iloc[-1])
+    t_obs_end = float(observation_times.iloc[-1])
     xend = max(float(ts.t.max()), float(qo.t.max()), float(mc.t.max()))
     Imax = max(float(ts.I.max()), float(qo.I.max()), float(mc.I.max()))
     Cmax = max(float((ts.Cc + ts.Cq).max()), float(qo.Ctotal.max()), float(mc.Ctotal.max()))
@@ -169,7 +168,7 @@ def strategy_process(w3):
         axes[0].axhline(eta, color=P.RED, lw=P.STYLE['lw_ref'], ls='--', alpha=P.STYLE['ref_alpha'], zorder=2)
         axes[3].set_yscale('symlog', linthresh=100)
         axes[3].set_ylim(0, 1.15 * Cmax)
-        axes[3].scatter(obs.t, obs.total_cum, s=4, facecolors='none', edgecolors=P.BLACK, linewidths=0.4, zorder=6)
+        axes[3].scatter(observation_times, obs.total_cum, s=4, facecolors='none', edgecolors=P.BLACK, linewidths=0.4, zorder=6)
         axes[4].set_ylim(0, max(1.2, 1.08 * Rmax))
         axes[4].axhline(1, color=P.RED, lw=P.STYLE['lw_ref'], ls='--', alpha=P.STYLE['ref_alpha'], zorder=2)
         handles = [Line2D([], [], color=st['color'], ls=st['ls'], lw=st['lw'], label=st['label'])
@@ -188,7 +187,19 @@ def strategy_process(w3):
                                         I_dev_max=float((mcc.I / eta - 1).abs().max()),
                                         Itcum_end=float(mc.Ctotal.iloc[-1]), t_end=float(mc.t.iloc[-1]),
                                         c_min=float(mc.c.min())))
-        checks['pdf_sha256'] = save(fig, 'xian_strategy_process')
+    return fig, checks
+
+
+def strategy_process(w3, *, save_figure=None):
+    """复现历史图件时沿用原日期序号。"""
+    law = w3['laws']
+    fig, checks = draw_strategy_process(t1=law['q_only']['t1'], t2=law['q_only']['t2'],
+                                        t2_opt=law['opt']['t2'], eta=w3['settings']['eta'],
+                                        observations_at_day_end=False)
+    if save_figure is None:
+        save_figure = save
+    with plt.rc_context(PC.RC):
+        checks['pdf_sha256'] = save_figure(fig, 'xian_strategy_process')
     return checks
 
 

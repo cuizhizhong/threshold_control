@@ -42,7 +42,8 @@ def test_output_registered_and_used(receipt):
     assert (r'\includegraphics[width=0.9\textwidth]{figures/new4r/threshold_tradeoff.pdf}' in text
             or NB.superseded(FIG, text))
     sup = (ROOT / 'paper/supplement_sections/S2_single_control.tex').read_text(encoding='utf-8')
-    assert r'\label{fig:sup:eta-summary}' in sup
+    NB.assert_single_control_figure_retired('S2', sup)
+    assert 'eta_sensitivity_selected_c0.pdf' not in sup
     adopted = SRC.HERE / 'results/new4t_figures.json'
     if adopted.exists():
         current_rel = 'paper/figures/new4t/S2.pdf'
@@ -50,16 +51,10 @@ def test_output_registered_and_used(receipt):
         assert sha(ROOT / current_rel) == current['sha256'] == current['approved_preview_sha256']
         new4al = SRC.HERE / 'results/new4al_notation.json'
         if new4al.exists():
-            # NEW-4al（N40）：S2 只把面板 (d) 纵轴记号改为 q_1 后重绘，正式引用改为 figures/new4al/S2.pdf
+            # NEW-4al（N40）：S2 重绘过面板 (d) 纵轴，历史收据和图件保留。
             rec = json.loads(new4al.read_text(encoding='utf-8'))['figures']['fig:sup:eta-summary']
             assert rec['current_pdf'] == current_rel and rec['reproduced_sha256'] == current['sha256']
             assert sha(ROOT / rec['pdf']) == rec['pdf_sha256']
-            assert (r'\includegraphics[width=\textwidth]{figures/new4al/S2.pdf}' in sup
-                    or NB.superseded('figures/new4al/S2.pdf', sup))      # NEW-4bj（N64）
-        else:
-            assert r'\includegraphics[width=\textwidth]{figures/new4t/S2.pdf}' in sup
-    else:
-        assert 'eta_sensitivity_selected_c0.pdf' in sup
 
 
 def test_curves_and_text_numbers(receipt):

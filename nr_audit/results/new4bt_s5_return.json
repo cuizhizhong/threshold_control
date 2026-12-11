@@ -1,0 +1,154 @@
+{
+ "generated": "2026-12-11T00:28:08",
+ "git_head": "1ca0dfec6dbb7117b4f6fc1c1ec353c65e5106c4",
+ "script": "nr_audit/plot_new4bt_s5_return.py",
+ "authorization": "作者 2026-12-11 确认采用补充 S5 完整打磨版并新增 2x2 控制轨迹对比图，基于既有 new4w 14 d 解除隔离正式结果只读回放绘图",
+ "omega_inv_days": 14.0,
+ "weights": {
+  "wc": 1.0,
+  "wq": 2.0
+ },
+ "scientific_activity": {
+  "ode_solves": 0,
+  "optimization_solves": 0
+ },
+ "inputs_sha256": {
+  "nr_audit/results/new4w/return14_summary.json": "19d1b4a2dad29bd9886d5eb64c5babf6c1e7b1fb86f08a968e4d1e249afa2623",
+  "nr_audit/new4w_return14/results/references/base_c_only.json": "81b21fdf30b8f48863a40d312caae448cb776d00381e0dcfb0e98b7caf83c851",
+  "nr_audit/new4w_return14/results/references/base_q_only.json": "295f4fcaa1851060dd795e2b04014a30b3e8a2e0405b288b3b5ecf01e197d492",
+  "nr_audit/new4w_return14/results/evaluations/base_11471170790a.json": "92dec2452a81f7b647556c00912c6299ee96a324256960f727d538c13b2781ca",
+  "nr_audit/new4w_return14/results/references/base_opt_noreturn.json": "59676bd85c42cb62398e895e612eb135afeb5bd553ff03a526b3be1467a8f798",
+  "nr_audit/new4w_return14/results/references/xian_c_only.json": "ecfc6289bec4901e3187b235e504d6de634449061646f21a7bf03830fd282a01",
+  "nr_audit/new4w_return14/results/references/xian_q_only.json": "4359b209360e2ee7502005776032909a3166a85acda3a3c80e5576ef891275d1",
+  "nr_audit/new4w_return14/results/evaluations/xian_235f7e92c5bc.json": "517df6cf02c9226b8ca6776fbdec354f4766c89ae458d7a5725917897b2b43d0",
+  "nr_audit/new4w_return14/results/references/xian_opt_noreturn.json": "3a1fb78664c3839bc9c5007904143befb2d054f9b5434e6058f50c36a8107f5b"
+ },
+ "output": {
+  "pdf": "paper/figures/new4bt/S5_return_controls.pdf",
+  "sha256": "420ffd083d416ba774ba7cd5c0d2151c35b3c77f1b5a12707547a595df30cd95",
+  "size_mm": [
+   159.79700916666667,
+   110.00000000000001
+  ],
+  "fonts": [
+   "BIWFUN+TimesNewRomanPSMT",
+   "CZRBLR+STIXGeneral-Regular",
+   "FTXWZA+STIXGeneral-Italic"
+  ],
+  "text_sizes_pt": {
+   "8.5": 6,
+   "10": 12,
+   "9": 4
+  }
+ },
+ "trajectories": {
+  "base": {
+   "c_only": {
+    "source": "nr_audit/new4w_return14/results/references/base_c_only.json",
+    "points": 54,
+    "t1": 3.1751184280657863,
+    "t2": 41.64774033111922,
+    "duration": 38.47262190305344,
+    "J": 12.578614418190211,
+    "C_Tcut": 665.8031347696569,
+    "c_min": 2.4720078177207503,
+    "c_max": 10.000000000000002,
+    "q_min": 0.01525999999999994,
+    "q_max": 0.015260000000000273
+   },
+   "q_only": {
+    "source": "nr_audit/new4w_return14/results/references/base_q_only.json",
+    "points": 51,
+    "t1": 3.1751184280657863,
+    "t2": 22.387901927709404,
+    "duration": 19.212783499643617,
+    "J": 2.8228580547909035,
+    "C_Tcut": 619.4795455735936,
+    "c_min": 10.0,
+    "c_max": 10.0,
+    "q_min": 0.015260000000000051,
+    "q_max": 0.7565715021577669
+   },
+   "cost": {
+    "source": "nr_audit/new4w_return14/results/evaluations/base_11471170790a.json",
+    "points": 1442,
+    "t1": 3.1751184280657863,
+    "t2": 23.86599855385976,
+    "duration": 20.690880125793974,
+    "J": 2.7647035865453056,
+    "C_Tcut": 619.8960081430679,
+    "c_min": 8.938553209886305,
+    "c_max": 10.00000000004329,
+    "q_min": 0.015259999997760731,
+    "q_max": 0.7565715016312062
+   },
+   "opt_noreturn": {
+    "source": "nr_audit/new4w_return14/results/references/base_opt_noreturn.json",
+    "points": 76,
+    "t1": 3.1751184280657863,
+    "t2": 24.98200091332532,
+    "duration": 21.806882485259532,
+    "J": 2.84207653135605,
+    "C_Tcut": 620.4966638560094,
+    "c_min": 8.020570544799526,
+    "c_max": 10.0,
+    "q_min": 0.015260000000000051,
+    "q_max": 0.7565715021577669
+   }
+  },
+  "xian": {
+   "c_only": {
+    "source": "nr_audit/new4w_return14/results/references/xian_c_only.json",
+    "points": 1757,
+    "t1": 16.20427776392946,
+    "t2": 1760.745152333625,
+    "duration": 1744.5408745696955,
+    "J": 616.644728642859,
+    "C_Tcut": 10418383.96492014,
+    "c_min": 2.926968559894356,
+    "c_max": 12.8872,
+    "q_min": 0.32299999999999973,
+    "q_max": 0.3230000000000002
+   },
+   "q_only": {
+    "source": "nr_audit/new4w_return14/results/references/xian_q_only.json",
+    "points": 832,
+    "t1": 16.20427776392946,
+    "t2": 831.5022083576041,
+    "duration": 815.2979305936747,
+    "J": 409.39004372219557,
+    "C_Tcut": 10417175.08214007,
+    "c_min": 12.8872,
+    "c_max": 12.8872,
+    "q_min": 0.32300000000000006,
+    "q_max": 0.8462383050586257
+   },
+   "cost": {
+    "source": "nr_audit/new4w_return14/results/evaluations/xian_235f7e92c5bc.json",
+    "points": 2045,
+    "t1": 16.20427776392946,
+    "t2": 1019.0712571405353,
+    "duration": 1002.8669793766059,
+    "J": 369.2355637932741,
+    "C_Tcut": 10417908.906310208,
+    "c_min": 7.938928499757634,
+    "c_max": 12.88720000105672,
+    "q_min": 0.3229999999721488,
+    "q_max": 0.8462383050475096
+   },
+   "opt_noreturn": {
+    "source": "nr_audit/new4w_return14/results/references/xian_opt_noreturn.json",
+    "points": 978,
+    "t1": 16.20427776392946,
+    "t2": 946.4418342294665,
+    "duration": 930.2375564655371,
+    "J": 374.23973226640925,
+    "C_Tcut": 10417920.866088614,
+    "c_min": 9.250144530375309,
+    "c_max": 12.8872,
+    "q_min": 0.32299999999999995,
+    "q_max": 0.8462383050586257
+   }
+  }
+ }
+}

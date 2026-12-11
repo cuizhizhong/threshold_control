@@ -86,13 +86,15 @@ def text_sizes(fig):
     return out
 
 
-def save(fig, name):
-    FIG.mkdir(parents=True, exist_ok=True)
-    PREVIEW.mkdir(parents=True, exist_ok=True)
+def save(fig, name, *, figure_dir=None, preview_dir=None):
+    figure_dir = FIG if figure_dir is None else figure_dir
+    preview_dir = PREVIEW if preview_dir is None else preview_dir
+    figure_dir.mkdir(parents=True, exist_ok=True)
+    preview_dir.mkdir(parents=True, exist_ok=True)
     sizes = text_sizes(fig)
-    pdf = FIG / f'{name}.pdf'
+    pdf = figure_dir / f'{name}.pdf'
     fig.savefig(pdf, dpi=600, metadata={'CreationDate': None, 'ModDate': None})
-    fig.savefig(PREVIEW / f'{name}.png', dpi=220)
+    fig.savefig(preview_dir / f'{name}.png', dpi=220)
     w, h = (float(v / MM) for v in fig.get_size_inches())
     plt.close(fig)
     fonts = fonts_of(pdf)
@@ -328,35 +330,38 @@ def fig7():
 
 
 # ---------------------------------------------------------------- 图 8（西安全过程）
+def format_fig8(fig):
+    axes = fig.axes
+    fig.set_size_inches(TW, 150 * MM)
+    gs = axes[0].get_subplotspec().get_gridspec()
+    gs.update(left=.085, right=.985, bottom=.065, top=.965, wspace=.26, hspace=.42)
+    leg = axes[0].get_legend()
+    handles, labels = leg.legend_handles, [t.get_text() for t in leg.get_texts()]
+    leg.remove()
+    # 图例放在 (a) 右上角：阈值线以上、t > 120 d 一段没有曲线；(a) 纵轴上端放宽到 2e7 留出图例位置
+    axes[0].set_ylim(axes[0].get_ylim()[0], 2e7)
+    axes[1].set_yticks([4, 6, 8, 10, 12])
+    F2.frame_legend(axes[0].legend(handles, labels, loc='upper right', ncol=3, frameon=True,
+                                   borderaxespad=.4, columnspacing=1.2, handlelength=2.2))
+    for ax, tag in zip(axes, 'abcde'):
+        ax.set_title(f'({tag})')
+    for ax in axes[3:]:
+        ax.set_xlabel(r'$t$ (days)')
+    for t in axes[2].texts:            # (c) 中 t1、t2 标注移到上方，避开启动后的曲线
+        if t.get_text() in (r'$t_1$', r'$t_2$'):
+            t.set_y(.86)
+
+
 def fig8():
     import plot_new4w_figures as W
     captured = {}
 
     def hook(fig, name):
         assert name == 'xian_strategy_process'
-        axes = fig.axes
-        fig.set_size_inches(TW, 150 * MM)
-        gs = axes[0].get_subplotspec().get_gridspec()
-        gs.update(left=.085, right=.985, bottom=.065, top=.965, wspace=.26, hspace=.42)
-        leg = axes[0].get_legend()
-        handles, labels = leg.legend_handles, [t.get_text() for t in leg.get_texts()]
-        leg.remove()
-        # 图例放在 (a) 右上角：阈值线以上、t > 120 d 一段没有曲线；(a) 纵轴上端放宽到 2e7 留出图例位置
-        axes[0].set_ylim(axes[0].get_ylim()[0], 2e7)
-        axes[1].set_yticks([4, 6, 8, 10, 12])
-        F2.frame_legend(axes[0].legend(handles, labels, loc='upper right', ncol=3, frameon=True,
-                                       borderaxespad=.4, columnspacing=1.2, handlelength=2.2))
-        for ax, tag in zip(axes, 'abcde'):
-            ax.set_title(f'({tag})')
-        for ax in axes[3:]:
-            ax.set_xlabel(r'$t$ (days)')
-        for t in axes[2].texts:            # (c) 中 t1、t2 标注移到上方，避开启动后的曲线
-            if t.get_text() in (r'$t_1$', r'$t_2$'):
-                t.set_y(.86)
+        format_fig8(fig)
         captured['output'] = save(fig, 'xian_strategy_process')
         return captured['output']['sha256']
 
-    W.save = hook
     w3 = json.loads((W.W3 / 'xian_theta001.json').read_text(encoding='utf-8'))
     inputs = {p.relative_to(ROOT).as_posix(): dict(sha256=sha(p), content_sha256=text_sha(p)) for p in W.INPUTS}
     # 按最近一次登记校验：xian_theta001.json 在 W4 写图后又补过字段，以 NEW-4ap 收据为准，其余以 W4 收据为准
@@ -364,7 +369,7 @@ def fig8():
     reg.update(json.loads((RESULTS / 'new4ap_fig8.json').read_text(encoding='utf-8'))['inputs'])
     for k, v in inputs.items():
         assert v['sha256'] == reg[k]['sha256'] or v['content_sha256'] == reg[k]['content_sha256'], f'输入身份不符：{k}'
-    chk = W.strategy_process(w3)
+    chk = W.strategy_process(w3, save_figure=hook)
     return dict(inputs=inputs, checks=chk, output=captured['output'])
 
 

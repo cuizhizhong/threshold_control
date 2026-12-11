@@ -1,0 +1,249 @@
+{
+ "generated": "2026-12-11T11:42:35",
+ "git_head": "1ca0dfec6dbb7117b4f6fc1c1ec353c65e5106c4",
+ "task": "NEW-4bs",
+ "authorization": "作者 2026-12-10 审定配套预览方案：在正文图 5(a) 与图 7(a) 右下角内嵌同色标局部放大插图（双水平虚线标 r_* 与 r_hat、横轴三位小数对齐临界点），并删去补充材料中单独的旧图 S5（S6.pdf）。作者 2026-12-11 指定主热图、色条与放大插图均按 600 dpi 导出。",
+ "script": "nr_audit/plot_new4bs_phase_insets.py",
+ "scientific_activity": {
+  "ode_solves": 0,
+  "phase_background_solves": 0,
+  "new_classifications": 0,
+  "fits": 0,
+  "inset_state_argmin_evals": 415484
+ },
+ "figures": {
+  "Main6": {
+   "inputs_sha256": {
+    "nr_audit/results/new4d_figure7.json": "d8f0aab4231b4fa7ca52bc60c04f134ee8ce9edae52857e039116b902ea487ec",
+    "nr_audit/results/new4d_figure7.npz": "9f6e6d68bad37f8af1a781e21ebbfedfda723f7a79316874cb56934c66b3cfd5",
+    "nr_audit/results/new4d_figure7_render.json": "15d3922e4375d95c9eb3592422ea16ac9f72fcd4dc241279eaed3041b5f7279b",
+    "reproducibility/results/20261005_sec7_v2_refinement/joint_extra/input_manifest.json": "33d2edd859ed11d364e523ebd4542ee368faca5bad97c51b9e89d1c1959d1835"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bq/Main6.pdf",
+    "sha256": "359cffb818c812dfa88a80af636844e366c2abce096b88e003e84095bd103b27"
+   },
+   "superseded_new4bj": {
+    "path": "paper/figures/new4bj/Main6.pdf",
+    "sha256": "6f8b7c778ee9232e231214f5b3298bd0f88aee102ef607a5e750433fd606a218"
+   },
+   "output": {
+    "pdf": "paper/figures/new4bs/Main6.pdf",
+    "sha256": "1a95d43bc2819e6f10347e1a8e8f61fa1a96e6e9f8d1234cab447068e5b90f84",
+    "raster_dpi": 600,
+    "size_mm": [
+     159.797,
+     96.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "8.5": 9,
+     "10": 8,
+     "9": 14
+    }
+   },
+   "checks": {
+    "r_cont": 3.1358196310216817,
+    "r_hat": 3.205114772545149,
+    "r_C": 13.101741705655332,
+    "z_sw": 2.26536879999122,
+    "z_star": 4.043995604621511,
+    "gamma_points": 70,
+    "endpoint_tail": {
+     "last_sample": {
+      "z": 4.016695995414436,
+      "r": 12.952144919763242
+     },
+     "endpoint": {
+      "z": 4.043995604621511,
+      "r": 13.101741705655332
+     },
+     "z_extrapolated_at_r_C": 4.04402969087843
+    }
+   },
+   "u_stats": {
+    "min": 0.0,
+    "max": 0.7285522175971201,
+    "levels": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "color_limits": [
+     0.0,
+     0.8
+    ]
+   },
+   "inset": {
+    "case": "base",
+    "inset_rect_axes": [
+     0.6238,
+     0.1103,
+     0.331,
+     0.2288
+    ],
+    "locator_size_pt": [
+     10.0,
+     8.4
+    ],
+    "z_lim": [
+     2.25653,
+     2.26903
+    ],
+    "r_lim": [
+     3.11949,
+     3.22802
+    ],
+    "z_cusp": 2.2588347173346572,
+    "z_sw": 2.26536879999122,
+    "r_star": 3.1358196310216817,
+    "r_hat": 3.205114772545149,
+    "xticks": [
+     "2.259",
+     "2.265"
+    ],
+    "yticks": [
+     "r_*",
+     "r_hat"
+    ],
+    "u_min": 0.0,
+    "u_max": 0.24944374698513705,
+    "grid_shape": [
+     431,
+     482
+    ]
+   }
+  },
+  "Main8": {
+   "inputs_sha256": {
+    "nr_audit/results/new4w/xian_theta001.json": "f8d2e752d6e0eb42d6043aee361ed908b901d8be0bd7a3ae5ab7dc24861786c1",
+    "nr_audit/results/new4w/xian_phase.npz": "f161d67afe24cc972f9b4bd5d9224eca6bda3bc76287bee458ef9ddc2f9eedfb",
+    "nr_audit/results/new4ap_fig8_profiles.npz": "24c2c4350794bb1383d7f7de1b25f230db689149518d59f21207a175d7101e94",
+    "nr_audit/results/new4ap_fig8.json": "26974f8ff04a61f24be6caacb5a34c28b5af61272869a9cd6b3a599e266ea560"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bq/Main8.pdf",
+    "sha256": "f1aaf1d52c29df06b47bc646c8e836cae01e119dfb6723d8d2bda70b2f359263"
+   },
+   "superseded_new4bj": {
+    "path": "paper/figures/new4bj/Main8.pdf",
+    "sha256": "726ea24cfcb2d96082c933ae58f3d79357829c4aaa618a7d0894a11b28368ee7"
+   },
+   "output": {
+    "pdf": "paper/figures/new4bs/Main8.pdf",
+    "sha256": "e3bee3e56c1b7352d0034795dbd41591678eb1b88174c7c455e5f598cdea8f6a",
+    "raster_dpi": 600,
+    "size_mm": [
+     159.797,
+     96.0
+    ],
+    "fonts": [
+     "BIWFUN+TimesNewRomanPSMT",
+     "CZRBLR+STIXGeneral-Regular",
+     "FTXWZA+STIXGeneral-Italic"
+    ],
+    "text_sizes_pt": {
+     "8.5": 9,
+     "10": 8,
+     "9": 14
+    }
+   },
+   "checks": {
+    "r_cont": 2.5476956241561206,
+    "r_hat": 2.7089548638662406,
+    "r_C": 7.511379425954939,
+    "z_sw": 2.548250542570811,
+    "z_star": 4.401891517390941,
+    "gamma_points": 55,
+    "endpoint_tail": {
+     "last_sample": {
+      "z": 4.391532595464657,
+      "r": 7.48641242502682
+     },
+     "endpoint": {
+      "z": 4.401891517390941,
+      "r": 7.511379425954939
+     },
+     "z_extrapolated_at_r_C": 4.4018802687998795
+    }
+   },
+   "u_stats": {
+    "min": 0.0,
+    "max": 0.7619526209726413,
+    "levels": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7
+    ],
+    "color_limits": [
+     0.0,
+     0.8
+    ]
+   },
+   "inset": {
+    "case": "xian",
+    "inset_rect_axes": [
+     0.6238,
+     0.1103,
+     0.331,
+     0.2288
+    ],
+    "locator_size_pt": [
+     10.0,
+     8.4
+    ],
+    "z_lim": [
+     2.49365,
+     2.56205
+    ],
+    "r_lim": [
+     2.51434,
+     2.73698
+    ],
+    "z_cusp": 2.506029740739499,
+    "z_sw": 2.548250542570811,
+    "r_star": 2.5476956241561206,
+    "r_hat": 2.7089548638662406,
+    "xticks": [
+     "2.506",
+     "2.548"
+    ],
+    "yticks": [
+     "r_*",
+     "r_hat"
+    ],
+    "u_min": 0.0,
+    "u_max": 0.38563911766887893,
+    "grid_shape": [
+     431,
+     482
+    ]
+   }
+  }
+ },
+ "retired_figures": {
+  "S6": {
+   "label": "fig:sup:phase-detail",
+   "tex": "paper/supplement_sections/S5_weight_structure.tex",
+   "reason": "转折区局部放大已直接内嵌于正文图 5(a) 与图 7(a) 右下角插图，不再单列补充图 S5",
+   "archived_pdfs": {
+    "paper/figures/new4bq/S6.pdf": "90b70ae81b0e17e42b92e1cf029e47a95fe88d408dff450543a56a4db0d5f842",
+    "paper/figures/new4bj/S6.pdf": "ccd1532e0fca399fab94cfc2b15beb3085e55b11639eeeefcc99b5938ccb1a8a",
+    "paper/figures/new4bi/S6.pdf": "0627a3d0a0de9e7d1cb6d31883fb69625612a86df9d3d6bb36266b4e50c45a33",
+    "paper/figures/new4t/S6.pdf": "b2cd01a69b9112b71cf11d6b30dc0e14dc051a6ab0ec76401514155244b358bb"
+   }
+  }
+ }
+}

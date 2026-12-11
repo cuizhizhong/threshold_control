@@ -26,20 +26,23 @@ def rec():
     return json.loads(RES.read_text(encoding='utf-8'))
 
 
-def test_new4bp_receipt_and_figures(rec):
+@pytest.mark.parametrize('name', sorted(USES))
+def test_new4bp_receipt_and_figures(rec, name):
     assert set(rec['figures']) == set(USES)
     assert rec['scientific_activity'] == dict(ode_solves=0, optimization_solves=0, fits=0)
-    for name, rel_tex in USES.items():
-        item = rec['figures'][name]
-        out = item['output']
-        sup = item['superseded']
-        assert hashlib.sha256((ROOT / out['pdf']).read_bytes()).hexdigest() == out['sha256']
-        assert hashlib.sha256((ROOT / sup['path']).read_bytes()).hexdigest() == sup['sha256']
-        assert out['fonts'] and all(re.search(r'TimesNewRoman|STIXGeneral', f) for f in out['fonts'])
-        assert abs(out['size_mm'][0] - TEXT_WIDTH_MM) < 0.05
-        assert min(float(s) for s in out['text_sizes_pt']) >= 8.5
-        tex = (ROOT / rel_tex).read_text(encoding='utf-8')
-        assert f'{{figures/new4bp/{name}.pdf}}' in tex or NB.fig_superseded_by_new4bq(name, tex)
+    item = rec['figures'][name]
+    out = item['output']
+    sup = item['superseded']
+    assert hashlib.sha256((ROOT / out['pdf']).read_bytes()).hexdigest() == out['sha256']
+    assert hashlib.sha256((ROOT / sup['path']).read_bytes()).hexdigest() == sup['sha256']
+    assert out['fonts'] and all(re.search(r'TimesNewRoman|STIXGeneral', f) for f in out['fonts'])
+    assert abs(out['size_mm'][0] - TEXT_WIDTH_MM) < 0.05
+    assert min(float(s) for s in out['text_sizes_pt']) >= 8.5
+    tex = (ROOT / USES[name]).read_text(encoding='utf-8')
+    if name in NB.RETIRED_SINGLE_CONTROL_FIGURES:
+        NB.assert_single_control_figure_retired(name, tex)
+    else:
+        assert NB.fig_superseded_by_new4bp(name, tex) or NB.fig_superseded_by_new4bq(name, tex)
 
 
 def test_unified_wording_and_icum_notation():

@@ -4,7 +4,7 @@
 
 \subsection{状态参数化}
 \label{sec:joint:state}
-阈值控制期内 $S$ 严格递减，控制因而可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡条件\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S>0$；代入 $c(t)=c_c(S(t))$，易感者方程化为只含接触率的形式
+阈值控制期内 $S$ 严格递减，因此控制可以看作 $S$ 的函数。记 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，称 $c_c$、$q_c$ 为接触率与隔离比例的状态反馈函数；$c_c\equiv c_0$ 时，$q_c$ 就是式\eqref{eq:s1:q-control}。用平衡条件\eqref{eq:model:balance}与 $\bar S$ 的定义\eqref{eq:s1:barS}消去 $q$，得 $c[\beta+(1-\beta)q]S=cS-(1-\beta)c(1-q)S=cS-c_0\bar S>0$；代入 $c(t)=c_c(S(t))$，易感者方程化为只含接触率的形式
 \begin{equation}
 \dot S=-\frac{\eta}{N}\bigl[c_c(S)S-c_0\bar S\bigr],
 \label{eq:joint:Sdot}
@@ -47,16 +47,16 @@ t-t_1&=\frac{N}{\eta}\int_{S(t)}^{S^*}
 
 (ii) 由式\eqref{eq:proof:Sdot-bounds}，$t'(S)=\frac{1}{\dot S(t(S))}$，积分即得式\eqref{eq:joint:time}与\eqref{eq:joint:duration}。
 
-反之，设 $c_c$ 可测并满足式\eqref{eq:joint:contact-range}，以式\eqref{eq:joint:time}定义 $S(t)$。它与它的反函数同样都是 Lipschitz 函数，并满足式\eqref{eq:joint:Sdot}。在 $[t_1,t_2]$ 上取 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，其余时刻取 $(c_0,q_0)$，则这个 $S$ 与 $I\equiv\eta$ 满足模型。由命题~\ref{prop:model:positive}的唯一性，这就是该控制下的解，所以该控制属于 $\mathcal A(\eta)$。由 (ii)，两个方向互逆。
+反之，设 $c_c$ 可测并满足式\eqref{eq:joint:contact-range}，以式\eqref{eq:joint:time}定义 $S(t)$。$S(t)$ 与其反函数同为 Lipschitz 函数，且 $S(t)$ 满足式\eqref{eq:joint:Sdot}。在 $[t_1,t_2]$ 上取 $c(t)=c_c(S(t))$、$q(t)=q_c(S(t))$，其余时刻取 $(c_0,q_0)$，则这个 $S$ 与 $I\equiv\eta$ 满足模型。由命题~\ref{prop:model:positive}的唯一性，这就是该控制下的解，所以该控制属于 $\mathcal A(\eta)$。由 (ii)，两个方向互逆。
 \end{proof}
 \begin{corollaryn}
 \label{cor:joint:start-exit}
 设条件\eqref{eq:model:trigger}成立。对 $\mathcal A(\eta)$ 中的控制，取处处满足式\eqref{eq:joint:contact-range}与\eqref{eq:joint:q}的代表，则 $c$ 与 $q$ 至少有一个在 $t_1$ 处间断，二者都在 $t_2$ 处连续；若 $c_c$ 连续，则二者在 $(t_1,t_2)$ 上也连续。
 \end{corollaryn}
 \begin{proof}
-由定义~\ref{def:model:threshold-strategy}与式\eqref{eq:joint:q}，$c(1-q)$ 在 $t_1$ 处的左、右极限分别为 $c_0(1-q_0)$ 与 $c_0(1-q_0)S_c/S^*$。由 $S^*>S_c$，两者不等，所以 $c$ 与 $q$ 至少有一个在 $t_1$ 处间断。由式\eqref{eq:joint:contact-range}与 $\lim_{t\to t_2^{-}}S(t)=S_c$，$\lim_{t\to t_2^{-}}c(t)=c_0$，再由式\eqref{eq:joint:q}，$\lim_{t\to t_2^{-}}q(t)=q_0$，所以二者在 $t_2$ 处连续。$c_c$ 连续时，$c$ 与 $q$ 都是连续函数的复合。
+由定义~\ref{def:model:threshold-strategy}与式\eqref{eq:joint:q}，$c(1-q)$ 在 $t_1$ 处的左、右极限分别为 $c_0(1-q_0)$ 与 $c_0(1-q_0)S_c/S^*$。由 $S^*>S_c$，两者不等，所以 $c$ 与 $q$ 至少有一个在 $t_1$ 处间断。由式\eqref{eq:joint:contact-range}与 $\lim_{t\to t_2^{-}}S(t)=S_c$，$\lim_{t\to t_2^{-}}c(t)=c_0$，再由式\eqref{eq:joint:q}，$\lim_{t\to t_2^{-}}q(t)=q_0$，故二者在 $t_2$ 处连续。$c_c$ 连续时，$c$ 与 $q$ 都是连续函数的复合。
 \end{proof}
-启动时的间断来自维持阈值的要求：常规控制下的有效再生数在 $t_1$ 为 $S^*/S_c>1$，必须立即降到 $1$。退出时 $S=S_c$，常规控制下的有效再生数恰为 $1$，两种措施因而连续地恢复到常规水平。
+启动时的间断来自维持阈值的要求：常规控制下的有效再生数在 $t_1$ 为 $S^*/S_c>1$，必须立即降到 $1$。退出时 $S=S_c$，常规控制下的有效再生数恰为 $1$，两种措施从而连续恢复到常规水平。
 
 称 $[\frac{c_0S_c}{S},c_0]$ 为状态 $S$ 上接触率的允许区间，简称允许区间（式\eqref{eq:joint:contact-range}）。上端 $c_c(S)=c_0$ 是仅隔离控制，下端 $c_c(S)=\frac{c_0S_c}{S}$ 是仅减少接触（式\eqref{eq:model:contact-only}），其余控制的接触率介于两者之间。允许区间随 $S$ 减小而收窄，在 $S_c$ 处缩为一点 $c_0$，在启动时最宽。因此，由式\eqref{eq:joint:q}，任一控制的隔离比例都不超过仅隔离控制启动时的 $q_1$（式\eqref{eq:s1:qmax}），接触率都不低于仅减少接触启动时的 $\frac{c_0S_c}{S^*}$。
 
@@ -89,9 +89,9 @@ I_{\rm cum}(t_2)-I_{\rm cum}(t_1)
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(i) 固定 $S$，式\eqref{eq:joint:duration}中被积函数的分母为正且随 $c_c(S)$ 严格递增，被积函数因而关于 $c_c(S)$ 严格递减，由此得第一个结论及其等号条件。由式\eqref{eq:joint:contact-range}，$c_c(S)$ 介于 $\frac{c_0S_c}{S}$ 与 $c_0$ 之间，两端分别是仅减少接触与仅隔离控制。取 $c_c(S)=c_0$ 得左界，即式\eqref{eq:s1:t2}；取 $c_c(S)=\frac{c_0S_c}{S}$ 时被积函数为常数，得右界。
+(i) 固定 $S$，式\eqref{eq:joint:duration}中被积函数的分母为正且随 $c_c(S)$ 严格递增，故被积函数关于 $c_c(S)$ 严格递减，由此得第一个结论及其等号条件。由式\eqref{eq:joint:contact-range}，$c_c(S)$ 介于 $\frac{c_0S_c}{S}$ 与 $c_0$ 之间，两端分别是仅减少接触与仅隔离控制。取 $c_c(S)=c_0$ 得左界，即式\eqref{eq:s1:t2}；取 $c_c(S)=\frac{c_0S_c}{S}$ 时被积函数为常数，得右界。
 
-(ii) 由式\eqref{eq:model:full}，离开 $S$ 的人或是未被追踪的新感染者，或是被追踪的接触者。由平衡条件，前者在阈值控制期内共 $\gamma\eta\Delta t$ 人，后者因而共 $S^*-S_c-\gamma\eta\Delta t$ 人，其中比例 $\beta$ 已感染、$1-\beta$ 未感染。于是
+(ii) 由式\eqref{eq:model:full}，离开 $S$ 的人或是未被追踪的新感染者，或是被追踪的接触者。由平衡条件，前者在阈值控制期内共 $\gamma\eta\Delta t$ 人，故后者共 $S^*-S_c-\gamma\eta\Delta t$ 人，其中比例 $\beta$ 已感染、$1-\beta$ 未感染。于是
 \[
 I_{\rm cum}(t_2)-I_{\rm cum}(t_1)=\gamma\eta\Delta t+\beta(S^*-S_c-\gamma\eta\Delta t),
 \]
@@ -99,7 +99,7 @@ I_{\rm cum}(t_2)-I_{\rm cum}(t_1)=\gamma\eta\Delta t+\beta(S^*-S_c-\gamma\eta\De
 
 (iii) 由 $0<\beta<1$，式\eqref{eq:joint:cumulative}与\eqref{eq:joint:quarantine}中 $\Delta t$ 的系数分别为正和负。
 \end{proof}
-追踪隔离也把未感染的接触者移出社区，加快 $S$ 的下降。阈值控制期内离开 $S$ 的总人数 $S^*-S_c$ 对各控制相同，他们分别进入 $I$、$I_q$ 和 $S_q$。维持 $I=\eta$ 时，单位时间内进入 $I$ 的人数恒为 $\gamma\eta$，所以控制时长越短，进入 $I$ 的总人数越少，被追踪而进入 $I_q$ 或 $S_q$ 的越多。被追踪者中只有比例 $\beta$ 已感染，因此累计感染减少，被隔离的未感染者等量增加。这一关系以隔离易感者不返回社区为前提；若隔离易感者解除隔离返回社区，离开 $S$ 的总人数不再对各控制相同（第~\ref{sec:discussion:return}~节）。
+追踪隔离也把未感染的接触者移出社区，加快 $S$ 的下降。阈值控制期内离开 $S$ 的总人数 $S^*-S_c$ 对各控制相同，他们分别进入 $I$、$I_q$ 和 $S_q$。维持 $I=\eta$ 时，单位时间内进入 $I$ 的人数恒为 $\gamma\eta$，所以控制时长越短，进入 $I$ 的总人数越少，被追踪而进入 $I_q$ 或 $S_q$ 的越多。被追踪者中只有比例 $\beta$ 已感染，因此累计感染减少，被隔离的未感染者等量增加。上述等量替换以隔离易感者不返回社区为前提；解除隔离的影响见第~\ref{sec:discussion:return}~节。
 
 定理~\ref{thm:joint:comparison}只比较阈值控制期，而清零时间与总累计感染还包括启动前与退出后两段。下面的推论说明这两段对各控制相同，整个疫情的差别就是阈值控制期的差别。
 \begin{corollaryn}

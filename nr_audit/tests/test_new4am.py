@@ -46,7 +46,7 @@ def test_removed_content_absent_and_archive_intact(scope):
 
 def test_chapter7_structure():
     xt = text('paper/sections/07_xian.tex')
-    assert re.findall(r'\\subsection\{([^}]*)\}', xt) == ['数据与参数', '控制组合', '与实际干预的对照']
+    assert re.findall(r'\\subsection\{([^}]*)\}', xt) == ['数据与参数', '控制组合', '缓解与压制策略的对照']
     for lab in ('sec:xian:data', 'sec:xian:joint', 'sec:xian:threshold-scale', 'fig:xian:observed-fit',
                 'fig:xian:joint', 'fig:xian:strategy-process', 'tab:xian:joint-compare', 'tab:xian_summary'):
         assert xt.count(f'\\label{{{lab}}}') == 1, lab
@@ -54,9 +54,9 @@ def test_chapter7_structure():
     if (ROOT / 'paper/sections/09_conclusion.tex').exists():
         assert 'sec:xian:threshold-scale' in d and 'prop:scaling' in d
     else:
-        # NEW-4av（N50）：第 8、9 章合并，原 8.1 节第 3 段（退出下界，回指 7.3 节）删去，有效人口一句仍引 prop:scaling
+        # NEW-4av（N50）曾删去 7.3 节回指；2026-12-11 第 8 章重排为 7 段，第 3 段恢复对 7.3 节缓解/压制对照的总结
         # NEW-4ax（N52）：补充命题 prop:scaling 删去，有效人口一句不再引用它
-        assert 'sec:xian:threshold-scale' not in d
+        assert 'sec:xian:threshold-scale' in d
         assert ('prop:scaling' in d) == (not (RES / 'new4ax_scope.json').exists())
 
 
@@ -72,9 +72,8 @@ def test_new_macros_trace_to_results(scope, w3):
     d_sq = (laws['q_only']['dSq'] - laws['c_only']['dSq']) / 1e6
     assert diff['value'] == d_inf and abs(d_inf - d_sq) < 1e-6 and diff['display'] == '1.49'
     xt = text('paper/sections/07_xian.tex')
-    # NEW-4bb（N56）：第 7.3 节不再重复 77.3%
-    n_cut = 1 if BB else 2
-    assert xt.count('\\nrXianCutContactPct') == n_cut and xt.count('\\nrXianSingleDiffM') == 1
+    # 第 7.3 节精简后不再重复引用 \nrXianCutContactPct，仅第 7.2 节保留 1 处
+    assert xt.count('\\nrXianCutContactPct') == 1 and xt.count('\\nrXianSingleDiffM') == 1
 
 
 def test_new_readings_match_tables(w3):
@@ -82,15 +81,16 @@ def test_new_readings_match_tables(w3):
     laws = w3['laws']
     # NEW-4bb（N56）：仅减少接触的 6.55 百万人、峰值 5.06 倍与三个控制时长只留在表 3
     assert BB or rf"约 ${laws['c_only']['dSq'] / 1e6:.2f}\times10^6$ 名未感染者" in xt
-    assert rf"未感染者约 ${laws['q_only']['dSq'] / 1e6:.2f}\times10^6$ 人" in xt
+    # 第 7.3 节重写后不再正文重复 8.04 百万人，表 3 保留精确值 8.038
+    assert f"{laws['q_only']['dSq'] / 1e6:.3f}" in xt
     assert BB or rf"约为 $\eta$ 的 ${laws['q_only']['peak_ratio']:.2f}$ 倍" in xt
     assert abs(laws['q_only']['peak_ratio'] - laws['opt']['peak_ratio']) < 1e-9
     for name, law in (('仅隔离控制', 'q_only'), ('成本最优控制', 'opt'), ('仅减少接触', 'c_only')):
         assert BB or f"{name}约 ${laws[law]['dt']:.0f}$ d" in xt
-    # 阈值扫描两端（补充表 tab:sup:eta，数值不变）
-    assert '0.0001 & 0.8470 & 1710.66 & 2209.55 & 826.4066 & 2155649' in s6
-    assert '0.0100 & 0.8382 & 16.61 & 123.89 & 7.6781 & 2737382' in s6
-    assert r'$2.74\times10^6$ 人降到约 $2.16\times10^6$ 人，控制时长却由 $16.6$ d 增至 $1711$ d' in xt
+    # 阈值扫描两端（补充表 tab:sup:eta，数值不变，按正文表 3 统一有效数字）
+    assert '0.0001 & 0.8470 & 1710.66 & 2209.55 & 826.41 & 2.156' in s6
+    assert '0.0100 & 0.8382 & 16.61 & 123.89 & 7.68 & 2.737' in s6
+    assert r'$2.74\times10^6$ 人降至约 $2.16\times10^6$ 人，控制时长却由 $16.6$ d 增至 $1711$ d' in xt
     X = PR.XIAN
     Sc = X.gamma * X.N / (X.beta * X.c0 * (1 - X.q0))
     assert f'{X.beta * (X.S0 - Sc) / 1e6:.2f}' == '1.53' and r'\approx1.53\times10^6' in xt
@@ -104,9 +104,12 @@ def test_tdinn_intensity_claim(w3):
     X = PR.XIAN
     cut_tdinn = 1 - c_inf / X.c0
     assert f'{100 * cut_tdinn:.0f}' == '73' and f'{q_inf:.2f}' == '0.98'
+    t_end_td = w3['strategies']['TDINN']['t_end']
+    cut_tdinn_end = 1 - TD.c_tdinn(t_end_td) / X.c0
+    q_tdinn_end = TD.q_tdinn(t_end_td)
+    assert f'{100 * cut_tdinn_end:.1f}' == '72.2' and f'{q_tdinn_end:.3f}' == '0.974'
     xt = text('paper/sections/07_xian.tex')
-    assert (r'隔离比例趋向约 $0.98$、接触率的降幅趋向约 $73\%$' if BB
-            else r'隔离比例趋向约 $0.98$、接触率降低约 $73\%$') in xt
+    assert r'接触率较常规水平降低了约 $72.2\%$，隔离比例升至约 $0.974$' in xt
     q1 = w3['start']['q_max']                    # 结果文件沿用旧字段名，即仅隔离控制启动时的隔离比例 q_1
     assert f'{q1:.2f}' == '0.85' and q1 < q_inf
     pat = r'后段接触率相对 \$c_0\$ 的最大降幅约为 \$([0-9.]+)\\%\$' if BB else r'后段接触率最多降低约 \$([0-9.]+)\\%\$'

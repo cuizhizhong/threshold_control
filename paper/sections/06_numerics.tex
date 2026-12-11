@@ -6,14 +6,14 @@
 本节用基准参数展示第~\ref{sec:joint}、\ref{sec:joint:cost}~节的结果：先比较三种控制，再给出不同成本权重下的成本最优控制。西安参数下的相应结果见第~\ref{sec:xian:joint}~节。
 \subsection{参数与方法}
 \label{sec:num:methods}
-本节采用基准参数（图~\ref{fig:scenario1:single-sim}），这是一个小人口算例。计算采用模型\eqref{eq:model:full}，各指标的统计时段见第~\ref{sec:cost}~节；比较三种控制时，成本权重取默认值。
+本节采用图~\ref{fig:scenario1:single-sim}的小人口基准参数。计算采用模型\eqref{eq:model:full}，各指标的统计时段见第~\ref{sec:cost}~节；比较三种控制时，成本权重取默认值。
 
 阈值控制期的时长、新增隔离易感者人数与成本由第~\ref{sec:s1}--\ref{sec:joint}~节与附录~\ref{app:cost}~的闭式解或对 $S$ 的一维数值求积（式\eqref{eq:joint:duration}、\eqref{eq:joint:cost}）算得，清零时间与总累计感染再计入启动前与退出后两段（推论~\ref{cor:joint:whole-epidemic}）。成本最优控制按定理~\ref{thm:joint:cost-minimum}逐状态确定：对每个 $S$，比较允许区间端点与式\eqref{eq:joint:stationary}区间内实根的函数值。时间轨迹则将预先算出的控制代入模型\eqref{eq:model:full}，用八阶 Runge--Kutta 方法数值积分得到。
 
 \FloatBarrier
 \subsection{三种控制的比较}
 \label{sec:joint:compare-numerics}
-成本最低的控制不是最快的控制。表~\ref{tab:joint:compare}中 $\Delta t$、$t_{\rm end}$、$I_{\rm cum}(t_{\rm end})$ 与 $\Delta S_q$ 的排序与定理~\ref{thm:joint:comparison}及推论~\ref{cor:joint:whole-epidemic}一致。与最快的仅隔离控制相比，仅减少接触的控制时长约增至 $6.1$ 倍，总累计感染多约 $343$ 人，新增隔离的易感者少同样多；成本最优控制则使 $J$ 降低约 $4.7\%$，控制时长与总累计感染分别增加约 $31.4\%$ 与 $7.3\%$。
+基准参数下，成本最低的控制并非最快（表~\ref{tab:joint:compare}）。各控制的 $\Delta t$、$t_{\rm end}$、$I_{\rm cum}(t_{\rm end})$ 与 $\Delta S_q$ 排序与定理~\ref{thm:joint:comparison}及推论~\ref{cor:joint:whole-epidemic}一致：与仅隔离控制相比，仅减少接触的控制时长增至约 $6.1$ 倍，总累计感染多约 $343$ 人，新增隔离易感者少同样多；成本最优控制则使 $J$ 降低约 $4.7\%$，代价是控制时长与总累计感染分别增加约 $31.4\%$ 与 $7.3\%$。在基准参数和默认权重下，若优先缩短控制期或减少累计感染，采用仅隔离控制仅需付出有限的额外成本。
 
 \begingroup
 \begin{table}[!htbp]
@@ -23,9 +23,9 @@
 \begin{threeparttable}
 \caption{基准参数下三种控制的比较（$w_c=1,w_q=2$）}
 \label{tab:joint:compare}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=2.2]S[table-format=2.2]S[table-format=3.1]S[table-format=3.1]S[table-format=2.2]@{}}
 \toprule
-控制 & $\Delta t$（d） & $t_{\rm end}$（d） & $I_{\rm cum}(t_{\rm end})$ & $\Delta S_q$ & $J$（d）\\
+控制 & {$\Delta t$（d）} & {$t_{\rm end}$（d）} & {$I_{\rm cum}(t_{\rm end})$} & {$\Delta S_q$} & {$J$（d）}\\
 \midrule
 仅减少接触 & 36.26 & 64.13 & 628.6 & 40.9 & 11.94\\
 仅隔离控制 & 5.90 & 33.77 & 285.7 & 383.9 & 2.22\\
@@ -33,15 +33,15 @@
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item 注：$\Delta S_q=S_q(t_2)-S_q(t_1)$；$I_{\rm cum}(t_{\rm end})$ 与 $\Delta S_q$ 以人计。三种控制采用同一完整初值（图~\ref{fig:scenario1:single-sim}）。$S^*/S_c\approx 4.044$，$S_{\rm sw}/S_c$（式\eqref{eq:joint:ssw}）$\approx 2.265$。
+\item 注：$\eta=0.05N$，$\Delta S_q=S_q(t_2)-S_q(t_1)$；三种控制采用同一完整初值（图~\ref{fig:scenario1:single-sim}）；$S^*/S_c\approx 4.044$，$S_{\rm sw}/S_c\approx 2.265$。
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 \endgroup
 
-默认权重满足 $r=2<r_*$，启动时的易感者人数 $S^*$ 大于 $S_{\rm sw}$（比值见表~\ref{tab:joint:compare}注），由定理~\ref{thm:joint:cost-structure}，成本最优控制先仅隔离、后两者并用。前段较短，约 $1.61$ d，却完成了阈值控制期 $S$ 下降的一半以上：该段 $c=c_0$，$S$ 越大，下降越快，所以控制期的大部分时间落在两者并用的后段。
+默认权重满足 $r=2<r_*$，启动时的易感者人数 $S^*$ 大于 $S_{\rm sw}$（比值见表~\ref{tab:joint:compare}注），由定理~\ref{thm:joint:cost-structure}，成本最优控制先仅隔离、后两者并用。仅隔离前段约 $1.61$ d，却占了阈值控制期 $S$ 总降幅的一半以上：该段 $c=c_0$，$S$ 越大，下降越快，因此两者并用的后段占了控制期的大部分时间。
 
-成本最优控制与仅隔离控制在 $S\ge S_{\rm sw}$ 上相同，$J$ 与 $\Delta t$ 的差别全部来自 $S<S_{\rm sw}$ 一段。在这一段，成本最优控制略减接触：$S$ 下降变慢，控制期延长，但同一 $S$ 下维持阈值所需的隔离比例降低，使 $S$ 每减少一人所付的成本下降，$J$ 因而更低（第~\ref{sec:joint:cost-structure}~节）。接触率相对 $c_0$ 的最大降幅约为 $19.8\%$（图~\ref{fig:joint:compare}(a)(b)）。
+成本最优控制与仅隔离控制在 $S\ge S_{\rm sw}$ 上相同，$J$ 与 $\Delta t$ 的差别全部来自 $S<S_{\rm sw}$ 一段。在这一段，成本最优控制略减接触：$S$ 下降变慢，控制期延长，但同一 $S$ 下维持阈值所需的隔离比例降低，使 $S$ 每减少一人所付的成本下降，从而降低 $J$（第~\ref{sec:joint:cost-structure}~节）。接触率相对 $c_0$ 的最大降幅约为 $19.8\%$（图~\ref{fig:joint:compare}(a)(b)）。
 
 \begin{figure}[!htbp]
 \centering
@@ -50,20 +50,22 @@
 \label{fig:joint:compare}
 \end{figure}
 
-三种控制都把 $I$ 维持在 $\eta$，退出后 $I$ 不再上升，差别在于维持多久，即 $S$ 以多快的速度降到 $S_c$（图~\ref{fig:joint:compare}(c)(d)）。阈值约束的是 $I$，被追踪的感染者进入 $I_q$；补充引理~\ref*{lem:sup:infected-bound}给出各控制共用的 $I+I_q$ 上界，依据医疗资源承载能力选取阈值时可计入这一上界。本节固定同一阈值比较三种控制。
+三种控制都把 $I$ 维持在 $\eta$，退出后 $I$ 不再上升，差别在于维持多久，即 $S$ 以多快的速度降到 $S_c$（图~\ref{fig:joint:compare}(c)(d)）。由于阈值约束的是社区非隔离感染者 $I$，在依据医疗资源承载能力选取阈值时，可结合补充引理~\ref*{lem:sup:infected-bound}给出的 $I+I_q$ 公共上界加以考虑。
 
 \FloatBarrier
 \subsection{成本权重}
 \label{sec:joint:weights-numerics}
 两种权重只通过其比值 $r=w_q/w_c$ 影响最优控制，因此固定 $w_c=1$。下面考察 $r\in[1,20]$，即加强隔离的相对代价不低于减少接触的情形（图~\ref{fig:joint:phase}）。图中颜色与等高线表示减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$，即接触率相对 $c_0$ 的降低比例。在 $S>S_c$ 时，$u_c^*(S)=0$ 对应仅隔离控制，$u_c^*(S)>0$ 对应两种措施并用；由命题~\ref{prop:joint:global-structure}，成本最优控制从不单独减少接触，所以 $u_c^*(S)$ 始终严格小于仅减少接触时的降幅。固定 $S$ 时，$u_c^*(S)$ 随 $r$ 不减；到达退出状态 $S_c$ 时，各权重下的接触率均恢复到 $c_0$（$u_c^*(S)$ 趋于 $0$）。
 
-隔离的相对权重不大时，“先仅隔离、后两者并用”的结构不变；权重增大后，先在两者并用段内出现一次跳变，然后切换提前，最后仅隔离段消失。$r\le r_*$（约 $\nrCostRcontBase$）时，由定理~\ref{thm:joint:cost-structure}，切换发生在 $S_{\rm sw}$ 处且控制连续。记 $\hat r$ 为使仅隔离控制在 $S>S_{\rm sw}$ 上保持全局最优的最大权重比（补充命题~\ref*{prop:sup:rhat}，此处约 $\nrCostRhatBase$）。$r_*<r<\hat r$ 时，控制在 $S_{\rm sw}$ 处连续转为两者并用，随后在两者并用段内跳变一次；$r=\hat r$ 时，跳变恰好发生在 $S_{\rm sw}$ 处。$r>\hat r$ 且仍有仅隔离段时，切换提前：在切换状态与 $S_{\rm sw}$ 之间，仅隔离控制仍是局部最优，但允许区间内部另一个局部最小点上的 $f(S,c)$ 更低，接触率因而在切换处由 $c_0$ 跳到该点，此后连续变化直至退出。$r$ 越大，切换越早，超过约 $\nrWtBaseBToCApx$ 后仅隔离段消失，整个阈值控制期都两者并用。$\hat r$ 与两个内部取值之间跳变位置的闭式表达式及转折区放大图见补充材料第~\ref{sec:sup:weight-structure}~节。
+隔离的相对权重不大时，“先仅隔离、后两者并用”的结构不变；权重增大后，先在两者并用段内出现一次跳变，然后切换提前，最后仅隔离段消失。$r\le r_*$（约 $\nrCostRcontBase$）时，由定理~\ref{thm:joint:cost-structure}，切换发生在 $S_{\rm sw}$ 处且控制连续。记 $\hat r$ 为使仅隔离控制在 $S>S_{\rm sw}$ 上保持全局最优的最大权重比（补充命题~\ref*{prop:sup:rhat}，此处约 $\nrCostRhatBase$）。$r_*<r<\hat r$ 时，控制在 $S_{\rm sw}$ 处连续转为两者并用，随后在两者并用段内跳变一次；$r=\hat r$ 时，跳变恰好发生在 $S_{\rm sw}$ 处（补充命题~\ref*{prop:sup:jump}）。$r>\hat r$ 且仍有仅隔离段时，切换提前发生，在 $S$ 降至 $S_{\rm sw}$ 之前便由仅隔离跳入两者并用；$r$ 越大，切换越早，超过约 $\nrWtBaseBToCApx$ 后仅隔离段消失，整个阈值控制期都两者并用。
 
-图~\ref{fig:joint:phase}(b)(c) 给出几个权重的控制。在同一 $S$ 上比较，权重增大时接触率与隔离比例都不增，在共同的仅隔离段上则相同（命题~\ref{prop:joint:weight-monotone}(i)）。由命题~\ref{prop:joint:weight-monotone}(ii)，隔离比例在每个权重下都随时间不增；接触率随时间的变化则依赖权重：$r=1,2$ 时在 $S_{\rm sw}$ 以下先降后回升；$r=3.17$ 时也先降后回升，但在 $S_{\rm sw}$ 稍下方先向下跳变一次；$r=5$ 时跳入两者并用后一直回升，$r=15$ 时从启动起一直回升。权重增大使社区易感者下降放慢（式\eqref{eq:joint:Sdot}），控制时长因而明显延长：上述五个权重下，$\Delta t$ 由 $r=1$ 时的约 $6.78$ d 增至 $r=15$ 时的约 $24.97$ d，清零时间同步后移（推论~\ref{cor:joint:whole-epidemic}(i)）。这五个权重的时间轨迹与 $(S,I)$ 数值相图见补充材料第~\ref{sec:sup:weight-jumps}~节（补充图~\ref*{fig:sup:weight-trajectories}）。
+由仅隔离控制跳入两者并用时，在切换状态，仅隔离控制与一个接触率、隔离比例均较低的组合具有相同的单位易感者减少成本，而介于两者之间的接触率单位成本更高。随着 $S$ 继续下降，两种措施并用的组合成本更低，接触率于是从 $c_0$ 跳降至该组合，此后连续变化直至退出。无论哪一种跳变，跳变时接触限制加强，维持同一感染阈值所需的隔离比例随之降低，每日新进入追踪隔离的人数减少；非隔离感染者人数仍保持在阈值，社区易感者则下降得较慢。$\hat r$ 与两个内部取值之间跳变位置的闭式表达式见补充材料第~\ref{sec:sup:weight-structure}~节。
+
+图~\ref{fig:joint:phase}(b)(c) 展示五个代表权重下的控制。在同一 $S$ 上比较，权重增大时接触率与隔离比例均不增，在共同的仅隔离段上则重合（命题~\ref{prop:joint:weight-monotone}(i)）。沿时间方向，隔离比例在各权重下均单调放松（命题~\ref{prop:joint:weight-monotone}(ii)），接触率的变化则因权重而异。低权重下，接触率在 $S_{\rm sw}$ 以下先降后升；高权重下则跳入两者并用或自启动起即单调回升；转折区内的 $r=3.17$ 在 $S_{\rm sw}$ 处连续引入减少接触后，于下降过程中向下跳变一次，随后继续下降一段才回升。权重增大使社区易感者下降放慢（式\eqref{eq:joint:Sdot}），控制时长随之延长：上述五个权重下，$\Delta t$ 由 $r=1$ 时的约 $6.78$ d 增至 $r=15$ 时的约 $24.97$ d，清零时间同步后移（推论~\ref{cor:joint:whole-epidemic}(i)）。这五个权重的时间轨迹与 $(S,I)$ 数值相图见补充材料第~\ref{sec:sup:weight-jumps}~节（补充图~\ref*{fig:sup:weight-trajectories}）。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4bq/Main6.pdf}
-\caption{基准参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 纵轴 $r$ 为对数刻度，颜色与红色点划等高线表示减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$，黑色数字标注等高线的 $u_c^*(S)$ 值：$S>S_c$ 时，$u_c^*(S)=0$ 为仅隔离控制，等高线只画在两者并用的区域。黑色实线为在 $S_{\rm sw}$ 处的连续切换，红色实线为由仅隔离控制跳入两者并用，紫色实线为两个内部取值之间的跳变（很短，放大见补充图~\ref*{fig:sup:phase-detail}）；菱形为 $(S_{\rm sw}/S_c,\hat r)$，三角为仅隔离段在 $S^*$ 处消失的权重。(b) 接触率 $c_c^*(S)$；(c) 隔离比例 $q_c^*(S)$，均取 $r=1,2,3.17,5,15$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，点划线为 $c_0$ 与 $q_0$。随时间推进，$S$ 从右向左减小。}
+\includegraphics[width=\textwidth]{figures/new4bs/Main6.pdf}
+\caption{基准参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 纵轴 $r$ 为对数刻度，颜色与红色点划等高线表示减少接触的归一化强度 $u_c^*(S)=1-c_c^*(S)/c_0$，黑色数字标注等高线的 $u_c^*(S)$ 值：$S>S_c$ 时，$u_c^*(S)=0$ 为仅隔离控制，等高线只画在两者并用的区域。黑色实线为在 $S_{\rm sw}$ 处的连续切换，红色实线为由仅隔离控制跳入两者并用，紫色实线为两个内部取值之间的跳变；菱形为 $(S_{\rm sw}/S_c,\hat r)$，三角为仅隔离段在 $S^*$ 处消失的权重。白色虚线框标出放大位置，右下角插图放大 $(S_{\rm sw}/S_c,\hat r)$ 附近区域，空心圆为 $r=r_*$ 处内部跳变的起点（$S/S_c=b+\sqrt{b^2-8b+8}$），灰色竖直虚线标出 $S_{\rm sw}/S_c$。(b) 接触率 $c_c^*(S)$；(c) 隔离比例 $q_c^*(S)$，均取 $r=1,2,3.17,5,15$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，点划线为 $c_0$ 与 $q_0$。随时间推进，$S$ 从右向左减小。}
 \label{fig:joint:phase}
 \end{figure}
 

@@ -39,7 +39,9 @@ def test_removed_content_absent(scope):
     for lab in scope['removed_labels']:
         assert '{' + lab + '}' not in current, lab
     for term in scope['removed_terms']:
-        assert term not in current, term
+        # “医疗资源承载能力约束”指医疗容量约束，并非已删去的追踪/隔离能力约束
+        haystack = current.replace('医疗资源承载能力约束', '') if term == '能力约束' else current
+        assert term not in haystack, term
     for name, rec in scope['removed_figures'].items():
         assert hashlib.sha256((ROOT / rec['pdf']).read_bytes()).hexdigest() == rec['pdf_sha256']
         assert rec['pdf'].removeprefix('paper/') not in current
@@ -97,8 +99,9 @@ def test_fig8_readings_and_structure(fig8):
     q1 = 1 - (1 - X.q0) / c['z_star']                                        # 仅隔离控制的启动值 q_1
     assert abs(by[1.0]['start_q'] - q1) < 1e-12 and by[10.0]['start_q'] < q1
     xt = text('paper/sections/07_xian.tex')
-    for name in ('nrXianWtFourSwitch', 'nrXianWtFourCutPct', 'nrXianWtTenCutPct', 'nrXianWtTenStartQ'):
-        assert xt.count('\\' + name) == 1, name
+    # 第 7.2 节图 7 精简后正文保留 56% 跳变降幅并加入 r=3 横向对照，其余次要读数宏仍在宏表核对
+    assert xt.count('\\nrXianWtFourCutPct') == 1
+    assert '在相同的权重比 $r=3$ 下，基准算例仍在 $S_{\\rm sw}$ 处连续切换，西安参数下则已在 $S$ 降至本算例的 $S_{\\rm sw}$ 之前跳入两者并用' in xt
 
 
 def test_convergence_macros_exclude_capacity_points(scope):
@@ -116,15 +119,8 @@ def test_convergence_macros_exclude_capacity_points(scope):
 
 
 def test_tdinn_intensity_moved_to_section_73():
-    """TDINN 的强度与阈值策略所需强度的比较由第 7.2 节移到第 7.3 节第 2 段。"""
+    """TDINN 的强度与阈值策略所需强度的比较由第 7.2 节移到第 7.3 节。"""
     xt = text('paper/sections/07_xian.tex')
-    s72, s73 = xt.split('\\subsection{控制组合}')[1].split('\\subsection{与实际干预的对照}')
-    # NEW-4bb（N56）：“接触率降低约 73%”改为“接触率的降幅趋向约 73%”
-    bb = (ROOT / 'paper/revision_notes/NEW_4bb_ch7.md').exists()
-    tdinn = '隔离比例趋向约 $0.98$、接触率的降幅趋向约 $73\\%$' if bb else '隔离比例趋向约 $0.98$、接触率降低约 $73\\%$'
-    assert '0.98' not in s72 and tdinn in s73
-    # NEW-4ax（N52）：该句改为“不只在强度，更在要维持多久、涉及多少人”，并补每日追踪人数之比
-    if (SRC.HERE / 'results/new4ax_scope.json').exists():
-        assert '两类策略的差别因而不只在强度，更在要维持多久、涉及多少人' in s73
-    else:
-        assert '两类策略的差别不在强度，而在要维持多久' in s73
+    s72, s73 = xt.split('\\subsection{控制组合}')[1].split('\\subsection{缓解与压制策略的对照}')
+    assert '0.98' not in s72 and '接触率较常规水平降低了约 $72.2\\%$，隔离比例升至约 $0.974$' in s73
+    assert '两类策略的核心区别在于单日接触削减强度与每日追踪规模、维持时长之间的取舍' in s73
