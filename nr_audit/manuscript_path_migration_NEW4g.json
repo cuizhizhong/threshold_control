@@ -48,7 +48,7 @@
       "new4g_baseline_sha256": "104ecd6d90f9202f84c5be060062b19a867e757a90b15d14cf30e352698d5eb0",
       "current_path": "paper/supplement_sections/S6_xian.tex",
       "current_sha256": "6ef1a648e304e298c4b514be7265ea4d9d9d1fb5212558ad21da8493a51e5cfa",
-      "current_content_sha256": "a97a219b664514368afc7bfb8290dcc0276106a82fb8960bd7f25fbb4e6cdde2"
+      "current_content_sha256": "27efc94ccbeec64f02b03717d18e54a0ae0577d18488edc59846b3900aac5d3a"
     },
     "contact_S5": {
       "historical_path": "paper/supplement_sections/S5_contact.tex",
@@ -72,7 +72,7 @@
       "new4g_baseline_sha256": "011979ea924660315492a0d2aaf120579f8cbc7f3821147f53b4158762a1c3a3",
       "current_path": "paper/sections/07_xian.tex",
       "current_sha256": "4952f88ad903d47e8adb831b47d1d1db6357765e06ea1ab6050eea24918f1210",
-      "current_content_sha256": "9953d6afeb2799a092a4245489cac14f2a089d93c259e824be0e270e76076b34"
+      "current_content_sha256": "1941c56f0afc63ebb74cc920d5da348caf4d92a5a7625f73a21d194c8d80281a"
     }
   },
   "file_fragments": [
@@ -122,7 +122,7 @@
             "sec:sup:medical-link"
           ],
           "current_sha256": "2d61ee3eead7a8f1b0db4352376fe64781f43a007d6a9ba0ea91c344e4a15b36",
-          "current_content_sha256": "cf15c14363db5b813fbf02aaa86105849af072802ad8a046823c498bc7d53c7a"
+          "current_content_sha256": "d370f73759497d53ed6776a39306e9d5bfde5048749d3c16a84a2e353b3fce15"
         },
         {
           "path": "paper/supplement_sections/S6_xian.tex",
@@ -139,7 +139,7 @@
             "sec:sup:threshold-scale"
           ],
           "current_sha256": "6ef1a648e304e298c4b514be7265ea4d9d9d1fb5212558ad21da8493a51e5cfa",
-          "current_content_sha256": "a97a219b664514368afc7bfb8290dcc0276106a82fb8960bd7f25fbb4e6cdde2"
+          "current_content_sha256": "27efc94ccbeec64f02b03717d18e54a0ae0577d18488edc59846b3900aac5d3a"
         }
       ]
     },
@@ -176,7 +176,7 @@
             "fig:sup:phase-detail"
           ],
           "current_sha256": "5b7db9952e30df4c07d9993f321269b85034dba83d810ff376b81c9e4d90b541",
-          "current_content_sha256": "72d759669462519d0468f24f96b23a0d6fffdd55729f5306f16a3fb10500bb6f"
+          "current_content_sha256": "94b2bbbc40c5e0d072a60dc6455069b4bff7b70c3d3e07c58ad02bb03be1fa60"
         },
         {
           "path": "paper/supplement_sections/S8_numerics.tex",

@@ -32,7 +32,7 @@ def test_routine_readings_match_table4(rec):
         st = bv['strategies']
         peak_over_eta = st['routine']['peak_I'] / bv['eta']
         assert f"常规控制 & {round(st['routine']['peak_I'])} & {round(st['routine']['total'])} &" in xt
-        assert (rf"常规峰值约为设计阈值 $\eta$ 的 ${peak_over_eta:.0f}$ 倍" if BW
+        assert (rf"常规峰值约为阈值 $\eta$ 的 ${peak_over_eta:.0f}$ 倍" if BW
                 else rf"常规控制峰值约为设计阈值 $\eta$ 的 ${peak_over_eta:.0f}$ 倍") in xt
         assert '使累计感染减半' in xt
         assert 0.45 < st['opt']['total'] / st['routine']['total'] < 0.55
@@ -72,7 +72,7 @@ def test_supplement_order_and_removed_figure(rec):
     # NEW-4ax（N52）：“人口缩放”一节（prop:scaling、sec:sup:xian:settings）删去
     cut = (ROOT / 'nr_audit/results/new4ax_scope.json').exists()
     if BV:
-        subs = ['设计阈值的取值', '多地区参数汇总、拟合检验与西安控制细节']
+        subs = ['阈值的取值', '多地区参数汇总、拟合检验与西安控制细节']
         labs = ('sec:sup:threshold-scale', 'sec:sup:multi-region',
                 'tab:sup:five-regions', 'tab:xian:joint-compare',
                 'fig:sup:five-regions-fit', 'fig:xian:joint')

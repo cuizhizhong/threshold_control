@@ -55,21 +55,21 @@ def test_four_substantive_fixes():
     assert '均随 $b=(1-\\beta)(1-q_0)$ 严格递增' in xt
     assert '均随 $b=(1-\\beta)(1-q_0)$ 递减' not in xt
 
-    # 2. 拆清 1/delta_q 抬高设计阈值上界与 q0 通过常规控制再生数和切换条件影响干预过程
-    assert '缩短隔离感染者的平均停留时间可以提高设计阈值上界，常规隔离比例则通过改变常规控制再生数和最优控制的切换条件影响干预过程' in xt
+    # 2. 拆清 1/delta_q 抬高最大阈值比例与 q0 通过常规控制再生数和切换条件影响干预过程
+    assert '缩短隔离感染者的平均停留时间可以提高阈值比例 $\\theta_{\\max}$，常规隔离比例则通过改变常规控制再生数和最优控制的切换条件影响干预过程' in xt
     assert '提高常规追踪隔离比例并缩短隔离感染者的平均停留时间，既有助于抬高允许阈值' not in xt
 
     # 3. 表 2 表注改引式 (2.11) 被积函数在 [0, t_end] 积分，不再误引状态积分式 (5.1)
     assert r'$J$ 按式\eqref{eq:cost:J}的被积函数在同一权重下自 $t=0$ 积分至清零' in xt
     assert r'$J$ 按式\eqref{eq:joint:cost}' not in xt
 
-    # 4. 补充表 S1 补全内部拐点充要条件 1 < 2b < S^*/S_c，且五地均满足 2b < S^*/S_c
+    # 4. 校验五地数据仍满足 2b < S^*/S_c，且补充表 S1 已移除 2b 拐点注记与总病例相对误差行
     five = json.loads((RES / 'new4bv/five_regions_summary.json').read_text(encoding='utf-8'))
     for r in five['regions']:
         st = r['structure']
         assert st['two_b'] < st['z_star']
         assert st['has_inflection'] == (1.0 < st['two_b'] < st['z_star'])
-    assert '五地均满足 $2b<S^*/S_c$，故内部拐点充要条件 $1<2b<S^*/S_c$' in s6
+    assert '总病例相对误差 &' not in s6 and '$2b$' not in s6 and '内部拐点充要条件' not in s6
 
 
 def test_streamlining_and_preserved_archives():

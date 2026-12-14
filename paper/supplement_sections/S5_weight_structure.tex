@@ -118,6 +118,15 @@ r+\frac{2\sqrt r}{\zeta}=1+r+mb=1+r+\frac{2b(\sqrt r-1)}{\zeta}.
 
 最后，在 (i)(ii) 的跳变状态，随 $S$ 减小，$\zeta$ 连续而最小点 $p$ 向下跳变，故 $c/c_0=p/\zeta$ 与 $q=1-\frac{1-q_0}{p}$ 同时下降。再由正文定理~\ref*{thm:joint:cost-minimum}与定理~\ref*{thm:joint:representation}(i)，成本最优控制几乎处处唯一。
 \end{proof}
+
+\begin{figure}[!b]
+\centering
+\captionsetup{font=small}
+\includegraphics[width=0.90\textwidth]{figures/new4br/S6_weight_trajectories.pdf}
+\caption{基准参数下五个成本权重（$w_c=1$，$r=1,2,3.17,5,15$）的时间轨迹与 $(S,I)$ 相图。(a) 接触率 $c(t)$；(b) 隔离比例 $q(t)$；(c) 社区易感者人数 $S(t)$；(d) 非隔离感染者人数 $I(t)$；(e) $(S,I)$ 相图，五条轨道重合，以不同颜色短段交替绘出，插图给出常规轨迹全貌。(a)--(d) 启动前及 (a)(b) 退出后的常规控制段用黑色实线表示；(a)(b) 中彩色圆点标出各权重的退出时刻 $t_2$，彩色竖点线连接跳变两侧。(c)--(e) 各轨迹画至自身的清零时间，$t$ 以天计。}
+\label{fig:sup:weight-trajectories}
+\end{figure}
+
 在跳变处，减少接触突然加强，追踪隔离同时放松，控制由偏重隔离转向偏重减少接触。位于允许区间内部的最优接触率 $c$ 是五次多项式 $\Phi(S,\cdot)$（正文式\eqref{eq:joint:stationary}）的根，而两个内部取值之间的跳变状态却有闭式表达式\eqref{eq:sup:jump-state}。
 
 对一次疫情，阈值控制期只经过 $S\in[S_c,S^*]$。$r_*<r<\hat r$ 时，控制期内部有跳变当且仅当 $S^*>S_{\rm jump}$；$r\ge\hat r$ 时，当且仅当 $S^*>\hat S$，这也是存在仅隔离段的条件。
@@ -125,10 +134,5 @@ r+\frac{2\sqrt r}{\zeta}=1+r+mb=1+r+\frac{2b(\sqrt r-1)}{\zeta}.
 在正文图~\ref*{fig:joint:phase}(a) 与图~\ref{fig:xian:joint}(a) 的转折区插图中，由命题~\ref{prop:sup:jump}(i)，两个内部取值之间的跳变分支（紫线）位于曲线 $S/S_c=\zeta_{\rm j}(r)$ 上，在 $(S_{\rm sw}/S_c,\hat r)$ 处与连续切换边界（黑线）及仅隔离控制的跳变分支（红线）相接。
 
 图~\ref{fig:sup:weight-trajectories}给出基准参数下正文图~\ref*{fig:joint:phase}(b)(c) 中五个权重（$r=1,2,3.17,5,15$）的时间轨迹与 $(S,I)$ 相图。提高隔离的相对权重使控制转向减少接触，由正文式\eqref{eq:joint:Sdot}，社区易感者下降变慢，控制时长由 $r=1$ 时的约 $6.78$ d 增至 $r=15$ 时的约 $24.97$ d，清零时间由约 $34.65$ d 同步后移至约 $52.84$ d（图~\ref{fig:sup:weight-trajectories}(a)--(d)，与正文推论~\ref*{cor:joint:whole-epidemic}(i) 一致）。共同的仅隔离前段（$r=1,2,3.17$）完成了阈值控制期 $S$ 下降的一半以上，但持续时间仅约 $1.61$ d；$r=5$ 因提前跳变，前段缩短至约 $1.25$ d。图~\ref{fig:sup:weight-trajectories}(b) 中高权重下的隔离比例在后期可高于低权重，这是因为正文命题~\ref*{prop:joint:weight-monotone}(i) 比较的是同一状态 $S$，而高权重下 $S(t)$ 下降较慢，同一时刻的社区易感者仍较多。在 $r=3.17$ 与 $r=5$ 的控制期内部跳变处，接触率与隔离比例虽同时下降（命题~\ref{prop:sup:jump}），但跳变两侧的乘积 $c(1-q)$ 相等，平衡条件（正文式\eqref{eq:model:balance}）不被破坏；故 $I(t)$ 始终维持在 $\eta$，仅 $S(t)$ 的下降变慢并在跳变时刻出现折点（图~\ref{fig:sup:weight-trajectories}(c)(d)）。图~\ref{fig:sup:weight-trajectories}(e) 为对应正文图~\ref*{fig:model_schematic}(b) 的数值相图：五条轨道在 $(S,I)$ 平面上完全重合，在 $S=S_c$ 处沿同一条常规轨迹退出清零，插图则对比了常规峰值（约 $300.4$ 人）与阈值水平。可见，权重不影响 $(S,I)$ 轨道的形状，只改变社区易感者沿阈值段下降的快慢。
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/new4br/S6_weight_trajectories.pdf}
-\caption{基准参数下五个成本权重（$w_c=1$，$r=1,2,3.17,5,15$）的时间轨迹与 $(S,I)$ 相图。(a) 接触率 $c(t)$；(b) 隔离比例 $q(t)$；(c) 社区易感者人数 $S(t)$；(d) 非隔离感染者人数 $I(t)$；(e) $(S,I)$ 相图，五条轨道重合，以不同颜色短段交替绘出，插图给出常规轨迹全貌。(a)--(d) 启动前及 (a)(b) 退出后的常规控制段用黑色实线表示；(a)(b) 中彩色圆点标出各权重的退出时刻 $t_2$，彩色竖点线连接跳变两侧。(c)--(e) 各轨迹画至自身的清零时间，$t$ 以天计。}
-\label{fig:sup:weight-trajectories}
-\end{figure}
+
 \FloatBarrier
