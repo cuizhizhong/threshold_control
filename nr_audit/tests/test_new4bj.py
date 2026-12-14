@@ -14,7 +14,7 @@ USES = {
     'Fig1_combined': 'paper/sections/02_model.tex', 'Fig2': 'paper/sections/03_single_control.tex',
     'threshold_tradeoff': 'paper/sections/03_single_control.tex',
     'joint_compare_baseline': 'paper/sections/06_numerics.tex', 'Main6': 'paper/sections/06_numerics.tex',
-    'xian_observed_fit': 'paper/sections/07_xian.tex', 'Main8': 'paper/sections/07_xian.tex',
+    'xian_observed_fit': 'paper/supplement_sections/S6_xian.tex', 'Main8': 'paper/supplement_sections/S6_xian.tex',
     'xian_strategy_process': 'paper/sections/07_xian.tex',
     'S1': 'paper/supplement_sections/S2_single_control.tex', 'S2': 'paper/supplement_sections/S2_single_control.tex',
     'S3': 'paper/supplement_sections/S2_single_control.tex', 'S4': 'paper/supplement_sections/S2_single_control.tex',
@@ -52,13 +52,17 @@ def test_output_fonts_sizes_and_use(rec, name):
     if name in NB.RETIRED_SINGLE_CONTROL_FIGURES:
         NB.assert_single_control_figure_retired(name, text)
         return
+    if name == 'Fig2' and NB.fig2_superseded_by_new4bw(text):                       # NEW-4bw
+        return
     if name == 'joint_compare_baseline' and NB.fig4_superseded_by_new4bl(text):     # NEW-4bl（N66）
         return
     if name == 'Main6' and NB.fig5_superseded_by_new4bn(text):                      # NEW-4bn
         return
     if name == 'Main8' and NB.fig7_superseded_by_new4bn(text):                      # NEW-4bn
         return
-    if name == 'xian_observed_fit' and NB.fig6_superseded_by_new4bo(text):          # NEW-4bo
+    if name == 'xian_observed_fit' and NB.NEW4BO6.exists():
+        assert NB.fig6_superseded_by_new4bo(text)
+        assert f'{{figures/new4bj/{name}.pdf}}' not in text
         return
     if NB.fig_superseded_by_new4bp(name, text):                                     # NEW-4bp
         return
@@ -84,3 +88,9 @@ def test_legacy_figures_kept_and_superseded():
     xt = (ROOT / 'paper/sections/07_xian.tex').read_text(encoding='utf-8')
     assert 'Routine control' not in json.dumps(json.loads(RES.read_text(encoding='utf-8')))
     assert NB.superseded('figures/new4w/xian_strategy_process.pdf', xt)
+    if NB.NEW4BV.exists():
+        fit = (ROOT / USES['xian_observed_fit']).read_text(encoding='utf-8')
+        for batch in ('new4p', 'new4bj', 'new4bo'):
+            old = f'paper/figures/{batch}/xian_observed_fit.pdf'
+            assert NB.superseded(old, fit)
+            assert not NB.superseded(old, xt)

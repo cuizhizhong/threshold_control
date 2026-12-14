@@ -8,6 +8,7 @@ from conftest import SRC
 
 ROOT = SRC.ROOT
 RES = SRC.HERE / 'results'
+BW = (RES / 'new4bw_fig2.json').exists()
 
 
 def text(rel):
@@ -42,17 +43,11 @@ def test_capacity_front_segment_moved_to_main_text():
 
 def test_chapter6_structure_and_pointers():
     num = text('paper/sections/06_numerics.tex')
-    expected = ['参数与方法', '四种控制的比较', '能力约束', '成本权重']
-    if new4ap():
-        expected.remove('能力约束')                    # NEW-4ap（N44）：6.3 节删去
-    if (RES / 'new4at_scope.json').exists():
-        expected[1] = '三种控制的比较'                  # NEW-4at（N48）：删去显式族
-    assert re.findall(r'\\subsection\{([^}]*)\}', num) == expected
-    # 6.3 节第 2 段：首次引入 \hat r 处引补充命题 S3.2，其余汇总见段末的补充材料第 S3 节
-    assert num.count(r'\ref{sec:sup:weight-structure}') == 1
+    assert re.findall(r'\\subsection\{([^}]*)\}', num) == ['三种控制的比较', '成本权重']
+    assert num.count(r'\ref*{sec:sup:weight-structure}' if BW else r'\ref{sec:sup:weight-structure}') == 1
     assert num.count(r'\ref*{prop:sup:rhat}') == 1 and r'\ref*{tab:joint:weight-transitions}' not in num
     assert (r'\ref{cor:joint:single-endpoints}' in num) != bool(new4ap()) and '逐点的数值核对' not in num
-    assert r'\ref*{lem:sup:infected-bound}' in num
+    assert r'\ref*{lem:sup:infected-bound}' in text('paper/sections/07_xian.tex')
 
 
 def test_r317_profile_has_jump_just_below_switch():
@@ -65,7 +60,8 @@ def test_r317_profile_has_jump_just_below_switch():
     r = 3.17
     z_j = 2 * (b + (1 - b) * math.sqrt(r))
     assert r_cont < r < r_hat and 0 < z_sw - z_j < 0.01
-    assert '转折区内的 $r=3.17$ 在 $S_{\\rm sw}$ 处连续引入减少接触后，于下降过程中向下跳变一次，随后继续下降一段才回升' in text('paper/sections/06_numerics.tex')
+    assert ('极窄过渡区 $r_*<r<\\hat r$ 的内部跳变分析见补充材料' if BW
+            else '极窄过渡区 $r_*<r<\\hat r$ 内先连续切换再于并用段内跳变一次') in text('paper/sections/06_numerics.tex')
 
 
 def test_tdinn_values_kept_elsewhere():

@@ -7,6 +7,7 @@ import subprocess
 import pytest
 
 from conftest import SRC
+import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
 RECEIPT = SRC.HERE / 'results/new4bs_phase_insets.json'
@@ -102,14 +103,15 @@ def test_manuscript_uses_new4bs_and_retires_s6():
 
     num = text('paper/sections/06_numerics.tex')
     assert '{figures/new4bs/Main6.pdf}' in num and '{figures/new4bq/Main6.pdf}' not in num
-    assert '右下角插图放大 $(S_{\\rm sw}/S_c,\\hat r)$ 附近区域' in num
+    bw = (SRC.HERE / 'results/new4bw_fig2.json').exists()
+    assert ('右下角插图放大过渡区附近' if bw else '右下角插图放大 $(S_{\\rm sw}/S_c,\\hat r)$ 附近区域') in num
     assert 'fig:sup:phase-detail' not in num
 
-    xt = text('paper/sections/07_xian.tex')
-    assert '{figures/new4bs/Main8.pdf}' in xt and '{figures/new4bq/Main8.pdf}' not in xt
-    assert '实线、标记与插图同图~\\ref{fig:joint:phase}(a)' in xt
+    s6 = text('paper/supplement_sections/S6_xian.tex')
+    assert ('{figures/new4bs/Main8.pdf}' in s6 or NB.fig_superseded_by_new4bv('Main8', s6)) and '{figures/new4bq/Main8.pdf}' not in s6
+    assert '实线、标记与插图同正文图~\\ref*{fig:joint:phase}(a)' in s6
 
     s5 = text('paper/supplement_sections/S5_weight_structure.tex')
     assert 'fig:sup:phase-detail' not in s5 and 'S6.pdf' not in s5
-    assert '在正文图~\\ref{fig:joint:phase}(a) 与图~\\ref{fig:xian:joint}(a) 的转折区插图中' in s5
+    assert '在正文图~\\ref*{fig:joint:phase}(a) 与图~\\ref{fig:xian:joint}(a) 的转折区插图中' in s5
     assert '{figures/new4br/S6_weight_trajectories.pdf}' in s5

@@ -1,0 +1,44 @@
+{
+ "generated": "2026-12-14T14:19:44",
+ "git_head": "fd2fc39c11b7955e1a5a2cc172e0431047114cb7",
+ "script": "nr_audit/plot_new4bw_fig2.py",
+ "authorization": "NEW-4bw：作者 2026-12-14 决定将正文图 2 精简为 2×2（保留 I, S, S_q, q，删去 I_q 与水平线 c）",
+ "layout": "2x2 (I, S, S_q, q)",
+ "superseded": {
+  "path": "paper/figures/new4bj/Fig2.pdf",
+  "sha256": "85167b2730cd257a50abb7e7366f8d1b960c06edebe846622ba45a5ada31f4a2"
+ },
+ "checks": {
+  "S_star": 708.3469575874325,
+  "Sc": 175.16017000066174,
+  "t1": 3.1754067956361345,
+  "t2": 9.07796264677616,
+  "dt": 5.902555851140025,
+  "q1": 0.7564933060573475,
+  "I_peak_base": 300.37940607169475,
+  "I_dev_on_arc": 1.1276535261117715e-11,
+  "S_t2": 175.1601699989989,
+  "Sq_end_ctrl": 395.23186862826384,
+  "Sq_end_base": 57.72697104283767,
+  "S_end_ctrl": 80.86360552751394,
+  "t_max": 35.0
+ },
+ "output": {
+  "pdf": "paper/figures/new4bw/Fig2.pdf",
+  "sha256": "274bf84e2eb046cabe1658f7c6828670ec29968cccb77ccc9b333ade760e2a03",
+  "size_mm": [
+   159.79700916666667,
+   107.99999999999999
+  ],
+  "fonts": [
+   "BIWFUN+TimesNewRomanPSMT",
+   "CZRBLR+STIXGeneral-Regular",
+   "FTXWZA+STIXGeneral-Italic"
+  ],
+  "text_sizes_pt": {
+   "10": 10,
+   "9": 6,
+   "8.5": 4
+  }
+ }
+}

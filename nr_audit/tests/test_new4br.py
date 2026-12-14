@@ -81,7 +81,7 @@ def test_manuscript_text_and_numbers_match_receipt():
     for snippet in (
         f'由 $r=1$ 时的约 ${dt_r1}$ d 增至 $r=15$ 时的约 ${dt_r15}$ d',
         r'推论~\ref{cor:joint:whole-epidemic}(i)',
-        r'补充材料第~\ref{sec:sup:weight-jumps}~节（补充图~\ref*{fig:sup:weight-trajectories}）',
+        r'补充图~\ref*{fig:sup:weight-trajectories}',
     ):
         assert snippet in ch6, snippet
 

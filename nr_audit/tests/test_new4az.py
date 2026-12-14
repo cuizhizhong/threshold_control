@@ -23,6 +23,9 @@ BK_GONE.add('对任意正权重都可以判定')
 # NEW-4bq（2026-12-07 作者选 A）：相图改画 u_c^*(S) 并删除命题 5.4（退出附近渐近比例）及其证明
 if (ROOT / 'nr_audit/results/new4bq_phase_uc.json').exists():
     BK_GONE.update({'两种归一化强度的渐近比例由权重决定', '下降速度趋于同一个正值', '分别趋于 $2/3$ 与 $1/3$'})
+# NEW-4bw（2026-12-14）：第 5.2 节重写为统一概括三类完整结构
+if (ROOT / 'nr_audit/results/new4bw_fig2.json').exists():
+    BK_GONE.add('在 $(S_c,\\infty)$ 上恰有一次跳变')
 
 
 def text(rel):

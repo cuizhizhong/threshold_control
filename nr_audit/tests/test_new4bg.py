@@ -5,6 +5,7 @@ from conftest import SRC
 
 ROOT = SRC.ROOT
 SUP = ROOT / 'paper/supplement_sections'
+BV = (ROOT / 'nr_audit/results/new4bv/xian_theta_delta1p8.json').exists()
 
 
 def text(name):
@@ -25,12 +26,15 @@ def test_supplement_wording():
     s4, s5, s6 = text('S6_xian.tex'), text('S7_return.tex'), text('S8_numerics.tex')
     main3 = (ROOT / 'paper/sections/03_single_control.tex').read_text(encoding='utf-8')
     checks = [
-        (s1, '乘以平均停留时间 $1/\\delta_q$' if '模型没有单设住院与重症监护仓室。' in s1 else '乘以感染者在该仓室中的平均停留时间 $1/\\delta_q$'), (s1, '在基准算例中偏宽，因为仅隔离控制的控制时长只有数天' if (ROOT / 'nr_audit/results/new4bl_fig4.json').exists()      # NEW-4bl（N66）
+        (s1, '乘以平均停留时间 $1/\\delta_q$' if '模型没有单设住院与重症监护仓室。' in s1 else '乘以感染者在该仓室中的平均停留时间 $1/\\delta_q$'),
+        (s1, '在控制期只有数天至数周的基准算例和 Omicron 情景中，社区易感者在 $I_q$ 充分累积前已明显下降，该上界偏宽' if BV
+         else '在基准算例中偏宽，因为仅隔离控制的控制时长只有数天' if (ROOT / 'nr_audit/results/new4bl_fig4.json').exists()
          else '所得峰值与上界 $\\kappa_I\\approx4.42$ 相距较大'),
         (s2, '常规峰值趋于 $\\eta$'), (s2, '左侧至少一处为正、右侧至少一处为负'),
         (s3, '设 $w_c,w_q>0$ 且 $S>S_c$。'), (s3, '证明中的右端点导数公式'), (s3, r'a=\frac{\zeta_{\rm sw}}{\zeta_{\rm sw}-1}=\sqrt{\hat r}'),
         (s3, '位于允许区间内部的最优接触率 $c$ 是五次' + ('多项式 $\\Phi(S,\\cdot)$' if (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() else '驻点方程的根')),
-        (s4, '分别纳入 $580$ 例和 $651$ 例成人确诊者'), (s4, '按全国的床位密度换算'),
+        (s4, '统一采用 2021 年分省每 10 万人重症监护床位数' if BV else '分别纳入 $580$ 例和 $651$ 例成人确诊者'),
+        (s4, '2021 年 Delta 疫情取全人群重症比例 $1.8\\%$' if BV else '按全国的床位密度换算'),
         (s5, '$\\omega>0$ 时，隔离易感者的停留时间'), (s5, '未感染接触者的隔离与解除隔离只在'),
         (s5, '三种未重新优化的控制'),
         (s6, '正文模型\\eqref{eq:model:full}的求解器设置'), (s6, '以 $\\ln(I/N)$ 为变量积分'), (s6, '退出按预先计算的控制时长执行'),
@@ -49,5 +53,5 @@ def test_supplement_wording():
     for src, s in gone:
         assert s not in src, s
     for lab in ('lem:sup:upper-set', 'prop:sup:rhat', 'prop:sup:jump',
-                'sec:sup:threshold-scale', 'tab:sup:eta', 'eq:return:U', 'tab:sup:convergence'):
+                'sec:sup:threshold-scale', 'eq:return:U', 'tab:sup:convergence'):
         assert any(('\\label{' + lab + '}') in t for t in (s3, s4, s5, s6)), lab

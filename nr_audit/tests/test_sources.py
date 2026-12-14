@@ -82,15 +82,13 @@ def test_manuscript_table1_display():
     s1 = (SRC.ROOT / 'paper/sections/03_single_control.tex').read_text(encoding='utf-8')
     assert (r'$N=763$，$S_0=762$，$I_0=1$，$S_q(0)=I_q(0)=R(0)=0$，$\beta=0.155$，$\gamma=\delta_q=0.3504$，'
             r'$c_0=10$，$q_0=0.01526$，$\eta=0.05N=38.15$') in s1
-    text = (SRC.ROOT / 'paper/sections/07_xian.tex').read_text(encoding='utf-8')
-    rows = {m.group(1): m.group(0) for m in re.finditer(r'^\$(N|\\beta|\\gamma|\\delta_q|c_0|q_0|I_0|S_0|\\eta)\$\s*&.*$',
-                                                         text, flags=re.M)}
-    assert r'\num{13163000}' in rows['N']
-    assert '0.1498' in rows[r'\beta'] and '0.2953' in rows[r'\gamma'] and '0.3531' in rows[r'\delta_q']
-    assert '12.8872' in rows['c_0'] and '0.3230' in rows['q_0']
-    assert r'\approx1.00659\times10^{-3}' in rows['I_0'] and f'{X.I0:.5e}' == '1.00659e-03'
-    assert '$N-I_0$' in rows['S_0'] and B.S0 == 762.0
-    assert r'0.001N=\num{13163}' in rows[r'\eta']          # NEW-4w（N33）：设计阈值改为 0.001N
+    # 精简方案 A：正文原表 2 直接引用五地区汇总表（tab:sup:five-regions），西安完整参数与未截断 I0/eta 显示在 S6_xian.tex
+    s6 = (SRC.ROOT / 'paper/supplement_sections/S6_xian.tex').read_text(encoding='utf-8')
+    assert r'\num{13163000}' in s6 and '1316.30' in s6
+    assert '0.1498 / 0.3230' in s6 and '0.2953 / 0.3531' in s6 and '12.8872' in s6
+    assert r'I_0\approx1.00659\times10^{-3}' in s6 and f'{X.I0:.5e}' == '1.00659e-03'
+    assert '$S_0=N-I_0$' in s6 and B.S0 == 762.0
+    assert r'\approx\num{16558}' in s6 and r'0.126\%' in s6
     assert (B.N, B.S0, B.I0) == (763.0, 762.0, 1.0)
     assert (B.beta, B.gamma, B.delta_q, B.c0, B.q0) == (0.155, 0.3504, 0.3504, 10.0, 0.01526)
     assert (X.beta, X.gamma, X.delta_q, X.c0, X.q0) == (0.1498, 0.2953, 0.3531, 12.8872, 0.3230)

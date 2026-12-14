@@ -198,6 +198,114 @@ def new4ap_readings():
         'xian：r = 10 时启动时的隔离比例')
 
 
+def new4bv_overrides():
+    """NEW-4bv：西安设计阈值更新为 θ_max ≈ 0.1258%（陕西 2021 ICU 3.57/10 万，Delta 1.8%）后刷新依赖阈值的西安宏。"""
+    src = 'new4bv/xian_theta_delta1p8.json'
+    w = load(src)
+    assert w['precheck']['ok'], 'xian_theta_delta1p8.json 的预检未通过'
+    ic = w['initial_condition']
+    rows = {(r['law'], r['factor']): r for r in ic['rows']}
+    for f, tag in ((0.1, 'Low'), (1.0, 'Fit'), (10.0, 'High')):
+        r = rows[('q_only', f)]
+        replace(f'nrICtOne{tag}', r['t1'], fixed(r['t1'], 2), 'd', src, f'initial_condition.rows[law=q_only,factor={f}].t1',
+                f'西安（θ_max ≈ 0.126%）仅隔离控制的启动时刻 t1，I0 为拟合值的 {f:g} 倍')
+        for law, lt in (('q_only', 'Q'), ('opt', 'O')):
+            st = rows[(law, f)]
+            for key, kt, d in (('t1', 'TOne', 2), ('dt', 'Dt', 4), ('J', 'J', 3), ('t_end', 'Tend', 2)):
+                replace(f'nrICtab{lt}{tag}{kt}', st[key], fixed(st[key], d), 'd', src,
+                        f'initial_condition.rows[law={law},factor={f}].{key}',
+                        f'西安（θ_max ≈ 0.126%）固定人口初值诊断：{law}，I0 为拟合值的 {f:g} 倍，{key}')
+    sh = ic['t1_max_abs_shift']
+    replace('nrICtOneShift', sh, fixed(sh, 2), 'd', src, 'initial_condition.t1_max_abs_shift',
+            'I0 改为 0.1 或 10 倍时 t1 的最大变化（θ_max ≈ 0.126%，两种控制相同）')
+    mr = ic['max_abs_relative_change']
+    for key, tag in (('S_star', 'Sstar'), ('dt', 'Dt'), ('J', 'J'), ('total_infections_to_clearance', 'Total')):
+        replace(f'nrICMaxRel{tag}', mr[key], sci(mr[key]), '', src, f'initial_condition.max_abs_relative_change.{key}',
+                f'六条轨迹中 {key} 相对拟合初值的最大相对变化（θ_max ≈ 0.126%）')
+    bc = w['weights']['B_to_C']
+    replace('nrWtXianBToCLo', bc['lo'], fixed(bc['lo'], 4), '', src, 'weights.B_to_C.lo',
+            'xian（θ_max ≈ 0.126%）：结构由 B 变为 C 的 r 括区下端（宽度 < 1e-3）')
+    replace('nrWtXianBToCHi', bc['hi'], fixed(bc['hi'], 4), '', src, 'weights.B_to_C.hi',
+            'xian（θ_max ≈ 0.126%）：结构由 B 变为 C 的 r 括区上端（宽度 < 1e-3）')
+    mid = 0.5 * (bc['lo'] + bc['hi'])
+    replace('nrWtXianBToCApx', mid, fixed(mid, 2), '', src, 'mean(weights.B_to_C.lo, hi)',
+            'xian（θ_max ≈ 0.126%）：结构由 B 变为 C 的 r 括区中点取两位小数（正文用语“约”）')
+    g = w['weights']['r1']['gap_percent']
+    replace('nrCostGapOneXian', g, fixed(g, 1), '%', src, 'weights.r1.gap_percent',
+            'xian（θ_max ≈ 0.126%）：r = 1 时 100(1 - J_min/J_q-only)')
+
+    cut = 100 * w['region']['contact_line']
+    assert abs(w['region']['contact_line'] - (1 - 1 / w['start']['z_star'])) < 1e-12
+    replace('nrXianCutContactPct', cut, fixed(cut, 1), '%', src, 'region.contact_line',
+            'xian（θ_max ≈ 0.126%）：仅减少接触在启动时须把接触率降低的百分比，100(1 - S_c/S^*)')
+    laws = w['laws']
+    d_inf = (laws['c_only']['total_to_clearance'] - laws['q_only']['total_to_clearance']) / 1e6
+    d_sq = (laws['q_only']['dSq'] - laws['c_only']['dSq']) / 1e6
+    assert abs(d_inf - d_sq) < 1e-6, (d_inf, d_sq)
+    replace('nrXianSingleDiffM', d_inf, fixed(d_inf, 2), '10^6 人', src,
+            'laws.c_only.total_to_clearance - laws.q_only.total_to_clearance',
+            'xian（θ_max ≈ 0.126%）：仅减少接触比仅隔离控制多出的总累计新增感染，也等于后者多隔离的未感染者人数')
+
+    ex = w['extra']
+    replace('nrXianWtFourSwitch', ex['r4_jump_z'], fixed(ex['r4_jump_z'], 2), '', src, 'extra.r4_jump_z',
+            'xian（θ_max ≈ 0.126%）：r = 4 时仅隔离段结束处的 S/S_c')
+    replace('nrXianWtFourCutPct', ex['r4_jump_cut_pct'], fixed(ex['r4_jump_cut_pct'], 0), '%', src, 'extra.r4_jump_cut_pct',
+            'xian（θ_max ≈ 0.126%）：r = 4 时跳变后接触率比常规水平降低的百分比')
+    replace('nrXianWtTenCutPct', ex['r10_start_cut_pct'], fixed(ex['r10_start_cut_pct'], 0), '%', src, 'extra.r10_start_cut_pct',
+            'xian（θ_max ≈ 0.126%）：r = 10 时启动时接触率比常规水平降低的百分比')
+    replace('nrXianWtTenStartQ', ex['r10_start_q'], fixed(ex['r10_start_q'], 2), '', src, 'extra.r10_start_q',
+            'xian（θ_max ≈ 0.126%）：r = 10 时启动时的隔离比例')
+
+    # 14 天解除隔离西安项（base 仍保持原 new4w 不变）
+    rsrc = 'new4bv/return14_summary.json'
+    d = load(rsrc)
+    c = d['cases']['xian']
+    assert all(v.get('feasible') for v in c['references'].values())
+    assert c['optimization']['cost']['final_replay']['feasible'] and c['optimization']['time']['final_replay']['feasible']
+    ctrls = (('Q', 'references.q_only', lambda x: x['references']['q_only'], '仅隔离控制'),
+             ('O', 'optimization.cost.final_replay', lambda x: x['optimization']['cost']['final_replay'], '回流下的成本最优控制'),
+             ('M', 'references.opt_noreturn', lambda x: x['references']['opt_noreturn'], '无回流成本最优律'),
+             ('C', 'references.c_only', lambda x: x['references']['c_only'], '仅减少接触'))
+    for ct, path, get, name in ctrls:
+        r = get(c)
+        replace(f'nrRwXian{ct}Dt', r['duration'], fixed(r['duration'], 1), 'd', rsrc, f'cases.xian.{path}.duration',
+                f'xian（θ_max ≈ 0.126%），1/ω = 14 d：{name}的控制时长')
+        replace(f'nrRwXian{ct}J', r['J'], fixed(r['J'], 2), 'd', rsrc, f'cases.xian.{path}.J',
+                f'xian（θ_max ≈ 0.126%），1/ω = 14 d：{name}的成本 J（w_c = 1、w_q = 2）')
+        replace(f'nrRwXian{ct}Inf', r['C_Tcut'] / 1e6, fixed(r['C_Tcut'] / 1e6, 4), '10^6 人', rsrc,
+                f'cases.xian.{path}.C_Tcut', f'xian（θ_max ≈ 0.126%），1/ω = 14 d：{name}计至 T_cut 的累计新增感染')
+    a = c['answers']
+    front = c['optimization']['cost']['final']['profile']['first_tau_below_0p99']
+    replace('nrRwXianFrontPct', 100 * front, fixed(100 * front, 0), '%', rsrc,
+            'cases.xian.optimization.cost.final.profile.first_tau_below_0p99',
+            'xian（θ_max ≈ 0.126%）：回流下成本最优控制 λ 首次低于 0.99 的控制期比例（仅隔离前段）')
+    gap = a['Q3_cost']['gap_noreturn_law_percent']
+    replace('nrRwXianMigGapPct', gap, fixed(gap, 1), '%', rsrc, 'cases.xian.answers.Q3_cost.gap_noreturn_law_percent',
+            'xian（θ_max ≈ 0.126%）：沿用无回流成本最优律比回流下最低成本高出的百分比')
+    L = c['L'] / 1e6
+    replace('nrRwXianL', L, fixed(L, 2), '10^6 人', rsrc, 'cases.xian.L', 'xian：U(0) - S_c')
+    q = c['references']['q_only']
+    diff = 100 * (c['references']['c_only']['C_Tcut'] / q['C_Tcut'] - 1)
+    replace('nrRwXianDiffPct', diff, fixed(diff, 2), '%', rsrc,
+            'cases.xian.references.{c_only,q_only}.C_Tcut', 'xian（θ_max ≈ 0.126%），1/ω = 14 d：仅减少接触比仅隔离控制多出的累计感染（%）')
+    nr = d['noreturn']['xian']['rows']
+    diff0 = 100 * (nr['c_only']['total_to_clearance'] / nr['q_only']['total_to_clearance'] - 1)
+    replace('nrRwXianDiffPctNoret', diff0, fixed(diff0, 0), '%', rsrc, 'noreturn.xian.rows.{c_only,q_only}.total_to_clearance',
+            'xian（θ_max ≈ 0.126%），无回流：仅减少接触比仅隔离控制多出的累计感染（%，计至清零）')
+    dt0 = nr['q_only']['dt']
+    replace('nrRwXianQDtNoret', dt0, fixed(dt0, 2), 'd', rsrc, 'noreturn.xian.rows.q_only.dt',
+            'xian（θ_max ≈ 0.126%），无回流：仅隔离控制的控制时长')
+    us = [v['U_Tcut_over_Sc'] for v in c['references'].values()]
+    us += [c['optimization'][o]['final_replay']['U_Tcut_over_Sc'] for o in ('time', 'cost')]
+    assert max(us) < 1
+    replace('nrRwXianUMin', min(us), fixed(min(us), 2), '', rsrc, 'cases.xian.*.U_Tcut_over_Sc（最小）',
+            'xian（θ_max ≈ 0.126%）：各轨迹终止时 (S+S_q)/S_c 的最小值')
+    replace('nrRwXianUMax', max(us), fixed(max(us), 2), '', rsrc, 'cases.xian.*.U_Tcut_over_Sc（最大）',
+            'xian（θ_max ≈ 0.126%）：各轨迹终止时 (S+S_q)/S_c 的最大值')
+    assert a['Q1_time_optimal_vs_q_only']['rel_diff'] < 1e-8 and a['Q1_time_optimal_vs_q_only']['c_only_slowest']
+    assert all(v in ('satisfied', 'boundary_roundoff') for v in a['Q4_threshold'].values())
+
+
 def main():
     ic = load('initial_condition.json')
     rows = {(r['law'], r['factor']): r for r in ic['rows']}
@@ -360,6 +468,7 @@ def main():
     new4w_return14()
     new4am_readings()
     new4ap_readings()
+    new4bv_overrides()
 
     # 宏名不得与稿件中已有的定义重名
     existing = set()

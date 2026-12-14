@@ -2,13 +2,13 @@
 \label{sec:sup:weight-structure}
 
 \subsection{结构边界}
-正文定理~\ref{thm:joint:cost-structure}已证，当权重比 $r=w_q/w_c$ 满足 $0<r\le r_*$ 时，每个 $S>S_c$ 上的最小点唯一且随 $S$ 连续变化，其中 $S\ge S_{\rm sw}$ 时仅隔离控制最优。当 $r>r_*$ 时，定理~\ref{thm:joint:cost-structure}不再保证状态反馈函数连续（第~\ref{sec:sup:weight-jumps}~节将证明其出现跳变），但仅隔离控制在 $S>S_{\rm sw}$ 上仍可保持唯一全局最优。本节确定使这一性质成立的最大权重比 $\hat r$（命题~\ref{prop:sup:rhat}）。下述引理表明，只要仅隔离控制在 $S=S_{\rm sw}$ 处全局最优，它就在每个 $S>S_{\rm sw}$ 上唯一最优。
+正文定理~\ref*{thm:joint:cost-structure}已证，当权重比 $r=w_q/w_c$ 满足 $0<r\le r_*$ 时，每个 $S>S_c$ 上的最小点唯一且随 $S$ 连续变化，其中 $S\ge S_{\rm sw}$ 时仅隔离控制最优。当 $r>r_*$ 时，定理~\ref*{thm:joint:cost-structure}不再保证状态反馈函数连续（第~\ref{sec:sup:weight-jumps}~节将证明其出现跳变），但仅隔离控制在 $S>S_{\rm sw}$ 上仍可保持唯一全局最优。本节确定使这一性质成立的最大权重比 $\hat r$（命题~\ref{prop:sup:rhat}）。下述引理表明，只要仅隔离控制在 $S=S_{\rm sw}$ 处全局最优，它就在每个 $S>S_{\rm sw}$ 上唯一最优。
 \begin{lemma}
 \label{lem:sup:upper-set}
 设 $w_c,w_q>0$ 且 $S>S_c$。若 $c=c_0$ 是 $f(S,\cdot)$ 在 $[\frac{c_0S_c}{S},c_0]$ 上的全局最小点，则对任意 $S'>S$，$c=c_0$ 是 $f(S',\cdot)$ 在 $[\frac{c_0S_c}{S'},c_0]$ 上的唯一全局最小点。
 \end{lemma}
 \begin{proof}
-沿用正文附录~\ref{sec:proof:cost-structure}的记号，令 $\zeta=S/S_c$、$\zeta'=S'/S_c$，则 $\zeta'>\zeta>1$，且归一化成本为 $G(p;\zeta)=A(p;\zeta)+rB(p)$，其中 $A(p;\zeta)=\frac{(1-p/\zeta)^2}{p-b}\ge 0$、$G(\zeta;\zeta)=rB(\zeta)$。由正文命题~\ref{prop:joint:global-structure}证明中的右端点导数公式，当 $1<\zeta<\zeta_{\rm sw}$ 时右端点 $p=\zeta$ 不是局部最小点；由假设知其为全局最小点，故 $\zeta\ge\zeta_{\rm sw}$。又 $B$ 与 $\zeta$ 无关，且 $\frac{dB}{dp}=-\frac{(p-1)(p^2-3p+2b)}{p^3(p-b)^2}$，故 $B$ 在 $[\zeta_{\rm sw},\infty)$ 上严格递减。
+沿用正文附录~\ref*{sec:proof:cost-structure}的记号，令 $\zeta=S/S_c$、$\zeta'=S'/S_c$，则 $\zeta'>\zeta>1$，且归一化成本为 $G(p;\zeta)=A(p;\zeta)+rB(p)$，其中 $A(p;\zeta)=\frac{(1-p/\zeta)^2}{p-b}\ge 0$、$G(\zeta;\zeta)=rB(\zeta)$。由正文命题~\ref*{prop:joint:global-structure}证明中的右端点导数公式，当 $1<\zeta<\zeta_{\rm sw}$ 时右端点 $p=\zeta$ 不是局部最小点；由假设知其为全局最小点，故 $\zeta\ge\zeta_{\rm sw}$。又 $B$ 与 $\zeta$ 无关，且 $\frac{dB}{dp}=-\frac{(p-1)(p^2-3p+2b)}{p^3(p-b)^2}$，故 $B$ 在 $[\zeta_{\rm sw},\infty)$ 上严格递减。
 
 下面分两段将 $p\in[1,\zeta')$ 与新右端点 $\zeta'$ 比较。对原允许区间内的 $1\le p\le\zeta$，由 $0\le 1-p/\zeta<1-p/\zeta'$ 得 $A(p;\zeta')>A(p;\zeta)$，再由 $p=\zeta$ 的全局最优性与 $B$ 的严格递减性，有
 \[
@@ -26,7 +26,7 @@ G(p;\zeta')>G(p;\zeta)\ge rB(\zeta)>rB(\zeta')=G(\zeta';\zeta').
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-沿用正文附录~\ref{sec:proof:cost-structure}的记号，仅隔离控制对应 $p=\zeta$。先分析 $S=S_{\rm sw}$（即 $\zeta=\zeta_{\rm sw}$）处，记 $a=\frac{\zeta_{\rm sw}}{\zeta_{\rm sw}-1}=\sqrt{\hat r}$。由 $\zeta_{\rm sw}^2-3\zeta_{\rm sw}+2b=0$ 得 $2(\zeta_{\rm sw}-b)=\zeta_{\rm sw}(\zeta_{\rm sw}-1)$；将 $G(p;\zeta_{\rm sw})-G(\zeta_{\rm sw};\zeta_{\rm sw})$ 通分并代入该式，得
+沿用正文附录~\ref*{sec:proof:cost-structure}的记号，仅隔离控制对应 $p=\zeta$。先分析 $S=S_{\rm sw}$（即 $\zeta=\zeta_{\rm sw}$）处，记 $a=\frac{\zeta_{\rm sw}}{\zeta_{\rm sw}-1}=\sqrt{\hat r}$。由 $\zeta_{\rm sw}^2-3\zeta_{\rm sw}+2b=0$ 得 $2(\zeta_{\rm sw}-b)=\zeta_{\rm sw}(\zeta_{\rm sw}-1)$；将 $G(p;\zeta_{\rm sw})-G(\zeta_{\rm sw};\zeta_{\rm sw})$ 通分并代入该式，得
 \[
 G(p;\zeta_{\rm sw})-G(\zeta_{\rm sw};\zeta_{\rm sw})
 =\frac{(\zeta_{\rm sw}-p)^2}{\zeta_{\rm sw}^2p^2(p-b)}
@@ -38,7 +38,7 @@ G(p;\zeta_{\rm sw})-G(\zeta_{\rm sw};\zeta_{\rm sw})
 
 (i) 若 $r\le\hat r$，由 (ii) 与引理~\ref{lem:sup:upper-set}，对一切 $S>S_{\rm sw}$，$c=c_0$ 都是唯一全局最小点。若 $r>\hat r$，在上式中取 $p=a$ 得 $G(a;\zeta_{\rm sw})<G(\zeta_{\rm sw};\zeta_{\rm sw})$；由 $1<a<\zeta_{\rm sw}$ 及 $G$ 的连续性，存在 $\delta>0$，使对一切 $\zeta\in(\zeta_{\rm sw},\zeta_{\rm sw}+\delta)$ 均有 $a\in(1,\zeta)$ 且 $G(a;\zeta)<G(\zeta;\zeta)$，故 $c=c_0$ 在这些状态上不是全局最小点。
 \end{proof}
-当 $r=\hat r$ 时，由命题~\ref{prop:sup:rhat}(ii)，$S=S_{\rm sw}$ 处有两个全局最小点；而由正文定理~\ref{thm:joint:cost-structure}的证明，$0<r\le r_*$ 时每个 $S>S_c$ 上的全局最小点均唯一，故 $r_*<\hat r$。当隔离的相对权重超过 $\hat r$ 时，在 $S_{\rm sw}$ 稍上方，两种措施并用比仅隔离控制的成本更低；若存在仅隔离段，它会在 $S$ 降到 $S_{\rm sw}$ 前结束。
+当 $r=\hat r$ 时，由命题~\ref{prop:sup:rhat}(ii)，$S=S_{\rm sw}$ 处有两个全局最小点；而由正文定理~\ref*{thm:joint:cost-structure}的证明，$0<r\le r_*$ 时每个 $S>S_c$ 上的全局最小点均唯一，故 $r_*<\hat r$。当隔离的相对权重超过 $\hat r$ 时，在 $S_{\rm sw}$ 稍上方，两种措施并用比仅隔离控制的成本更低；若存在仅隔离段，它会在 $S$ 降到 $S_{\rm sw}$ 前结束。
 
 \subsection{跳变的次数与位置}
 \label{sec:sup:weight-jumps}
@@ -99,7 +99,7 @@ r+\frac{2\sqrt r}{\zeta}=1+r+mb=1+r+\frac{2b(\sqrt r-1)}{\zeta}.
 在上述跳变状态，$f(S,\cdot)$ 恰有两个全局最小点，且随 $S$ 减小接触率与隔离比例在此同时向下跳变。
 \end{proposition}
 \begin{proof}
-沿用正文附录~\ref{sec:proof:cost-structure}的记号，令 $\sigma=\sqrt r$、$k=\sqrt r\,\zeta_{\rm j}(r)$，先交代三条共用性质。第一，由正文命题~\ref{prop:joint:global-structure}证明中的端点导数公式，左端点 $p=1$ 从不是局部最小点，$1<\zeta<\zeta_{\rm sw}$ 时右端点 $p=\zeta$ 也不是。第二，由正文命题~\ref{prop:joint:weight-monotone}(ii) 的证明，若 $\zeta<\zeta'$，则 $\zeta$ 上的任一最小点不大于 $\zeta'$ 上的任一最小点（单调性）。第三，沿用正文附录~\ref{sec:proof:cost-structure}中定理~\ref{thm:joint:cost-structure}证明第三步的紧性论证，若 $\zeta_n\to\zeta>1$，则相应全局最小点序列有收敛子列，且任一极限点都是 $\zeta$ 处的全局最小点（极限闭性）；特别地，在全局最小点唯一的状态，最小点随 $\zeta$ 连续。
+沿用正文附录~\ref*{sec:proof:cost-structure}的记号，令 $\sigma=\sqrt r$、$k=\sqrt r\,\zeta_{\rm j}(r)$，先交代三条共用性质。第一，由正文命题~\ref*{prop:joint:global-structure}证明中的端点导数公式，左端点 $p=1$ 从不是局部最小点，$1<\zeta<\zeta_{\rm sw}$ 时右端点 $p=\zeta$ 也不是。第二，由正文命题~\ref*{prop:joint:weight-monotone}(ii) 的证明，若 $\zeta<\zeta'$，则 $\zeta$ 上的任一最小点不大于 $\zeta'$ 上的任一最小点（单调性）。第三，沿用正文附录~\ref*{sec:proof:cost-structure}中定理~\ref*{thm:joint:cost-structure}证明第三步的紧性论证，若 $\zeta_n\to\zeta>1$，则相应全局最小点序列有收敛子列，且任一极限点都是 $\zeta$ 处的全局最小点（极限闭性）；特别地，在全局最小点唯一的状态，最小点随 $\zeta$ 连续。
 
 (i) 由正文式\eqref{eq:joint:rcont}，$\sqrt{r_*}$ 是 $(1-b)\sigma^2+b\sigma=2$ 的正根，而 $k=2[(1-b)\sigma^2+b\sigma]$，故 $r>r_*$ 等价于 $k>4$。记方程 $p^2-kp+k=0$ 的两根为 $p_\pm=\frac{k\pm\sqrt{k(k-4)}}{2}$；该二次式在 $p=1,2$ 处的值分别为 $1$ 与 $4-k<0$，故 $1<p_-<2<p_+$。它在 $\zeta_{\rm j}$ 处的值为 $\zeta_{\rm j}[\sigma-(\sigma-1)\zeta_{\rm j}]$；利用 $b=\frac{\zeta_{\rm sw}(3-\zeta_{\rm sw})}{2}$ 可得
 \begin{equation}
@@ -116,15 +116,15 @@ r+\frac{2\sqrt r}{\zeta}=1+r+mb=1+r+\frac{2b(\sqrt r-1)}{\zeta}.
 
 再看 $\zeta=\zeta_0$（即 $S=\hat S$）。若 $r=\hat r$，则 $\zeta_0=\zeta_{\rm sw}$，由命题~\ref{prop:sup:rhat}(ii)，全局最小点恰为 $p=\zeta_{\rm sw}$ 与 $p_0=\frac{\zeta_{\rm sw}}{\zeta_{\rm sw}-1}$。若 $r>\hat r$，则 $\zeta_0>\zeta_{\rm sw}$，故 $E(\zeta_0,\zeta_0)=r\varphi(\zeta_0)<0$，即 $G_p(\zeta_0;\zeta_0)<0$；由连续性，存在 $\varepsilon\in(0,(\zeta_0-1)/2)$，使 $|\zeta-\zeta_0|<\varepsilon$、$\zeta-\varepsilon\le p\le\zeta$ 时 $G_p(p;\zeta)<0$。对 $\zeta_0-\varepsilon<\zeta<\zeta_0$，$G(\cdot;\zeta)$ 在 $[\zeta-\varepsilon,\zeta]$ 上的最小值在 $p=\zeta$ 处取得，而 $p=\zeta$ 不是全局最小点，故全局最小点小于 $\zeta-\varepsilon$。令 $\zeta$ 从左侧趋于 $\zeta_0$，由极限闭性，这些全局最小点的任一极限点都是 $\zeta_0$ 处的全局最小点，且不大于 $\zeta_0-\varepsilon$；由端点导数，它也不等于 $1$，从而位于 $(1,\zeta_0)$ 内。结合上一段的唯一性，这样的内部全局最小点恰有一个，记为 $p_0$。在 $r=\hat r$ 与 $r>\hat r$ 两种情形下，$\zeta_0$ 处恰有 $p=\zeta_0$ 与 $p_0$ 两个全局最小点；$\zeta>\zeta_0$ 时最小点为 $p=\zeta$，故右极限为 $\zeta_0$；由单调性与极限闭性，$\zeta<\zeta_0$ 时最小点不大于 $p_0$，其左极限只能是 $p_0$。
 
-最后，在 (i)(ii) 的跳变状态，随 $S$ 减小，$\zeta$ 连续而最小点 $p$ 向下跳变，故 $c/c_0=p/\zeta$ 与 $q=1-\frac{1-q_0}{p}$ 同时下降。再由正文定理~\ref{thm:joint:cost-minimum}与定理~\ref{thm:joint:representation}(i)，成本最优控制几乎处处唯一。
+最后，在 (i)(ii) 的跳变状态，随 $S$ 减小，$\zeta$ 连续而最小点 $p$ 向下跳变，故 $c/c_0=p/\zeta$ 与 $q=1-\frac{1-q_0}{p}$ 同时下降。再由正文定理~\ref*{thm:joint:cost-minimum}与定理~\ref*{thm:joint:representation}(i)，成本最优控制几乎处处唯一。
 \end{proof}
 在跳变处，减少接触突然加强，追踪隔离同时放松，控制由偏重隔离转向偏重减少接触。位于允许区间内部的最优接触率 $c$ 是五次多项式 $\Phi(S,\cdot)$（正文式\eqref{eq:joint:stationary}）的根，而两个内部取值之间的跳变状态却有闭式表达式\eqref{eq:sup:jump-state}。
 
 对一次疫情，阈值控制期只经过 $S\in[S_c,S^*]$。$r_*<r<\hat r$ 时，控制期内部有跳变当且仅当 $S^*>S_{\rm jump}$；$r\ge\hat r$ 时，当且仅当 $S^*>\hat S$，这也是存在仅隔离段的条件。
 
-在正文图~\ref{fig:joint:phase}(a) 与图~\ref{fig:xian:joint}(a) 的转折区插图中，由命题~\ref{prop:sup:jump}(i)，两个内部取值之间的跳变分支（紫线）位于曲线 $S/S_c=\zeta_{\rm j}(r)$ 上，在 $(S_{\rm sw}/S_c,\hat r)$ 处与连续切换边界（黑线）及仅隔离控制的跳变分支（红线）相接。
+在正文图~\ref*{fig:joint:phase}(a) 与图~\ref{fig:xian:joint}(a) 的转折区插图中，由命题~\ref{prop:sup:jump}(i)，两个内部取值之间的跳变分支（紫线）位于曲线 $S/S_c=\zeta_{\rm j}(r)$ 上，在 $(S_{\rm sw}/S_c,\hat r)$ 处与连续切换边界（黑线）及仅隔离控制的跳变分支（红线）相接。
 
-图~\ref{fig:sup:weight-trajectories}给出基准参数下正文图~\ref{fig:joint:phase}(b)(c) 中五个权重（$r=1,2,3.17,5,15$）的时间轨迹与 $(S,I)$ 相图。提高隔离的相对权重使控制转向减少接触，由正文式\eqref{eq:joint:Sdot}，社区易感者下降变慢，控制时长由 $r=1$ 时的约 $6.78$ d 增至 $r=15$ 时的约 $24.97$ d，清零时间由约 $34.65$ d 同步后移至约 $52.84$ d（图~\ref{fig:sup:weight-trajectories}(a)--(d)，与正文推论~\ref{cor:joint:whole-epidemic}(i) 一致）。共同的仅隔离前段（$r=1,2,3.17$）完成了阈值控制期 $S$ 下降的一半以上，但持续时间仅约 $1.61$ d；$r=5$ 因提前跳变，前段缩短至约 $1.25$ d。图~\ref{fig:sup:weight-trajectories}(b) 中高权重下的隔离比例在后期可高于低权重，这是因为正文命题~\ref{prop:joint:weight-monotone}(i) 比较的是同一状态 $S$，而高权重下 $S(t)$ 下降较慢，同一时刻的社区易感者仍较多。在 $r=3.17$ 与 $r=5$ 的控制期内部跳变处，接触率与隔离比例虽同时下降（命题~\ref{prop:sup:jump}），但跳变两侧的乘积 $c(1-q)$ 相等，平衡条件（正文式\eqref{eq:model:balance}）不被破坏；故 $I(t)$ 始终维持在 $\eta$，仅 $S(t)$ 的下降变慢并在跳变时刻出现折点（图~\ref{fig:sup:weight-trajectories}(c)(d)）。图~\ref{fig:sup:weight-trajectories}(e) 为对应正文图~\ref{fig:model_schematic}(b) 的数值相图：五条轨道在 $(S,I)$ 平面上完全重合，在 $S=S_c$ 处沿同一条常规轨迹退出清零，插图则对比了常规峰值（约 $300.4$ 人）与阈值水平。可见，权重不影响 $(S,I)$ 轨道的形状，只改变社区易感者沿阈值段下降的快慢。
+图~\ref{fig:sup:weight-trajectories}给出基准参数下正文图~\ref*{fig:joint:phase}(b)(c) 中五个权重（$r=1,2,3.17,5,15$）的时间轨迹与 $(S,I)$ 相图。提高隔离的相对权重使控制转向减少接触，由正文式\eqref{eq:joint:Sdot}，社区易感者下降变慢，控制时长由 $r=1$ 时的约 $6.78$ d 增至 $r=15$ 时的约 $24.97$ d，清零时间由约 $34.65$ d 同步后移至约 $52.84$ d（图~\ref{fig:sup:weight-trajectories}(a)--(d)，与正文推论~\ref*{cor:joint:whole-epidemic}(i) 一致）。共同的仅隔离前段（$r=1,2,3.17$）完成了阈值控制期 $S$ 下降的一半以上，但持续时间仅约 $1.61$ d；$r=5$ 因提前跳变，前段缩短至约 $1.25$ d。图~\ref{fig:sup:weight-trajectories}(b) 中高权重下的隔离比例在后期可高于低权重，这是因为正文命题~\ref*{prop:joint:weight-monotone}(i) 比较的是同一状态 $S$，而高权重下 $S(t)$ 下降较慢，同一时刻的社区易感者仍较多。在 $r=3.17$ 与 $r=5$ 的控制期内部跳变处，接触率与隔离比例虽同时下降（命题~\ref{prop:sup:jump}），但跳变两侧的乘积 $c(1-q)$ 相等，平衡条件（正文式\eqref{eq:model:balance}）不被破坏；故 $I(t)$ 始终维持在 $\eta$，仅 $S(t)$ 的下降变慢并在跳变时刻出现折点（图~\ref{fig:sup:weight-trajectories}(c)(d)）。图~\ref{fig:sup:weight-trajectories}(e) 为对应正文图~\ref*{fig:model_schematic}(b) 的数值相图：五条轨道在 $(S,I)$ 平面上完全重合，在 $S=S_c$ 处沿同一条常规轨迹退出清零，插图则对比了常规峰值（约 $300.4$ 人）与阈值水平。可见，权重不影响 $(S,I)$ 轨道的形状，只改变社区易感者沿阈值段下降的快慢。
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/new4br/S6_weight_trajectories.pdf}

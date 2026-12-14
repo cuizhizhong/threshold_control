@@ -1,44 +1,108 @@
 \Needspace{12\baselineskip}
-\section{西安算例的补充结果}
+\section{实际疫情情景的补充结果}
 \label{sec:sup:xian}
 \subsection{设计阈值的取值}
 \label{sec:sup:threshold-scale}
-西安参数见正文表~\ref{tab:xian_initial_fit}。西安情景按引理~\ref{lem:sup:infected-bound}选取阈值，所用参考取值如下：
+正文第~\ref*{sec:xian}~节的五次实际疫情均按引理~\ref{lem:sup:infected-bound}选取设计阈值。为统一比较，各地区均直接取安全上界等号
+\[
+\theta=\theta_{\max}=\frac{C_{\rm ICU}/N}{p_{\rm ICU}\kappa_I},\qquad \eta=\theta N,
+\]
+所用公共口径如下：
 \begin{enumerate}
-\item 重症监护床位：2021 年全国每 10 万人 $4.75$ 张\cite{Yuan2024ICUBeds}，陕西省 $3.57$ 张\cite[补充文件 1]{Chen2024ICUEquity}；按 $N=\num{13163000}$\cite{XianStat2021}，全国的床位密度对应西安约 $625$ 张；
-\item 需要重症监护的比例：西安定点医院的两项回顾性研究分别纳入 $580$ 例和 $651$ 例成人确诊者，重型和危重型比例分别为 $1.72\%$ 和 $4.3\%$\cite{Yang2022XianDelta,Lv2024XianDelta}。本文取 $3\%$，并按 Angulo 等\cite[补充材料 S4.1]{Angulo2021}的假设，其中 $28\%$ 需要重症监护，得 $p_{\rm ICU}\approx0.0084$；
-\item 西安参数下 $\kappa_I\approx5.63$。
+\item 重症监护床位密度：统一采用 2021 年分省每 10 万人重症监护床位数\cite[补充文件 1]{Chen2024ICUEquity}，五省依次为海南 $3.55$ 张、陕西（西安）$3.57$ 张、江苏（扬州）$4.06$ 张、广东（广州）$4.18$ 张与新疆 $7.69$ 张；
+\item 需要重症监护的比例：2021 年 Delta 疫情取全人群重症比例 $1.8\%$（参照西安队列 $1.72\%$\cite{Yang2022XianDelta}与扬州全队列 $1.75\%$\cite{Zhang2022YangzhouDelta}；住院成人亚组报告的 $4.3\%$\cite{Lv2024XianDelta}偏高），2022 年 Omicron 疫情取上海全人群研究的 $0.27\%$\cite{Chen2022ShanghaiOmicron}。按 Angulo 等\cite[补充材料 S4.1]{Angulo2021}，重症者中 $28\%$ 需要重症监护，得 $p_{\rm ICU}=0.00504$（Delta）与 $0.000756$（Omicron）；
+\item 各地区的 $\kappa_I$ 由当地传播参数按第~\ref{sec:sup:medical-link}~节定义算得。
 \end{enumerate}
-按全国的床位密度换算，$C_{\rm ICU}/(p_{\rm ICU}\kappa_IN)\approx1.004\times10^{-3}$，正文取 $\theta=0.001$，即 $\eta=\num{13163}$。按陕西省的床位密度，这一比例约为 $7.55\times10^{-4}$，介于表~\ref{tab:sup:eta}中 $\eta/N=0.0005$ 与 $0.001$ 两行之间，仅隔离控制的控制时长约为 $171$ 至 $342$ d。上述文献取值仅用于确定阈值的量级，未经当地临床标定。
+以西安为例，按陕西省每 10 万人 $3.57$ 张与常住人口 $N=\num{13163000}$\cite{XianStat2021}，对应重症监护床位约 $470$ 张；结合 $\kappa_I\approx5.631$，得 $\theta_{\max}\approx1.2579\times10^{-3}$（约 $0.126\%$），即 $\eta\approx\num{16558}$ 人。正文第~\ref*{sec:xian}~节及表~\ref{tab:sup:five-regions}、\ref{tab:xian:joint-compare}在计算中均直接使用各地区未截断的 $\theta_{\max}$。上述文献取值用于确定各地区设计阈值的量级，未经当地临床标定。
 
 \FloatBarrier
-\subsection{阈值扫描}
-\label{sec:sup:xian:threshold-scan}
-表~\ref{tab:sup:eta}给出 7 个阈值比例下仅隔离控制的结果，覆盖设计阈值 $\eta/N=0.001$ 的两侧。阈值降低时，启动时的隔离比例变化较小，控制时长与成本近似按阈值的反比增加。
-\begin{table}[htbp]
-\centering\small
-\setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.25}
+\subsection{多地区参数汇总、拟合检验与西安控制细节}
+\label{sec:sup:multi-region}
+正文第~\ref*{sec:xian}~节五次疫情的传播参数与 TDINN 控制函数均取自 He 等\cite[表 1、表 3]{He2023TDINN}，常住人口取相应年份统计公报\cite{XianStat2021,GuangzhouStat2021,YangzhouStat2021,HainanStat2022,XinjiangStat2022}，初始条件统一取 $S_0=N-I_0$ 及 $S_q(0)=I_q(0)=R(0)=0$。以西安为例，案例病例数据由 He、Tang 和 Xiao 提供，观测窗口为 2021 年 12 月 9 日至 2022 年 1 月 17 日的 40 个日区间（社区发现 583 例、隔离发现 1467 例，共 2050 例），TDINN 拟合函数（记为 $c_{\rm D}(t),q_{\rm D}(t)$）为
+\[
+\begin{aligned}
+c_{\rm D}(t)&=(12.8872-3.4625)e^{-(0.0463t)^2}+3.4625,\\
+q_{\rm D}(t)&=(0.3230-0.9844)e^{-(0.0452t)^2}+0.9844,
+\end{aligned}
+\]
+其在 $t=0$ 的值取作常规控制水平 $c_0,q_0$。西安、广州（2021 年 5 月 21 日起 29 d，共 154 例）与扬州（2021 年 7 月 28 日起 30 d，共 570 例）具有完整的社区与隔离两类日病例序列，采用社区与隔离两类病例的日新增及累计数共四项等权均方误差拟合单参数 $I_0$；海南（2022 年 8 月 1 日起 54 d，共 20770 例，其中 23 d 有分类记录）与新疆（2022 年 8 月 4 日起 54 d，共 5895 例，其中 24 d 有分类记录）以非空日社区新增、非空日隔离新增、全程总日新增与全程总累计共四项等权均方误差拟合 $I_0$。两类病例分别对应进入 $I$ 与 $I_q$ 的新增感染，模型日新增取相应速率在日区间上的积分；西安拟合所得 $I_0\approx1.00659\times10^{-3}\ll 1$，这是因为无潜伏期模型在给定参数下初期增长较快，在时间原点与控制函数固定时 $I_0$ 仅作使连续模型与观测数据相符的等效初值。五地在观测窗口末的模型累计与观测总病例相对误差为 $0.8\%$--$6.5\%$（表~\ref{tab:sup:five-regions}，图~\ref{fig:sup:five-regions-fit}）。
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.22}
 \begin{threeparttable}
-\caption{西安参数下不同阈值的仅隔离控制}
-\label{tab:sup:eta}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}S[table-format=1.4{*},table-align-text-after=false]S[table-format=1.4]S[table-format=4.2]S[table-format=4.2]S[table-format=3.2]S[table-format=1.3]@{}}
+\caption{五次中国实际疫情的参数设定、设计阈值与控制结果汇总}
+\label{tab:sup:five-regions}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-{$\eta/N$} & {$q_1$} & {$\Delta t$（d）} & {$t_{\rm end}$（d）} & {$J$（d）} & {$I_{\rm cum}(t_{\rm end})$（$\times10^6$）}\\
+指标 & 西安 & 扬州 & 广州 & 海南 & 新疆\\
 \midrule
-0.0001 & 0.8470 & 1710.66 & 2209.55 & 826.41 & 2.156\\
-0.0002 & 0.8469 & 855.09 & 1243.15 & 412.91 & 2.182\\
-0.0005 & 0.8466 & 341.75 & 620.77 & 164.82 & 2.235\\
-0.0010\tnote{*} & 0.8462 & 170.63 & 389.32 & 82.12 & 2.294\\
-0.0020 & 0.8454 & 85.07 & 258.10 & 40.77 & 2.378\\
-0.0050 & 0.8428 & 33.73 & 163.65 & 15.95 & 2.546\\
-0.0100 & 0.8382 & 16.61 & 123.89 & 7.68 & 2.737\\
+主导毒株（年份） & Delta（2021） & Delta（2021） & Delta（2021） & Omicron（2022） & Omicron（2022）\\
+常住人口 $N$（万） & 1316.30 & 457.70 & 1881.06 & 1027.02 & 2587.00\\
+分省 ICU（张/10 万人） & 3.57 & 4.06 & 4.18 & 3.55 & 7.69\\
+$\beta$ / $q_0$ & 0.1498 / 0.3230 & 0.1493 / 0.4416 & 0.1893 / 0.4199 & 0.1281 / 0.2483 & 0.1977 / 0.7210\\
+$\gamma$ / $\delta_q$（$\mathrm d^{-1}$） & 0.2953 / 0.3531 & 0.2994 / 0.1950 & 0.2337 / 0.2507 & 0.2830 / 0.2737 & 0.1773 / 0.3519\\
+$c_0$（$\mathrm d^{-1}$） / 拟合 $I_0$ & 12.8872 / $1.01\times10^{-3}$ & 13.2506 / 0.899 & 10.8316 / 0.0485 & 10.0992 / 10.06 & 13.0733 / 8.93\\
+总病例相对误差 & $2.4\%$ & $6.5\%$ & $4.3\%$ & $0.8\%$ & $0.8\%$\\
+$R_c$ / $2b$ & 4.43 / 1.151 & 3.69 / 0.950 & 5.09 / 0.941 & 3.44 / 1.311 & 4.07 / 0.448\\
+$\kappa_I$ / $\theta_{\max}$ & 5.63 / $0.126\%$ & 9.61 / $0.084\%$ & 8.25 / $0.101\%$ & 4.69 / $1.001\%$ & 7.84 / $1.297\%$\\
+$\eta$ / $t_1$（d） & \num{16558} / 16.43 & \num{3837} / 10.39 & \num{18918} / 13.48 & \num{102768} / 13.50 & \num{335613} / 20.11\\
+$(r_*,\hat r,r_{\rm dis})$ & $(2.55,2.71,7.50)$ & $(2.41,2.59,4.89)$ & $(2.40,2.59,7.60)$ & $(2.69,2.82,5.46)$ & $(2.15,2.38,2.72)$\\
+\midrule
+\multicolumn{6}{@{}l}{默认权重 $r=2$ 三种控制的时长 $\Delta t$（d）与成本 $J$（d）}\\
+仅隔离：$\Delta t$ / $J$ & 135.54 / 65.16 & 162.39 / 69.37 & 198.19 / 109.69 & 20.02 / 7.06 & 7.58 / 2.82\\
+成本最优：$\Delta t$ / $J$ & 173.28 / 60.79 & 212.38 / 62.57 & 248.96 / 102.74 & 26.68 / 6.40 & 10.33 / 2.33\\
+仅减接触：$\Delta t$ / $J$ & 493.55 / 175.42 & 456.68 / 136.06 & 703.40 / 280.56 & 64.92 / 16.95 & 15.42 / 3.67\\
+\midrule
+\multicolumn{6}{@{}l}{三种代表权重下的退出时刻 $t_2$（d）与切换类型}\\
+$r=2$ & 189.7（连续） & 222.8（连续） & 262.4（连续） & 40.2（连续） & 30.4（连续）\\
+$r=2.63$ & 207.9（内部跳变） & 249.1（直接跳变） & 289.3（直接跳变） & 43.1（连续） & 32.2（直接跳变）\\
+$r=5$ & 300.0（直接跳变） & 380.1（启动即并用） & 428.3（直接跳变） & 57.8（直接跳变） & 34.0（启动即并用）\\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item 注：$q_1=q_c(t_1)$；$J$ 取 $w_q=2$；\tnote{*}为正文采用的设计阈值。
+\item 注：$b=(1-\beta)(1-q_0)$；五地均满足 $2b<S^*/S_c$，故内部拐点充要条件 $1<2b<S^*/S_c$（正文定理~\ref*{thm:s1:inflection}）简化为 $2b>1$；$r_{\rm dis}$ 为仅隔离段在 $S^*$ 处消失的权重比；成本均取 $w_c=1$。
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/new4bv/S4_five_regions_fit.pdf}
+\caption{五地区观测窗口内的日新增病例与模型拟合结果。固定各地的传播参数与 TDINN 控制函数，仅拟合初始感染人数 $I_0$。前三行依次为 (a)(b) 西安、(c)(d) 扬州和 (e)(f) 广州，左、右两列分别给出社区发现和隔离发现的日新增病例。后两行为 (g)(h) 海南和 (i)(j) 新疆，左列为每日新增病例总数，右列按发现途径分类，仅部分日期有分类观测值。黑色空心圆和绿色实线分别为观测值和拟合曲线。在 (h)(j) 中，蓝色空心圆与实线对应社区发现，橙色空心方框与虚线对应隔离发现。}
+\label{fig:sup:five-regions-fit}
+\end{figure}
+
+表~\ref{tab:xian:joint-compare}给出西安参数在默认权重下三种控制的完整对比（与第~\ref{sec:sup:return}~节解除隔离情景对照）。与仅减少接触相比，仅隔离控制截至清零时的总累计感染减少约 $\nrXianSingleDiffM\times10^6$ 人、新增隔离易感者人数增加同样多；成本最优控制先仅隔离约 $41$ d 后转为两者并用（后段最大接触降幅约 $28.2\%$），成本较仅隔离降低约 $6.7\%$、控制时长增加约 $27.8\%$。图~\ref{fig:xian:joint}进一步给出西安参数下成本最优控制的权重相图与五个代表权重剖面：因西安常规隔离比例 $q_0$ 高于基准算例，$b$ 较小，转折权重整体下移至 $r_*\approx\nrCostRcontXian$、$\hat r\approx\nrCostRhatXian$，仅隔离段消失权重约为 $\nrWtXianBToCApx$（例如 $r=4$ 时提前跳入两者并用，接触率一次降低约 $\nrXianWtFourCutPct\%$）。
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{threeparttable}
+\caption{西安参数下三种控制的比较（$w_c=1,w_q=2$）}
+\label{tab:xian:joint-compare}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=3.2]S[table-format=3.2]S[table-format=1.3]S[table-format=1.3]S[table-format=3.2]@{}}
+\toprule
+控制 & {$\Delta t$（d）} & {$t_{\rm end}$（d）} & {$I_{\rm cum}(t_{\rm end})$（$\times10^6$）} & {$\Delta S_q$（$\times10^6$）} & {$J$（d）}\\
+\midrule
+仅减少接触 & 493.55 & 695.67 & 3.807 & 6.535 & 175.42\\
+仅隔离控制 & 135.54 & 337.66 & 2.319 & 8.023 & 65.16\\
+成本最优控制 & 173.28 & 375.40 & 2.475 & 7.866 & 60.79\\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item 注：$\eta\approx\num{16558}$（$\eta/N\approx0.126\%$）；三种控制采用同一完整初值（表~\ref{tab:sup:five-regions}）；$S^*/S_c\approx 4.396$，$S_{\rm sw}/S_c\approx 2.548$。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/new4bv/Main8.pdf}
+\caption{西安参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 颜色、红色点划等高线、实线、标记与插图同正文图~\ref*{fig:joint:phase}(a)，黑色数字标注等高线的 $u_c^*(S)$ 值。(b) 接触率 $c_c^*(S)$；(c) 隔离比例 $q_c^*(S)$，均取 $r=1,2,2.63,4,10$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，点划线为 $c_0$ 与 $q_0$。随时间推进，$S$ 从右向左减小。}
+\label{fig:xian:joint}
+\end{figure}
 
 \FloatBarrier

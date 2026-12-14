@@ -63,6 +63,10 @@ def test_ch4_statements_and_corollary_lead():
     assert '两个允许控制' not in ch4
     lead = '下面的推论说明这两段对各控制相同，整个疫情的差别就是阈值控制期的差别。'
     assert ch4.index(lead) < ch4.index(r'\label{cor:joint:whole-epidemic}')
+    # NEW-4bw：删去第 4.2 节末尾未再提及的凸组合构造句
+    if (RES / 'new4bw_fig2.json').exists():
+        assert '凸组合' not in ch4
+        return
     # 章末凸组合一句写出表达式；追加第 22 节：同时写明是接触率的凸组合；NEW-4bm 第 6 节：补 (S)
     bm6 = (ROOT / 'paper/revision_notes/NEW_4bm_proofs.md').exists() and '## 6 ' in text('paper/revision_notes/NEW_4bm_proofs.md')
     expr = (r'$c_c(S)' if bm6 else r'$c_c') + r'=\alpha c_0+(1-\alpha)\frac{c_0S_c}{S}$'

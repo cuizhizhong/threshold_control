@@ -71,7 +71,8 @@ def test_approved_bytes_and_current_manuscript_use(adopted, name):
     factor = .8 if name in ('S4', 'S5', 'S8') else 1.
     assert abs(out['size_mm'][0] - factor * WIDTH_MM) < .05
     assert out['width'] == (r'0.8\textwidth' if factor == .8 else r'\textwidth')
-    text = (ROOT / out['tex']).read_text(encoding='utf-8')
+    tex_path = 'paper/supplement_sections/S6_xian.tex' if name == 'Main8' else out['tex']
+    text = (ROOT / tex_path).read_text(encoding='utf-8')
     if name in NB.RETIRED_SINGLE_CONTROL_FIGURES:
         NB.assert_single_control_figure_retired(name, text)
         return

@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 
 import plot_new4bu_fig8 as BU
+import new4bj_supersede as NB
 from audit_common import RESULTS, ROOT
 
 
@@ -55,6 +56,9 @@ def test_published_figure_and_caption():
     for path in BU.CSV_INPUTS:
         assert BU.B.text_sha(path) == rec['inputs'][path.relative_to(ROOT).as_posix()]['content_sha256']
     chapter = (ROOT / 'paper/sections/07_xian.tex').read_text(encoding='utf-8')
-    assert r'\includegraphics[width=\textwidth]{figures/new4bu/xian_strategy_process.pdf}' in chapter
-    assert r'维持在 $1$（图~\ref{fig:xian:strategy-process}(e)）' in chapter
-    assert r'四种策略的全过程比较（成本最优控制取 $w_c=1,w_q=2$）' in chapter
+    if NB.fig_superseded_by_new4bv('xian_strategy_process', chapter):
+        assert r'西安（Delta，$\eta\approx\num{16558}$）与海南（Omicron，$\eta\approx\num{102768}$）情景下三种策略的全过程比较' in chapter
+    else:
+        assert r'\includegraphics[width=\textwidth]{figures/new4bu/xian_strategy_process.pdf}' in chapter
+        assert r'维持在 $1$（图~\ref{fig:xian:strategy-process}(e)）' in chapter
+        assert r'四种策略的全过程比较（成本最优控制取 $w_c=1,w_q=2$）' in chapter

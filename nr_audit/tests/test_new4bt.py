@@ -6,6 +6,7 @@ import re
 import pytest
 
 from conftest import SRC
+import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
 RECEIPT = SRC.HERE / 'results/new4bt_s5_return.json'
@@ -51,13 +52,13 @@ def test_trajectories_match_return14_summary():
 
 def test_s5_text_and_figure_references():
     s5 = text('paper/supplement_sections/S7_return.tex')
+    assert '{figures/new4bt/S5_return_controls.pdf}' in s5 or NB.fig_superseded_by_new4bv('S5_return_controls', s5)
     for snippet in (
-        '{figures/new4bt/S5_return_controls.pdf}',
         r'\label{fig:sup:return-controls}',
         r'图~\ref{fig:sup:return-controls}',
         r'由于 $\omega S_q$ 仍向 $S$ 补充易感者',
         r'当 $\omega>0$ 时，$\dot S$ 依赖 $S_q$',
-        r'正文表~\ref{tab:joint:compare}、\ref{tab:xian:joint-compare}',
+        r'正文表~\ref*{tab:joint:compare}与表~\ref{tab:xian:joint-compare}',
         r'\nrRwBaseQDtNoret',
         r'\nrRwXianQDtNoret',
         r'\nrRwBaseDiffPctNoret',

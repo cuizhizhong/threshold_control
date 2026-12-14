@@ -49,7 +49,6 @@ TAB={
 'tab:sup:fit':(f'{A}/fit_reconstruction.json;真实数据/Xianguankong.xlsx','nr_audit/audit_fit.py'),
 'tab:sup:initial':(f'{D}/xian/S2_window.csv;{D}/xian/S2_difference.json;{A}/fit_reconstruction.json','nr_audit/audit_fit.py'),
 'tab:sup:ic':(f'{A}/initial_condition.json','nr_audit/audit_initial_condition.py'),
-'tab:sup:eta':(f'{D}/xian/eta_scan.csv;{A}/regression.json','nr_audit/audit_baseline.py'),
 'tab:sup:convergence':(f'{A}/convergence.json','nr_audit/audit_convergence.py'),
 'tab:joint:weight-transitions':(f'{A}/weight_brackets.json','nr_audit/audit_weights.py'),
 'tab:sup:return:cinf':(f'{A}/noreturn_inf_crosscheck.json','nr_audit/audit_noreturn_inf.py'),

@@ -1,7 +1,7 @@
 {
  "path": "paper/generated/nr_numbers.tex",
- "raw_sha256": "3a94e4fbdb6656ec10f736fcfdf60477add8979b2f7fcee464e53d92aed29698",
- "content_sha256": "bf9c926b9bc6831c4fae3ec18ea8fb9955106080693dc1218714981df9d8edca",
+ "raw_sha256": "31fbfd6c7ff063ef44ee5bdabf59f139b3ce729e05118ddd6d5fe1ca31365ceb",
+ "content_sha256": "0a1d670c818e8738a5a6a9f6a180963134b8c9d5c38c430ec95b0f8c635919de",
  "policy": "sha256(bytes.replace(CRLF, LF)); preserve all other bytes",
  "authorization": "AGENTS.md N33（NEW-4w）；N41（NEW-4am）追加两个宏；N44（NEW-4ap）追加四个宏，收敛宏不再计入能力代表点；N48（NEW-4at）收敛宏不再计入显式族 alpha = 0.5",
  "n_macros": 160

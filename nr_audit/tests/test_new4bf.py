@@ -9,6 +9,8 @@ AU16_GONE = {'$f$ 在允许区域上连续。', '得到相应的允许控制，�
 AU13 = '## 13 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
 # NEW-4au 追加第 14 节（N49）：A.6 证明压缩
 AU14 = '## 14 ' in (ROOT / 'paper/revision_notes/NEW_4au_ch4.md').read_text(encoding='utf-8')
+BW = (SRC.HERE / 'results/new4bw_fig2.json').exists()
+BW_GONE = {'另外两个偏导数为', '上述积分的闭式表达式见附录'}
 
 
 def text(rel):
@@ -33,7 +35,7 @@ def test_appendix_terms():
               '两种单控制对应的 $f(S,c)$ 均严格大于该状态上的最小值',
               '再由定理~\\ref{thm:joint:representation}(i)的一一对应，成本最优控制在几乎处处相等的意义下唯一，即得 (i)(ii)。',
               '因此两者的最优取值均随 $r$ 不增', '$p_1$、$p_2$ 均属于两个状态的允许区间'):
-        assert s in a or (AU16 and s in AU16_GONE), s
+        assert s in a or (AU16 and s in AU16_GONE) or (BW and s in BW_GONE), s
     for gone in ('只有流入，流入', '完整表达', '初等表达', '可测对应', '两个方向的复合', '再证 (i) 的反方向',
                  '连续有限', '产生可行时间控制', '正长度区间', '成本密度', '即得逐状态结论', '在两个状态上都允许'):
         assert gone not in a, gone

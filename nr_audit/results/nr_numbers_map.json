@@ -1,296 +1,296 @@
 {
- "generated": "2026-11-16T10:23:46",
- "git_head": "fa7787aa864d2f38b5e3b4d007be2aab1ee9c0a3",
+ "generated": "2026-12-14T00:47:14",
+ "git_head": "fd2fc39c11b7955e1a5a2cc172e0431047114cb7",
  "tex": "paper/generated/nr_numbers.tex",
  "n_macros": 160,
  "macros": [
   {
    "macro": "\\nrICtOneLow",
-   "value": 18.480643440906373,
-   "display": "18.48",
+   "value": 18.70925683108692,
+   "display": "18.71",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=0.1].t1",
-   "meaning": "西安（η = 0.001N）仅隔离控制的启动时刻 t1，I0 为拟合值的 0.1 倍"
+   "meaning": "西安（θ_max ≈ 0.126%）仅隔离控制的启动时刻 t1，I0 为拟合值的 0.1 倍"
   },
   {
    "macro": "\\nrICtOneFit",
-   "value": 16.20457506824413,
-   "display": "16.20",
+   "value": 16.4331884583342,
+   "display": "16.43",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=1.0].t1",
-   "meaning": "西安（η = 0.001N）仅隔离控制的启动时刻 t1，I0 为拟合值的 1 倍"
+   "meaning": "西安（θ_max ≈ 0.126%）仅隔离控制的启动时刻 t1，I0 为拟合值的 1 倍"
   },
   {
    "macro": "\\nrICtOneHigh",
-   "value": 13.928506643943718,
-   "display": "13.93",
+   "value": 14.15712003312941,
+   "display": "14.16",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=10.0].t1",
-   "meaning": "西安（η = 0.001N）仅隔离控制的启动时刻 t1，I0 为拟合值的 10 倍"
+   "meaning": "西安（θ_max ≈ 0.126%）仅隔离控制的启动时刻 t1，I0 为拟合值的 10 倍"
   },
   {
    "macro": "\\nrICtOneShift",
-   "value": 2.2760684243004103,
+   "value": 2.276068425204791,
    "display": "2.28",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.t1_max_abs_shift",
-   "meaning": "I0 改为 0.1 或 10 倍时 t1 的最大变化（η = 0.001N，两种控制相同）"
+   "meaning": "I0 改为 0.1 或 10 倍时 t1 的最大变化（θ_max ≈ 0.126%，两种控制相同）"
   },
   {
    "macro": "\\nrICMaxRelSstar",
-   "value": 3.054106343719143e-09,
+   "value": 3.059666945345572e-09,
    "display": "3.1\\times10^{-9}",
    "unit": "",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.max_abs_relative_change.S_star",
-   "meaning": "六条轨迹中 S_star 相对拟合初值的最大相对变化（η = 0.001N）"
+   "meaning": "六条轨迹中 S_star 相对拟合初值的最大相对变化（θ_max ≈ 0.126%）"
   },
   {
    "macro": "\\nrICMaxRelDt",
-   "value": 1.597826068391214e-09,
+   "value": 1.6022525388381926e-09,
    "display": "1.6\\times10^{-9}",
    "unit": "",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.max_abs_relative_change.dt",
-   "meaning": "六条轨迹中 dt 相对拟合初值的最大相对变化（η = 0.001N）"
+   "meaning": "六条轨迹中 dt 相对拟合初值的最大相对变化（θ_max ≈ 0.126%）"
   },
   {
    "macro": "\\nrICMaxRelJ",
-   "value": 4.2502511350731344e-09,
+   "value": 4.263707031825987e-09,
    "display": "4.3\\times10^{-9}",
    "unit": "",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.max_abs_relative_change.J",
-   "meaning": "六条轨迹中 J 相对拟合初值的最大相对变化（η = 0.001N）"
+   "meaning": "六条轨迹中 J 相对拟合初值的最大相对变化（θ_max ≈ 0.126%）"
   },
   {
    "macro": "\\nrICMaxRelTotal",
-   "value": 4.54219010477946e-09,
+   "value": 4.494599228207675e-09,
    "display": "4.5\\times10^{-9}",
    "unit": "",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.max_abs_relative_change.total_infections_to_clearance",
-   "meaning": "六条轨迹中 total_infections_to_clearance 相对拟合初值的最大相对变化（η = 0.001N）"
+   "meaning": "六条轨迹中 total_infections_to_clearance 相对拟合初值的最大相对变化（θ_max ≈ 0.126%）"
   },
   {
    "macro": "\\nrICtabQLowTOne",
-   "value": 18.480643440906373,
-   "display": "18.48",
+   "value": 18.70925683108692,
+   "display": "18.71",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=0.1].t1",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 0.1 倍，t1"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 0.1 倍，t1"
   },
   {
    "macro": "\\nrICtabQLowDt",
-   "value": 170.6301096099622,
-   "display": "170.6301",
+   "value": 135.5449175045704,
+   "display": "135.5449",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=0.1].dt",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 0.1 倍，dt"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 0.1 倍，dt"
   },
   {
    "macro": "\\nrICtabQLowJ",
-   "value": 82.11923293714506,
-   "display": "82.119",
+   "value": 65.16266480358873,
+   "display": "65.163",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=0.1].J",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 0.1 倍，J"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 0.1 倍，J"
   },
   {
    "macro": "\\nrICtabQLowTend",
-   "value": 391.5934634373579,
-   "display": "391.59",
+   "value": 339.93972831971155,
+   "display": "339.94",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=0.1].t_end",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 0.1 倍，t_end"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 0.1 倍，t_end"
   },
   {
    "macro": "\\nrICtabQFitTOne",
-   "value": 16.20457506824413,
-   "display": "16.20",
+   "value": 16.4331884583342,
+   "display": "16.43",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=1.0].t1",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 1 倍，t1"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 1 倍，t1"
   },
   {
    "macro": "\\nrICtabQFitDt",
-   "value": 170.63010963722596,
-   "display": "170.6301",
+   "value": 135.54491752628815,
+   "display": "135.5449",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=1.0].dt",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 1 倍，dt"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 1 倍，dt"
   },
   {
    "macro": "\\nrICtabQFitJ",
-   "value": 82.119232969712,
-   "display": "82.119",
+   "value": 65.16266482950945,
+   "display": "65.163",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=1.0].J",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 1 倍，J"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 1 倍，J"
   },
   {
    "macro": "\\nrICtabQFitTend",
-   "value": 389.31739509195944,
-   "display": "389.32",
+   "value": 337.66365996867654,
+   "display": "337.66",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=1.0].t_end",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 1 倍，t_end"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 1 倍，t_end"
   },
   {
    "macro": "\\nrICtabQHighTOne",
-   "value": 13.928506643943718,
-   "display": "13.93",
+   "value": 14.15712003312941,
+   "display": "14.16",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=10.0].t1",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 10 倍，t1"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 10 倍，t1"
   },
   {
    "macro": "\\nrICtabQHighDt",
-   "value": 170.6301099098632,
-   "display": "170.6301",
+   "value": 135.54491774346533,
+   "display": "135.5449",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=10.0].dt",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 10 倍，dt"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 10 倍，dt"
   },
   {
    "macro": "\\nrICtabQHighJ",
-   "value": 82.11923329538179,
-   "display": "82.119",
+   "value": 65.16266508871676,
+   "display": "65.163",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=10.0].J",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 10 倍，J"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 10 倍，J"
   },
   {
    "macro": "\\nrICtabQHighTend",
-   "value": 387.04132694029624,
-   "display": "387.04",
+   "value": 335.38759176064895,
+   "display": "335.39",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=q_only,factor=10.0].t_end",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：q_only，I0 为拟合值的 10 倍，t_end"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：q_only，I0 为拟合值的 10 倍，t_end"
   },
   {
    "macro": "\\nrICtabOLowTOne",
-   "value": 18.480643440906373,
-   "display": "18.48",
+   "value": 18.70925683108692,
+   "display": "18.71",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=0.1].t1",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 0.1 倍，t1"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 0.1 倍，t1"
   },
   {
    "macro": "\\nrICtabOLowDt",
-   "value": 218.10274430453117,
-   "display": "218.1027",
+   "value": 173.28391938818226,
+   "display": "173.2839",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=0.1].dt",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 0.1 倍，dt"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 0.1 倍，dt"
   },
   {
    "macro": "\\nrICtabOLowJ",
-   "value": 76.62365764700634,
-   "display": "76.624",
+   "value": 60.793884187968196,
+   "display": "60.794",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=0.1].J",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 0.1 倍，J"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 0.1 倍，J"
   },
   {
    "macro": "\\nrICtabOLowTend",
-   "value": 439.0660981319269,
-   "display": "439.07",
+   "value": 377.67873020332337,
+   "display": "377.68",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=0.1].t_end",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 0.1 倍，t_end"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 0.1 倍，t_end"
   },
   {
    "macro": "\\nrICtabOFitTOne",
-   "value": 16.20457506824413,
-   "display": "16.20",
+   "value": 16.4331884583342,
+   "display": "16.43",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=1.0].t1",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 1 倍，t1"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 1 倍，t1"
   },
   {
    "macro": "\\nrICtabOFitDt",
-   "value": 218.10274433179487,
-   "display": "218.1027",
+   "value": 173.28391940989997,
+   "display": "173.2839",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=1.0].dt",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 1 倍，dt"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 1 倍，dt"
   },
   {
    "macro": "\\nrICtabOFitJ",
-   "value": 76.6236576795733,
-   "display": "76.624",
+   "value": 60.79388421388892,
+   "display": "60.794",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=1.0].J",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 1 倍，J"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 1 倍，J"
   },
   {
    "macro": "\\nrICtabOFitTend",
-   "value": 436.79002978652835,
-   "display": "436.79",
+   "value": 375.40266185228836,
+   "display": "375.40",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=1.0].t_end",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 1 倍，t_end"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 1 倍，t_end"
   },
   {
    "macro": "\\nrICtabOHighTOne",
-   "value": 13.928506643943718,
-   "display": "13.93",
+   "value": 14.15712003312941,
+   "display": "14.16",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=10.0].t1",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 10 倍，t1"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 10 倍，t1"
   },
   {
    "macro": "\\nrICtabOHighDt",
-   "value": 218.10274460443216,
-   "display": "218.1027",
+   "value": 173.28391962707715,
+   "display": "173.2839",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=10.0].dt",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 10 倍，dt"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 10 倍，dt"
   },
   {
    "macro": "\\nrICtabOHighJ",
-   "value": 76.62365800524309,
-   "display": "76.624",
+   "value": 60.793884473096234,
+   "display": "60.794",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=10.0].J",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 10 倍，J"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 10 倍，J"
   },
   {
    "macro": "\\nrICtabOHighTend",
-   "value": 434.5139616348652,
-   "display": "434.51",
+   "value": 373.12659364426077,
+   "display": "373.13",
    "unit": "d",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "initial_condition.rows[law=opt,factor=10.0].t_end",
-   "meaning": "西安（η = 0.001N）固定人口初值诊断：opt，I0 为拟合值的 10 倍，t_end"
+   "meaning": "西安（θ_max ≈ 0.126%）固定人口初值诊断：opt，I0 为拟合值的 10 倍，t_end"
   },
   {
    "macro": "\\nrFitMseCommNew",
@@ -474,30 +474,30 @@
   },
   {
    "macro": "\\nrWtXianBToCLo",
-   "value": 7.510836975957936,
-   "display": "7.5108",
+   "value": 7.496104711275057,
+   "display": "7.4961",
    "unit": "",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "weights.B_to_C.lo",
-   "meaning": "xian（η = 0.001N）：结构由 B 变为 C 的 r 括区下端（宽度 < 1e-3）"
+   "meaning": "xian（θ_max ≈ 0.126%）：结构由 B 变为 C 的 r 括区下端（宽度 < 1e-3）"
   },
   {
    "macro": "\\nrWtXianBToCHi",
-   "value": 7.5117587032625455,
-   "display": "7.5118",
+   "value": 7.4970246306412625,
+   "display": "7.4970",
    "unit": "",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "weights.B_to_C.hi",
-   "meaning": "xian（η = 0.001N）：结构由 B 变为 C 的 r 括区上端（宽度 < 1e-3）"
+   "meaning": "xian（θ_max ≈ 0.126%）：结构由 B 变为 C 的 r 括区上端（宽度 < 1e-3）"
   },
   {
    "macro": "\\nrWtXianBToCApx",
-   "value": 7.511297839610241,
-   "display": "7.51",
+   "value": 7.4965646709581595,
+   "display": "7.50",
    "unit": "",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "mean(weights.B_to_C.lo, hi)",
-   "meaning": "xian（η = 0.001N）：结构由 B 变为 C 的 r 括区中点取两位小数（正文用语“约”）"
+   "meaning": "xian（θ_max ≈ 0.126%）：结构由 B 变为 C 的 r 括区中点取两位小数（正文用语“约”）"
   },
   {
    "macro": "\\nrConvTolMaxRel",
@@ -1023,12 +1023,12 @@
   },
   {
    "macro": "\\nrCostGapOneXian",
-   "value": 2.9993829660921456,
+   "value": 3.004865537622936,
    "display": "3.0",
    "unit": "%",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "weights.r1.gap_percent",
-   "meaning": "xian（η = 0.001N）：r = 1 时 100(1 - J_min/J_q-only)"
+   "meaning": "xian（θ_max ≈ 0.126%）：r = 1 时 100(1 - J_min/J_q-only)"
   },
   {
    "macro": "\\nrRwBaseQDt",
@@ -1212,237 +1212,237 @@
   },
   {
    "macro": "\\nrRwXianQDt",
-   "value": 815.2979305936747,
-   "display": "815.3",
+   "value": 656.0491773647273,
+   "display": "656.0",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.q_only.duration",
-   "meaning": "xian，1/ω = 14 d：仅隔离控制的控制时长"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：仅隔离控制的控制时长"
   },
   {
    "macro": "\\nrRwXianQJ",
-   "value": 409.39004372219557,
-   "display": "409.39",
+   "value": 320.8384378331556,
+   "display": "320.84",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.q_only.J",
-   "meaning": "xian，1/ω = 14 d：仅隔离控制的成本 J（w_c = 1、w_q = 2）"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：仅隔离控制的成本 J（w_c = 1、w_q = 2）"
   },
   {
    "macro": "\\nrRwXianQInf",
-   "value": 10.41717508214007,
-   "display": "10.4172",
+   "value": 10.430132100898351,
+   "display": "10.4301",
    "unit": "10^6 人",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.q_only.C_Tcut",
-   "meaning": "xian，1/ω = 14 d：仅隔离控制计至 T_cut 的累计新增感染"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：仅隔离控制计至 T_cut 的累计新增感染"
   },
   {
    "macro": "\\nrRwXianODt",
-   "value": 1002.8669793766059,
-   "display": "1002.9",
+   "value": 799.4494185818656,
+   "display": "799.4",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.optimization.cost.final_replay.duration",
-   "meaning": "xian，1/ω = 14 d：回流下的成本最优控制的控制时长"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：回流下的成本最优控制的控制时长"
   },
   {
    "macro": "\\nrRwXianOJ",
-   "value": 369.2355637932741,
-   "display": "369.24",
+   "value": 290.19422535557203,
+   "display": "290.19",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.optimization.cost.final_replay.J",
-   "meaning": "xian，1/ω = 14 d：回流下的成本最优控制的成本 J（w_c = 1、w_q = 2）"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：回流下的成本最优控制的成本 J（w_c = 1、w_q = 2）"
   },
   {
    "macro": "\\nrRwXianOInf",
-   "value": 10.417908906310208,
-   "display": "10.4179",
+   "value": 10.431225694273184,
+   "display": "10.4312",
    "unit": "10^6 人",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.optimization.cost.final_replay.C_Tcut",
-   "meaning": "xian，1/ω = 14 d：回流下的成本最优控制计至 T_cut 的累计新增感染"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：回流下的成本最优控制计至 T_cut 的累计新增感染"
   },
   {
    "macro": "\\nrRwXianMDt",
-   "value": 930.2375564655371,
-   "display": "930.2",
+   "value": 748.1134694335942,
+   "display": "748.1",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.opt_noreturn.duration",
-   "meaning": "xian，1/ω = 14 d：无回流成本最优律的控制时长"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：无回流成本最优律的控制时长"
   },
   {
    "macro": "\\nrRwXianMJ",
-   "value": 374.23973226640925,
-   "display": "374.24",
+   "value": 293.5209268004114,
+   "display": "293.52",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.opt_noreturn.J",
-   "meaning": "xian，1/ω = 14 d：无回流成本最优律的成本 J（w_c = 1、w_q = 2）"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：无回流成本最优律的成本 J（w_c = 1、w_q = 2）"
   },
   {
    "macro": "\\nrRwXianMInf",
-   "value": 10.417920866088615,
-   "display": "10.4179",
+   "value": 10.431249237380483,
+   "display": "10.4312",
    "unit": "10^6 人",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.opt_noreturn.C_Tcut",
-   "meaning": "xian，1/ω = 14 d：无回流成本最优律计至 T_cut 的累计新增感染"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：无回流成本最优律计至 T_cut 的累计新增感染"
   },
   {
    "macro": "\\nrRwXianCDt",
-   "value": 1744.5408745696955,
-   "display": "1744.5",
+   "value": 1380.6851522145582,
+   "display": "1380.7",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.c_only.duration",
-   "meaning": "xian，1/ω = 14 d：仅减少接触的控制时长"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：仅减少接触的控制时长"
   },
   {
    "macro": "\\nrRwXianCJ",
-   "value": 616.644728642859,
-   "display": "616.64",
+   "value": 486.56980950964663,
+   "display": "486.57",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.c_only.J",
-   "meaning": "xian，1/ω = 14 d：仅减少接触的成本 J（w_c = 1、w_q = 2）"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：仅减少接触的成本 J（w_c = 1、w_q = 2）"
   },
   {
    "macro": "\\nrRwXianCInf",
-   "value": 10.41838396492014,
-   "display": "10.4184",
+   "value": 10.431983813907474,
+   "display": "10.4320",
    "unit": "10^6 人",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.c_only.C_Tcut",
-   "meaning": "xian，1/ω = 14 d：仅减少接触计至 T_cut 的累计新增感染"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：仅减少接触计至 T_cut 的累计新增感染"
   },
   {
    "macro": "\\nrRwXianFrontPct",
-   "value": 16.875,
-   "display": "17",
+   "value": 15.625,
+   "display": "16",
    "unit": "%",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.optimization.cost.final.profile.first_tau_below_0p99",
-   "meaning": "xian：回流下成本最优控制 λ 首次低于 0.99 的控制期比例（仅隔离前段）"
+   "meaning": "xian（θ_max ≈ 0.126%）：回流下成本最优控制 λ 首次低于 0.99 的控制期比例（仅隔离前段）"
   },
   {
    "macro": "\\nrRwXianMigGapPct",
-   "value": 1.3552780294849631,
-   "display": "1.4",
+   "value": 1.1463706559850406,
+   "display": "1.1",
    "unit": "%",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.answers.Q3_cost.gap_noreturn_law_percent",
-   "meaning": "xian：沿用无回流成本最优律比回流下最低成本高出的百分比"
+   "meaning": "xian（θ_max ≈ 0.126%）：沿用无回流成本最优律比回流下最低成本高出的百分比"
   },
   {
    "macro": "\\nrRwXianL",
    "value": 10.188874587407744,
    "display": "10.19",
    "unit": "10^6 人",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.L",
    "meaning": "xian：U(0) - S_c"
   },
   {
    "macro": "\\nrRwXianDiffPct",
-   "value": 0.011604708287404897,
-   "display": "0.01",
+   "value": 0.017753495269379194,
+   "display": "0.02",
    "unit": "%",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.references.{c_only,q_only}.C_Tcut",
-   "meaning": "xian，1/ω = 14 d：仅减少接触比仅隔离控制多出的累计感染（%）"
+   "meaning": "xian（θ_max ≈ 0.126%），1/ω = 14 d：仅减少接触比仅隔离控制多出的累计感染（%）"
   },
   {
    "macro": "\\nrRwXianDiffPctNoret",
-   "value": 65.02259351886102,
-   "display": "65",
+   "value": 64.18864811571478,
+   "display": "64",
    "unit": "%",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "noreturn.xian.rows.{c_only,q_only}.total_to_clearance",
-   "meaning": "xian，无回流：仅减少接触比仅隔离控制多出的累计感染（%，计至清零）"
+   "meaning": "xian（θ_max ≈ 0.126%），无回流：仅减少接触比仅隔离控制多出的累计感染（%，计至清零）"
   },
   {
    "macro": "\\nrRwXianQDtNoret",
-   "value": 170.63010963722596,
-   "display": "170.63",
+   "value": 135.54491752628815,
+   "display": "135.54",
    "unit": "d",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "noreturn.xian.rows.q_only.dt",
-   "meaning": "xian，无回流：仅隔离控制的控制时长"
+   "meaning": "xian（θ_max ≈ 0.126%），无回流：仅隔离控制的控制时长"
   },
   {
    "macro": "\\nrRwXianUMin",
-   "value": 0.9228313047532295,
+   "value": 0.9182585826567234,
    "display": "0.92",
    "unit": "",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.*.U_Tcut_over_Sc（最小）",
-   "meaning": "xian：各轨迹终止时 (S+S_q)/S_c 的最小值"
+   "meaning": "xian（θ_max ≈ 0.126%）：各轨迹终止时 (S+S_q)/S_c 的最小值"
   },
   {
    "macro": "\\nrRwXianUMax",
-   "value": 0.92323777139895,
+   "value": 0.9188811902313105,
    "display": "0.92",
    "unit": "",
-   "source": "nr_audit/results/new4w/return14_summary.json",
+   "source": "nr_audit/results/new4bv/return14_summary.json",
    "field": "cases.xian.*.U_Tcut_over_Sc（最大）",
-   "meaning": "xian：各轨迹终止时 (S+S_q)/S_c 的最大值"
+   "meaning": "xian（θ_max ≈ 0.126%）：各轨迹终止时 (S+S_q)/S_c 的最大值"
   },
   {
    "macro": "\\nrXianCutContactPct",
-   "value": 77.28249330886025,
+   "value": 77.25054040310648,
    "display": "77.3",
    "unit": "%",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
    "field": "region.contact_line",
-   "meaning": "xian（η = 0.001N）：仅减少接触在启动时须把接触率降低的百分比，100(1 - S_c/S^*)"
+   "meaning": "xian（θ_max ≈ 0.126%）：仅减少接触在启动时须把接触率降低的百分比，100(1 - S_c/S^*)"
   },
   {
    "macro": "\\nrXianSingleDiffM",
-   "value": 1.4915784342116494,
+   "value": 1.4882574556023143,
    "display": "1.49",
    "unit": "10^6 人",
-   "source": "nr_audit/results/new4w/xian_theta001.json",
-   "field": "laws.c_only.total_to_clearance - laws.q_only.total_to_clearance（= laws.q_only.dSq - laws.c_only.dSq）",
-   "meaning": "xian（η = 0.001N）：仅减少接触比仅隔离控制多出的总累计新增感染，也等于后者多隔离的未感染者人数"
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
+   "field": "laws.c_only.total_to_clearance - laws.q_only.total_to_clearance",
+   "meaning": "xian（θ_max ≈ 0.126%）：仅减少接触比仅隔离控制多出的总累计新增感染，也等于后者多隔离的未感染者人数"
   },
   {
    "macro": "\\nrXianWtFourSwitch",
-   "value": 2.986504216815714,
+   "value": 2.9865042168157117,
    "display": "2.99",
    "unit": "",
-   "source": "nr_audit/results/new4ap_fig8.json",
-   "field": "readings[r=4].jumps[0].z",
-   "meaning": "xian：r = 4 时仅隔离段结束（由仅隔离控制跳入两者并用）处的 S/S_c"
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
+   "field": "extra.r4_jump_z",
+   "meaning": "xian（θ_max ≈ 0.126%）：r = 4 时仅隔离段结束处的 S/S_c"
   },
   {
    "macro": "\\nrXianWtFourCutPct",
-   "value": 55.950503477952815,
+   "value": 55.950503450137056,
    "display": "56",
    "unit": "%",
-   "source": "nr_audit/results/new4ap_fig8.json",
-   "field": "100(1 - readings[r=4].jumps[0].x_left)",
-   "meaning": "xian：r = 4 时跳变后接触率比常规水平降低的百分比"
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
+   "field": "extra.r4_jump_cut_pct",
+   "meaning": "xian（θ_max ≈ 0.126%）：r = 4 时跳变后接触率比常规水平降低的百分比"
   },
   {
    "macro": "\\nrXianWtTenCutPct",
-   "value": 74.86737294658566,
+   "value": 74.83347900986348,
    "display": "75",
    "unit": "%",
-   "source": "nr_audit/results/new4ap_fig8.json",
-   "field": "100(1 - readings[r=10].start_c_over_c0)",
-   "meaning": "xian：r = 10 时启动时接触率比常规水平降低的百分比（没有仅隔离段）"
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
+   "field": "extra.r10_start_cut_pct",
+   "meaning": "xian（θ_max ≈ 0.126%）：r = 10 时启动时接触率比常规水平降低的百分比"
   },
   {
    "macro": "\\nrXianWtTenStartQ",
-   "value": 0.3880563302349951,
+   "value": 0.38802092855293135,
    "display": "0.39",
    "unit": "",
-   "source": "nr_audit/results/new4ap_fig8.json",
-   "field": "readings[r=10].start_q",
-   "meaning": "xian：r = 10 时启动时的隔离比例"
+   "source": "nr_audit/results/new4bv/xian_theta_delta1p8.json",
+   "field": "extra.r10_start_q",
+   "meaning": "xian（θ_max ≈ 0.126%）：r = 10 时启动时的隔离比例"
   }
  ]
 }

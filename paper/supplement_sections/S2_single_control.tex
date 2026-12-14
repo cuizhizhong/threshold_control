@@ -3,7 +3,7 @@
 
 \subsection{参数影响}
 \label{sec:sup:contact-theory}
-参数与偏导数的约定同正文第~\ref{sec:scaling-theory}~节。常规接触率首先决定控制是否被触发。
+参数与偏导数的约定同正文第~\ref*{sec:scaling-theory}~节。常规接触率首先决定控制是否被触发。
 \begin{lemma}
 \label{lem:s1:trigger-boundary}
 固定其余参数，设 $I_0<\eta<I_0+\beta_2^0S_0/\beta_1^0$，则存在唯一的触发边界 $c_{0,\min}(\eta)$，满足
@@ -55,7 +55,7 @@ I_{\max}^{0}\bigl(c_{0,\min}(\eta)\bigr)=\eta,
 \[
 \frac{\partial I(S;c_0)}{\partial c_0}=-\frac{\rho_1}{c_0}\ln\frac{S}{S_0}>0.
 \]
-在式\eqref{eq:s1:t1}中，积分前的系数 $1/\beta_1^0$ 随 $c_0$ 下降；由引理~\ref{lem:s1:Sstar-sensitivity}，下限 $S^*$ 随 $c_0$ 上升；由上式，被积函数 $\frac{1}{S\,I(S;c_0)}$ 也随 $c_0$ 下降。逐项求导均给出负项，故 $\partial t_1/\partial c_0<0$。对式\eqref{eq:s1:qmax}求导，得
+在式\eqref{eq:s1:t1}中，积分前的系数 $1/\beta_1^0$ 随 $c_0$ 下降；由引理~\ref*{lem:s1:Sstar-sensitivity}，下限 $S^*$ 随 $c_0$ 上升；由上式，被积函数 $\frac{1}{S\,I(S;c_0)}$ 也随 $c_0$ 下降。逐项求导均给出负项，故 $\partial t_1/\partial c_0<0$。对式\eqref{eq:s1:qmax}求导，得
 \[
 \frac{\partial q_1}{\partial c_0}
 =\frac{\gamma N}{\beta c_0^2(S^*)^2}
@@ -83,15 +83,15 @@ $\Delta t$ 在 $(c_{0,\min}(\eta),\infty)$ 内为正且连续，两端极限为�
 \FloatBarrier
 \subsection{基准参数扫描}
 \label{sec:sup:baseline-scan}
-除 $c_0$ 与 $\eta/N$ 外，本小节其余参数均取基准值（正文图~\ref{fig:scenario1:single-sim}）。常规接触率对控制时长的影响不是单调的（命题~\ref{prop:contact-effects}，图~\ref{fig:scenario1_summary_c0}）。$c_0$ 越大，常规轨迹越早触及阈值，$S^*$ 与 $q_1$ 越高；在图示四个阈值下，控制时长均随 $c_0$ 先增后减，例如 $\eta/N=2\%$ 时在 $c_0\approx4.6\ \mathrm d^{-1}$ 处取得极大值约 $20.28$ d。当 $c_0\le c_{0,\min}(\eta)$（式\eqref{eq:s1:c0-min-def}）时，无需加强干预；$\eta/N$ 由 $0.2\%$ 升至 $2\%$ 时，该边界由约 $2.39$ 增至约 $2.86\ \mathrm d^{-1}$。
+除 $c_0$ 与 $\eta/N$ 外，本小节其余参数均取基准值（正文图~\ref*{fig:scenario1:single-sim}）。常规接触率对控制时长的影响不是单调的（命题~\ref{prop:contact-effects}，图~\ref{fig:scenario1_summary_c0}）。$c_0$ 越大，常规轨迹越早触及阈值，$S^*$ 与 $q_1$ 越高；在图示四个阈值下，控制时长均随 $c_0$ 先增后减，例如 $\eta/N=2\%$ 时在 $c_0\approx4.6\ \mathrm d^{-1}$ 处取得极大值约 $20.28$ d。当 $c_0\le c_{0,\min}(\eta)$（式\eqref{eq:s1:c0-min-def}）时，无需加强干预；$\eta/N$ 由 $0.2\%$ 升至 $2\%$ 时，该边界由约 $2.39$ 增至约 $2.86\ \mathrm d^{-1}$。
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/new4bp/S1.pdf}
-\caption{基准参数下各指标随常规接触率 $c_0$ 的变化，$\eta/N=0.2\%,0.6\%,1\%,2\%$ 的曲线依次为绿色、品红色、蓝色和黑色，其余参数同正文图~\ref{fig:scenario1:single-sim}；红色圆点为 $\Delta t$ 的数值极大值。(a) 启动时间；(b) 控制时长；(c) 清零时间；(d) 启动时的隔离比例 $q_1$；(e) 成本 $J$；(f) 总累计感染。时间与成本以天计，累计感染以人计，$c_0$ 以 $\mathrm d^{-1}$ 计。}
+\caption{基准参数下各指标随常规接触率 $c_0$ 的变化，$\eta/N=0.2\%,0.6\%,1\%,2\%$ 的曲线依次为绿色、品红色、蓝色和黑色，其余参数同正文图~\ref*{fig:scenario1:single-sim}；红色圆点为 $\Delta t$ 的数值极大值。(a) 启动时间；(b) 控制时长；(c) 清零时间；(d) 启动时的隔离比例 $q_1$；(e) 成本 $J$；(f) 总累计感染。时间与成本以天计，累计感染以人计，$c_0$ 以 $\mathrm d^{-1}$ 计。}
 \label{fig:scenario1_summary_c0}
 \end{figure}
 
-图~\ref{fig:baseline:q-joint}给出 $\eta/N=5\%$ 时不同 $c_0$ 与 $c_0=10$ 时不同阈值下的隔离比例轨迹。两幅子图中的内部拐点均位于 $q=\qinf$，与正文定理~\ref{thm:s1:inflection}一致；图~\ref{fig:baseline:q-joint}(a) 中，$\eta/N=5\%$、$c_0=4\ \mathrm d^{-1}$ 时 $q_1=0.3413<\qinf$（即 $S^*<2\bar S$），隔离比例在整个控制期内低于拐点水平，没有内部拐点。
+图~\ref{fig:baseline:q-joint}给出 $\eta/N=5\%$ 时不同 $c_0$ 与 $c_0=10$ 时不同阈值下的隔离比例轨迹。两幅子图中的内部拐点均位于 $q=\qinf$，与正文定理~\ref*{thm:s1:inflection}一致；图~\ref{fig:baseline:q-joint}(a) 中，$\eta/N=5\%$、$c_0=4\ \mathrm d^{-1}$ 时 $q_1=0.3413<\qinf$（即 $S^*<2\bar S$），隔离比例在整个控制期内低于拐点水平，没有内部拐点。
 
 \begin{figure}[htbp]
 \centering

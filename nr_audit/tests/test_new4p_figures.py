@@ -17,9 +17,9 @@ TEXT_WIDTH_MM = 452.9679 / 72 * 25.4
 USES = {
     'joint_capacity_baseline': ('paper/sections/06_numerics.tex', r'0.8\textwidth', 0.8 * TEXT_WIDTH_MM),
     'joint_phase_baseline': ('paper/sections/06_numerics.tex', r'\textwidth', TEXT_WIDTH_MM),
-    'xian_joint': ('paper/sections/07_xian.tex', r'\textwidth', TEXT_WIDTH_MM),
+    'xian_joint': ('paper/supplement_sections/S6_xian.tex', r'\textwidth', TEXT_WIDTH_MM),
     'xian_strategy_process': ('paper/sections/07_xian.tex', '135mm', 135.0),
-    'xian_observed_fit': ('paper/sections/07_xian.tex', r'\textwidth', TEXT_WIDTH_MM),
+    'xian_observed_fit': ('paper/supplement_sections/S6_xian.tex', r'\textwidth', TEXT_WIDTH_MM),
 }
 ADOPTED_NEW4T = {'joint_phase_baseline': 'Main6', 'xian_joint': 'Main8'}
 # NEW-4w（N33）：西安设计阈值改为 0.001N，图 8、图 9 由 plot_new4w_figures.py 重绘；历史图件与收据只读保留。
@@ -77,6 +77,11 @@ def test_outputs_registered_and_used(receipt, name):
     tex, width, width_mm = USES[name]
     assert abs(out['size_mm'][0] - width_mm) < 0.05
     text = (ROOT / tex).read_text(encoding='utf-8')
+    if name == 'xian_observed_fit' and NB.NEW4BV.exists():
+        assert NB.superseded(rel, text)
+        assert rf'\includegraphics[width={width}]{{figures/new4bv/S4_five_regions_fit.pdf}}' in text
+        assert rel.removeprefix('paper/') not in text
+        return
     if NB.superseded(NEW4BJ_CURRENT.get(name, ''), text):
         return          # NEW-4bj（N64）：已由统一字体字号的图件取代，以上历史图件校验保留
     adopted = SRC.HERE / 'results/new4t_figures.json'

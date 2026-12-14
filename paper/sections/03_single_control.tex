@@ -111,8 +111,8 @@ q_1=1-\frac{\gamma N}{\beta c_0S^*}>q_0,
 图~\ref{fig:scenario1:single-sim}给出数值模拟中仅隔离控制的三阶段轨迹，参数取自 Zhou 等\cite{Zhou2024SPCI}（下称基准参数），取值见图注。该文模型另设住院仓室，非隔离感染者的自然康复率 $\gamma_I=0.1$ 与确诊率 $\delta_I=0.2504$ 之和对应本模型的移出率 $\gamma$；该算例未给出 $\delta_q$，本文取 $\delta_q=\gamma$。常规峰值 $I_{\max}^{0}\approx 300.4$ 人，远高于阈值 $\eta=38.15$ 人。在 $t_1\approx3.175$ d 启动控制时，隔离比例跳升至 $q_1\approx0.7565$。此后隔离比例随易感者减少而下降，经 $\Delta t\approx 5.903$ d 回到 $q_0$。
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4bj/Fig2.pdf}
-\caption{基准参数下仅隔离控制与常规控制的时间轨迹：$N=763$，$S_0=762$，$I_0=1$，$S_q(0)=I_q(0)=R(0)=0$，$\beta=0.155$，$\gamma=\delta_q=0.3504$，$c_0=10$，$q_0=0.01526$，$\eta=0.05N=38.15$。(a)–(f) 依次为 $I$、$S_q$、$S$、$I_q$、$q$、$c$；蓝色实线为仅隔离控制，黑色点划线为常规控制，竖点线标出 $t_1$、$t_2$。阈值控制期 $[t_1,t_2]$ 内 $I\equiv\eta$。}
+\includegraphics[width=\textwidth]{figures/new4bw/Fig2.pdf}
+\caption{基准参数下仅隔离控制与常规控制的时间轨迹：$N=763$，$S_0=762$，$I_0=1$，$S_q(0)=I_q(0)=R(0)=0$，$\beta=0.155$，$\gamma=\delta_q=0.3504$，$c_0=10$，$q_0=0.01526$，$\eta=0.05N=38.15$。(a)–(d) 依次为 $I$、$S$、$S_q$、$q$（控制期间接触率恒为 $c_0$）；蓝色实线为仅隔离控制，黑色点划线为常规控制，竖点线标出 $t_1$、$t_2$。阈值控制期 $[t_1,t_2]$ 内 $I\equiv\eta$。}
 \label{fig:scenario1:single-sim}
 \end{figure}
 
@@ -153,7 +153,7 @@ q_c(t_{\rm inf})=\qinf.
 
 (ii) 由上，$|dq_c/dt|$ 在 $\nu=1/2$，即 $t_{\rm inf}$ 处唯一取得最大值。由 $\nu(t_{\rm inf})=1/2$ 得 $S(t_{\rm inf})=2\bar S$，代入式\eqref{eq:s1:S-analytic}即得 $t_{\rm inf}$，且 $q_c(t_{\rm inf})=\qinf$。
 \end{proof}
-存在内部拐点时，隔离比例的下降在拐点前加快、拐点后放缓；拐点处易感者经一次接触后仍留在社区的概率恰为 $1/2$。$\qinf$ 只依赖单次接触的传播概率 $\beta$：阈值与常规接触率影响拐点是否出现和出现的时刻，不影响拐点处的隔离比例。当传播概率较高（$\beta\ge1/2$）时，隔离比例在整个阈值控制期内加速下降；只有传播概率较低（$\beta<1/2$，如基准参数 $\beta=0.155$）且满足 $q_0<\qinf<q_1$ 时，才出现这种后期放缓的反 S 形放松。有无内部拐点的隔离比例轨迹见补充图~\ref*{fig:baseline:q-joint}。仅减少接触的情形不同。此时 $c=\frac{c_0S_c}{S}$、$q=q_0$（式\eqref{eq:model:contact-only}），代入式\eqref{eq:model:full}中 $S$ 的方程并取 $I=\eta$，得 $\dot S=-\beta_1^0S_c\eta$，即 $S$ 匀速下降。因此接触率的恢复速度单调递增，临近退出时放开越来越快，没有内部拐点。
+存在内部拐点时，隔离比例呈先加快、后放缓的反 S 形放松；拐点处隔离比例 $\qinf$ 只依赖单次接触传播概率 $\beta$（需 $\beta<1/2$ 且 $q_0<\qinf<q_1$，轨迹见补充图~\ref*{fig:baseline:q-joint}）。相比之下，仅减少接触下由式\eqref{eq:model:contact-only}可得 $\dot S=-\beta_1^0S_c\eta$ 为常数，接触率的恢复持续加快，不存在内部拐点。
 
 \subsection{清零时间与累计感染}
 本小节给出退出后的动态，并由此求仅隔离控制的清零时间与总累计感染。退出后恢复常规控制，$S$ 从 $S_c$ 继续下降，有效再生数 $R_e=S/S_c$ 降到 $1$ 以下，$I$ 随之下降。由常规控制下的首次积分可求出清零时的易感者人数，进而把清零时间写成一维积分。
@@ -235,7 +235,7 @@ I_{\rm cum}(t_2)-I_{\rm cum}(t_1)=\beta(S^*-S_c)+(1-\beta)\gamma\eta\Delta t.
 \label{eq:s1:Sstar-signs}
 \end{equation}
 \end{lemma}
-证明见附录~\ref{sec:proof:start-sensitivity}。$c_0$、$\beta$、$q_0$ 除改变 $S^*$ 外，还改变 $S_c$ 或 $\bar S$，两种作用的方向可能相反。控制时长随 $\beta$ 增大而延长、随 $q_0$ 增大而缩短，随 $c_0$ 的变化方向则不确定：$c_0$ 越高，控制期内易感者人数需要减少的幅度 $S^*-S_c$ 越大，但在相同的 $S$ 处易感者也减少得更快，故提高常规接触率可能延长也可能缩短控制时长。这三个参数的影响及触发边界见补充材料第~\ref{sec:sup:contact-theory}~节，常规接触率扫描见第~\ref{sec:sup:baseline-scan}~节（补充图~\ref*{fig:scenario1_summary_c0}）。阈值则由决策者选取，它对控制时长、成本与总累计感染的影响方向都是确定的。
+证明见附录~\ref{sec:proof:start-sensitivity}。$c_0$、$\beta$、$q_0$ 还会同时改变 $S_c$ 或 $\bar S$：控制时长随 $\beta$ 增大而延长、随 $q_0$ 增大而缩短，随 $c_0$ 则非单调（补充材料第~\ref*{sec:sup:contact-theory}、\ref*{sec:sup:baseline-scan}~节及补充图~\ref*{fig:scenario1_summary_c0}）。相比之下，由决策者选取的阈值 $\eta$ 对控制时长、成本与总累计感染的影响方向均确定。
 \needspace{6\baselineskip}
 \begin{proposition}
 \label{prop:threshold-tradeoff}\label{prop:s1:sensitivity}

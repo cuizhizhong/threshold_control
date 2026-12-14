@@ -25,7 +25,6 @@ XT = 'paper/sections/07_xian.tex'
 # 常量名与 Registry 的证据 ID 保持 NR 历史身份；字符串仅定位 NEW-4g 现稿。
 S1 = 'paper/supplement_sections/S2_single_control.tex'
 S2 = 'paper/supplement_sections/S3_inflection.tex'
-S3 = 'paper/supplement_sections/S6_xian.tex'
 S5 = 'paper/supplement_sections/S2_single_control.tex'
 S6 = 'paper/supplement_sections/S8_numerics.tex'
 TABLE_LAWS = ('c_only', 'alpha', 'q_only', 'opt')
@@ -283,16 +282,7 @@ def main():
             REG.add(f'{tag}.{name}', f'{S1} 表 tab:sup:baseline', row[k + 1], val)
     REG.add('S1.q_inf', f'{S1} sec:sup:baseline-scan', '0.4083', 1 - 1 / (2 * (1 - B.beta)), source='式 (3.12) 的 q_inf（公式常数）')
 
-    # ---------------- 补充 S6 的 tab:sup:eta 与第 7.3 节（证据 ID 保留原 S3）
-    rows = tex_table_rows(S3, 'tab:sup:eta')
-    for row in rows:
-        f = num(row[0])
-        s = q_only(X.with_(eta=f * X.N))
-        for k, (name, val) in enumerate((('q_max', s['q_max']), ('dt', s['dt']), ('t_end', s['t_end']), ('J', s['J']),
-                                         ('total', s['total_infections_to_clearance']))):
-            REG.add(f'S3.eta{f:g}.{name}', f'{S3} 表 tab:sup:eta', row[k + 1], val)
-    REG.add('s73.dt_eta0.01', f'{XT} §7.3', '16.6', q_only(X.with_(eta=0.01 * X.N))['dt'])
-    REG.add('s73.dt_eta0.0001', f'{XT} §7.3', '1711', q_only(X.with_(eta=0.0001 * X.N))['dt'])
+    # ---------------- 第 7.3 节的其他读数
     dt_low = q_only(X.with_(eta=152.55))['dt']
     REG.add('s73.dt_TDINN_peak_years', f'{XT} §7.3', '40.5', dt_low / 365.0,
             note=f'η = 152.55，Δt = {dt_low!r} d，按 365 d/年；按 365.25 d/年为 {dt_low / 365.25!r}（显示应为 40.4）')

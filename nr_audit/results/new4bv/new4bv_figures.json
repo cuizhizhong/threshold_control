@@ -1,0 +1,70 @@
+{
+ "script": "nr_audit/new4bv_sync.py",
+ "batch": "new4bv",
+ "theta_xian": 0.001257919720319479,
+ "eta_xian": 16557.9972785653,
+ "figures": {
+  "joint_compare_baseline": {
+   "output": {
+    "pdf": "paper/figures/new4bv/joint_compare_baseline.pdf",
+    "sha256": "b2fb25aaea40f4165388a6f391c51577293103adb3fa2e103241c56345e5d717"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bl/joint_compare_baseline.pdf",
+    "sha256": "560895eb8b53fdeba12fbcf2fd478807f4ac2aae62020f2c3845ba03117a9e4d"
+   }
+  },
+  "Main8": {
+   "output": {
+    "pdf": "paper/figures/new4bv/Main8.pdf",
+    "sha256": "d6714ff49a01af3ba0f3860bb480c44f8dccea069def6f7b67dc3e62c0845f0e"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bs/Main8.pdf",
+    "sha256": "e3bee3e56c1b7352d0034795dbd41591678eb1b88174c7c455e5f598cdea8f6a"
+   }
+  },
+  "Main8_delta_3cities": {
+   "output": {
+    "pdf": "paper/figures/new4bv/Main8_delta_3cities.pdf",
+    "sha256": "5990d591073e81ebd899718082124ed4d64c896a593bdf1628df419c3f550036"
+   }
+  },
+  "Main9_omicron_2provinces": {
+   "output": {
+    "pdf": "paper/figures/new4bv/Main9_omicron_2provinces.pdf",
+    "sha256": "756f414f99d5e002cd5ea618406c29b20ae16589410ce08eba82aeb60c24d29d"
+   }
+  },
+  "xian_strategy_process": {
+   "output": {
+    "pdf": "paper/figures/new4bv/xian_strategy_process.pdf",
+    "sha256": "c4fee4da9e67b0ec5387e88fadea2b977bd895a06e3b1ab41d301e73412de56f"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bu/xian_strategy_process.pdf",
+    "sha256": "12771054bb53c3e264c8536f4d11f08870286f251e48c9c399b579e239e4aa1e"
+   }
+  },
+  "S4_five_regions_fit": {
+   "output": {
+    "pdf": "paper/figures/new4bv/S4_five_regions_fit.pdf",
+    "sha256": "73ac6f4c257dce7125a61c74e44d2850daaf2d6e1c62f3f8c92530dc7a19b40f"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bo/xian_observed_fit.pdf",
+    "sha256": "7a347a9a172340c7c02eb9623e738383260981264533667d01cfe709183fbce7"
+   }
+  },
+  "S5_return_controls": {
+   "output": {
+    "pdf": "paper/figures/new4bv/S5_return_controls.pdf",
+    "sha256": "31c84cd17290468f6394c593285321d84de9afb51ada4c1fde0b4c05d1d195be"
+   },
+   "superseded": {
+    "path": "paper/figures/new4bt/S5_return_controls.pdf",
+    "sha256": "420ffd083d416ba774ba7cd5c0d2151c35b3c77f1b5a12707547a595df30cd95"
+   }
+  }
+ }
+}

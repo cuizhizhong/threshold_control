@@ -32,7 +32,11 @@ def test_map_values_trace_to_results(mapping):
     fit = json.loads((RES / 'fit_reconstruction.json').read_text(encoding='utf-8'))
     by = {m['macro']: m for m in mapping['macros']}
     q1 = next(r for r in ic['rows'] if r['law'] == 'q_only' and r['factor'] == 1.0)
-    if 'new4w/' in by['\\nrICtOneFit']['source']:          # NEW-4w（N33）：西安 η = 0.001N 的初值诊断
+    if 'new4bv/' in by['\\nrICtOneFit']['source']:          # NEW-4bv：西安同步至 Delta 1.8% 上界
+        w = json.loads((RES / 'new4bv/xian_theta_delta1p8.json').read_text(encoding='utf-8'))
+        fit1 = next(r for r in w['initial_condition']['rows'] if r['law'] == 'q_only' and r['factor'] == 1.0)
+        assert by['\\nrICtOneFit']['value'] == fit1['t1']
+    elif 'new4w/' in by['\\nrICtOneFit']['source']:         # NEW-4w（N33）：西安 η = 0.001N 的初值诊断
         w = json.loads((RES / 'new4w/xian_theta001.json').read_text(encoding='utf-8'))
         fit1 = next(r for r in w['initial_condition']['rows'] if r['law'] == 'q_only' and r['factor'] == 1.0)
         assert by['\\nrICtOneFit']['value'] == fit1['t1']

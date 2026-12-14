@@ -12,6 +12,8 @@ import new4bj_supersede as NB
 
 ROOT = SRC.ROOT
 RES = SRC.HERE / 'results'
+BV = (RES / 'new4bv/xian_theta_delta1p8.json').exists()
+BW = (RES / 'new4bw_fig2.json').exists()
 
 
 def text(rel):
@@ -51,7 +53,7 @@ def test_removed_content_absent(scope):
 def test_chapter_structure():
     num = text('paper/sections/06_numerics.tex')
     second = '三种控制的比较' if (RES / 'new4at_scope.json').exists() else '四种控制的比较'   # NEW-4at（N48）
-    assert re.findall(r'\\subsection\{([^}]*)\}', num) == ['参数与方法', second, '成本权重']
+    assert re.findall(r'\\subsection\{([^}]*)\}', num) == [second, '成本权重']
     ch5 = text('paper/sections/05_quadratic_cost.tex')
     assert re.findall(r'\\subsection\{([^}]*)\}', ch5) == ['逐状态' + ('最小化' if '## 3 ' in text('paper/revision_notes/NEW_4bm_proofs.md') else '约化'), '最优组合的结构', '阈值与权重的影响']
     ch4 = text('paper/sections/04_joint_control.tex')
@@ -73,8 +75,8 @@ def test_fig8_output_and_inputs(fig8, scope):
         assert got['sha256'] == reg[key]['sha256'] or got['content_sha256'] == reg[key]['content_sha256'], key
     npz = fig8['profiles_npz']
     assert hashlib.sha256((ROOT / npz['path']).read_bytes()).hexdigest() == npz['sha256']
-    xt = text('paper/sections/07_xian.tex')
-    assert '{figures/new4ap/Main8.pdf}' in xt or NB.superseded('figures/new4ap/Main8.pdf', xt)
+    s6 = text('paper/supplement_sections/S6_xian.tex')
+    assert '{figures/new4ap/Main8.pdf}' in s6 or NB.superseded('figures/new4ap/Main8.pdf', s6)
 
 
 def test_fig8_readings_and_structure(fig8):
@@ -98,10 +100,10 @@ def test_fig8_readings_and_structure(fig8):
     assert m['\\nrXianWtTenStartQ']['display'] == f"{by[10.0]['start_q']:.2f}" == '0.39'
     q1 = 1 - (1 - X.q0) / c['z_star']                                        # 仅隔离控制的启动值 q_1
     assert abs(by[1.0]['start_q'] - q1) < 1e-12 and by[10.0]['start_q'] < q1
-    xt = text('paper/sections/07_xian.tex')
-    # 第 7.2 节图 7 精简后正文保留 56% 跳变降幅并加入 r=3 横向对照，其余次要读数宏仍在宏表核对
-    assert xt.count('\\nrXianWtFourCutPct') == 1
-    assert '在相同的权重比 $r=3$ 下，基准算例仍在 $S_{\\rm sw}$ 处连续切换，西安参数下则已在 $S$ 降至本算例的 $S_{\\rm sw}$ 之前跳入两者并用' in xt
+    s6 = text('paper/supplement_sections/S6_xian.tex')
+    # 方案 A：西安权重相图移入补充 S4，保留 56% 跳变降幅与整体下移说明
+    assert s6.count('\\nrXianWtFourCutPct') == 1
+    assert '转折权重整体下移至 $r_*\\approx\\nrCostRcontXian$、$\\hat r\\approx\\nrCostRhatXian$' in s6
 
 
 def test_convergence_macros_exclude_capacity_points(scope):
@@ -119,8 +121,15 @@ def test_convergence_macros_exclude_capacity_points(scope):
 
 
 def test_tdinn_intensity_moved_to_section_73():
-    """TDINN 的强度与阈值策略所需强度的比较由第 7.2 节移到第 7.3 节。"""
+    """TDINN 的强度与阈值策略所需强度的比较位于缓解/压制对照一节。"""
     xt = text('paper/sections/07_xian.tex')
+    if BV:
+        s72 = xt.split('\\subsection{多地区与跨毒株的控制特征}')[1].split('\\subsection{缓解与压制策略的对照}')[0]
+        s73 = xt.split('\\subsection{缓解与压制策略的对照}')[1]
+        needle = ('TDINN 控制为将有效再生数压至 $1$ 以下' if BW
+                  else '接触率较常规水平分别降低了约 $72.2\\%$（西安）与 $56.9\\%$（海南），隔离比例分别升至约 $0.974$ 与 $0.989$')
+        assert '0.98' not in s72 and needle in s73
+        return
     s72, s73 = xt.split('\\subsection{控制组合}')[1].split('\\subsection{缓解与压制策略的对照}')
     assert '0.98' not in s72 and '接触率较常规水平降低了约 $72.2\\%$，隔离比例升至约 $0.974$' in s73
     assert '两类策略的核心区别在于单日接触削减强度与每日追踪规模、维持时长之间的取舍' in s73

@@ -1,115 +1,50 @@
 % ===== 07_xian =====
-\section{西安参数情景}
+\section{实际疫情参数情景}
 \label{sec:xian}
-本节采用西安这一高传播、大人口疫情参数，检验阈值策略所需的干预强度、控制时长、追踪工作量与退出代价，并与 TDINN 从病例数据重构的清零干预对照。计算采用模型\eqref{eq:model:full}，数值方法同第~\ref{sec:num:methods}~节。
+本节采用 He 等\cite{He2023TDINN}给出的五次中国实际疫情参数，检验阈值策略在真实传播参数下的干预时长、措施组合与防控代价，包括 2021 年 Delta 毒株主导的西安、扬州与广州，以及 2022 年 Omicron 毒株主导的海南与新疆。下文先交代情景设定，再比较跨毒株与多地区的控制特征，最后以人均重症监护床位几乎相同的西安与海南为例，对照沿阈值缓解与早期压制两类策略。计算采用模型\eqref{eq:model:full}，数值方法同第~\ref{sec:num:methods}~节。
 
-\subsection{数据与参数}
+\subsection{情景与参数设定}
 \label{sec:xian:data}
-西安案例的病例数据由 He、Tang 和 Xiao 提供，TDINN 控制取自他们的工作\cite{He2023TDINN}。观测窗口为 2021 年 12 月 9 日至 2022 年 1 月 17 日的 40 个日区间，其间社区发现 583 例、隔离发现 1467 例，共 2050 例（图~\ref{fig:xian:observed-fit}）。他们先用 TDINN 方法从西安的病例数据推断接触率与隔离比例的时间序列，再用参数化函数拟合这些序列。本文采用其西安情景的拟合函数 $c_2(t),q_2(t)$（这里记为 $c_{\rm D}(t),q_{\rm D}(t)$），参数取自原文表 3：
-\[
-\begin{aligned}
-c_{\rm D}(t)&=(12.8872-3.4625)e^{-(0.0463t)^2}+3.4625,\\
-q_{\rm D}(t)&=(0.3230-0.9844)e^{-(0.0452t)^2}+0.9844.
-\end{aligned}
-\]
-两函数在 $t=0$ 的值取作常规控制水平 $c_0,q_0$（表~\ref{tab:xian_initial_fit}）。
-\begin{table}[htbp]
-\centering\small
-\setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{threeparttable}
-\caption{西安参数与初始条件}
-\label{tab:xian_initial_fit}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{0.25\linewidth}l>{\raggedright\arraybackslash}X@{}}
-\toprule
-符号 & 含义（单位） & 取值 & 来源\\
-\midrule
-$N$ & 总人口 & \num{13163000} & 统计资料\cite{XianStat2021}\\
-$\beta$ & 传播概率 & 0.1498 & 文献\cite{He2023TDINN}\\
-$\gamma$ & 非隔离感染者移出率（$\mathrm d^{-1}$） & 0.2953 & 文献\cite{He2023TDINN}\\
-$\delta_q$ & 隔离感染者移出率（$\mathrm d^{-1}$） & 0.3531 & 文献\cite{He2023TDINN}\\
-$c_0$ & 常规接触率（$\mathrm d^{-1}$） & 12.8872 & 控制函数\cite{He2023TDINN}在初始时刻的值\\
-$q_0$ & 常规隔离比例 & 0.3230 & 同上\\
-$I_0$ & 初始感染人数 & $\approx1.00659\times10^{-3}$ & 最小二乘拟合（见正文）\\
-$S_0$ & 初始易感人数 & $N-I_0$ & 总人口关系\\
-$S_q(0),I_q(0),R(0)$ & 其余初始仓室 & 0 & 本文设定\\
-$\eta$ & 阈值 & $0.001N=\num{13163}$ & 按重症监护床位与重症比例选取（补充材料第~\ref{sec:sup:threshold-scale}~节）\\
-\bottomrule
-\end{tabularx}
-\begin{tablenotes}[flushleft]\footnotesize
-\item 注：$I_0$ 在计算中使用未截断的拟合值。
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+五次疫情的传播参数、常规控制水平 $c_0,q_0$ 与 TDINN 早期压制控制函数均取自 He 等\cite{He2023TDINN}，常住人口取相应年份统计公报。各地区按 2021 年分省重症监护床位密度\cite{Chen2024ICUEquity}和分毒株重症比例（Delta 取 $1.8\%$\cite{Yang2022XianDelta,Zhang2022YangzhouDelta}，Omicron 取 $0.27\%$\cite{Chen2022ShanghaiOmicron}），由补充引理~\ref*{lem:sup:infected-bound}统一取设计阈值上界 $\theta=\theta_{\max}$：Delta 三城的允许阈值仅约为总人口的 $0.084\%$--$0.126\%$，Omicron 两省则达到 $1.001\%$ 与 $1.297\%$。由于文献\cite{He2023TDINN}未给出初值，各地区在固定传播参数与 TDINN 控制函数下仅单参数拟合等效初始感染人数 $I_0$；五地的完整参数、拟合检验以及西安情景的详细控制对比与权重相图见补充材料第~\ref*{sec:sup:xian}~节（补充表~\ref*{tab:sup:five-regions}、补充表~\ref*{tab:xian:joint-compare}及补充图~\ref*{fig:sup:five-regions-fit}、\ref*{fig:xian:joint}）。
 
-文献\cite{He2023TDINN}未给出初值，本文按表~\ref{tab:xian_initial_fit}设定其余参数（取 $S_0=N-I_0$，其余初始仓室为 $0$），仅用最小二乘估计初始感染人数 $I_0$。时间原点 $t=0$ 取 2021 年 12 月 9 日的开始。拟合准则为社区与隔离两类病例的日新增与累计数共四项均方误差之和，四项等权。按 He 等的处理，两类病例分别对应进入 $I$ 与 $I_q$ 的新增感染，模型日新增取相应速率在日区间上的积分。
-
-拟合所得 $I_0$ 远小于 $1$，这是因为无潜伏期模型在给定参数下初期增长较快，而在时间原点与控制函数均已固定时，$I_0$ 仅作为使连续模型与观测数据相符的等效初值（图~\ref{fig:xian:observed-fit}）。
+\subsection{多地区与跨毒株的控制特征}
+\label{sec:xian:multi-region}
+2021 年 Delta 三城与 2022 年 Omicron 两省的控制时长相差约一个数量级（图~\ref{fig:multi:delta}、\ref{fig:multi:omicron}）。阈值策略要求在不超出医疗资源承载能力的前提下把 $S$ 降至 $S_c$。在 Delta 三城，重症比例高且人均重症监护床位有限，允许的非隔离感染者阈值仅约总人口的千分之一；由式\eqref{eq:joint:Sdot}，阈值比例 $\theta$ 很低时社区易感者下降极慢，默认权重 $r=2$ 的成本最优控制仍需约半年至八个月（约 $173$--$249$ d），$r=5$ 时更延至十个月至一年以上。相比之下，Omicron 重症比例大幅下降，即使人均床位与西安几乎相同的海南，允许阈值也抬升至 $1\%$ 以上，社区易感者下降成倍加快：默认权重下海南约需 $27$ d、新疆仅需约 $10$ d 即可安全退出阈值控制期，$r=5$ 下也不超过一个半月（退出后自然消退至清零仍需数月）。这说明毒株重症比例下降不仅减轻单日医疗负荷，还会将沿阈值缓解所需的强化干预时间压缩一个数量级。
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4bo/xian_observed_fit.pdf}
-\caption{西安疫情观测窗口内的日新增病例与模型拟合结果。(a) 社区发现病例；(b) 隔离发现病例。空心圆为观测值，绿色实线为采用拟合初值 $I_0$ 与 TDINN 控制的模型结果；观测窗口为 2021 年 12 月 9 日起的 40 个日区间。}
-\label{fig:xian:observed-fit}
+\includegraphics[width=\textwidth]{figures/new4bv/Main8_delta_3cities.pdf}
+\caption{2021 年 Delta 三城（西安、扬州、广州）在三种成本权重比（$r=2,2.63,5$）下的成本最优控制时间轨迹。(a)--(c) 接触率 $c(t)$；(d)--(f) 隔离比例 $q(t)$。较细浅色线为启动前 $[0,t_1]$ 的常规控制段，较粗曲线为阈值控制期 $[t_1,t_2]$；上排空心圆标出首次离开常规接触率 $c_0$ 的时刻，实心圆标出恢复常规控制的退出时刻 $t_2$，竖直点线连接跳变两侧。三城设计阈值分别为 $\theta\approx0.126\%$（西安）、$0.084\%$（扬州）与 $0.101\%$（广州）。}
+\label{fig:multi:delta}
 \end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/new4bv/Main9_omicron_2provinces.pdf}
+\caption{2022 年 Omicron 两省（海南、新疆）在三种成本权重比（$r=2,2.63,5$）下的成本最优控制时间轨迹。面板排列、线型与标记同图~\ref{fig:multi:delta}。两省设计阈值分别为 $\theta\approx1.001\%$（海南）与 $1.297\%$（新疆）；$r=2.63$ 时新疆的仅隔离前段仅约 $0.11$ d，在图尺度下与启动时刻几乎重合。}
+\label{fig:multi:omicron}
+\end{figure}
+
+同一毒株下，各地的启动时刻与控制时长受常规控制再生数 $R_c$、隔离感染者移出率 $\delta_q$ 和常规隔离比例 $q_0$ 共同影响（补充表~\ref*{tab:sup:five-regions}）。在 Delta 三城中，扬州的 $\delta_q$ 最低，增大了 $\kappa_I$ 并压低允许阈值，使其控制期长于西安；广州兼具最高 $R_c$ 与偏低 $\delta_q$，控制期最长（图~\ref{fig:multi:delta}）。在 Omicron 两省中，新疆人均床位更多且 $q_0$ 远高于海南（$0.72$ 对 $0.25$），启动更晚且控制时长不足海南的一半（图~\ref{fig:multi:omicron}）。可见，在床位资源既定时，缩短隔离感染者的平均停留时间可以提高设计阈值上界，常规隔离比例则通过改变常规控制再生数和最优控制的切换条件影响干预过程。在默认权重下，五地的成本最优控制均大幅优于仅减少接触，相对仅隔离控制所省成本则有限（例如西安成本低约 $6.7\%$、控制期长约 $27.8\%$，见补充表~\ref*{tab:sup:five-regions}、\ref*{tab:xian:joint-compare}）；不过，仅隔离控制缩短控制期的代价是大量未感染接触者被隔离（西安参数下每隔离 $1$ 名感染者约伴随隔离 $\frac{1-\beta}{\beta}\approx5.7$ 名未感染者）。
+
+比较图~\ref{fig:multi:delta}与图~\ref{fig:multi:omicron}可见，隔离相对权重 $r$ 升高时，各地区的最优措施组合按常规隔离比例 $q_0$ 明显分化，同一权重 $r=2.63$ 恰好在五地同时呈现出第~\ref{sec:joint:cost-structure}~节所述的全部三类最优控制结构（补充表~\ref*{tab:sup:five-regions}）。在默认权重 $r=2$ 下，五地均满足 $r<r_*$，先仅加强隔离再连续转入并用；在 $r=2.63$ 下，海南（$q_0\approx0.25$，$r<r_*$）仍连续切换，西安（$q_0\approx0.32$，$r_*<r<\hat r$）先在 $S_{\rm sw}$ 处连续进入并用段再发生一次内部跳变（因两时刻仅隔约 $0.67$ d，状态剖面与完整权重相图见补充图~\ref*{fig:xian:joint}），而广州、扬州与新疆（$q_0\ge0.42$，$r>\hat r$）均由仅隔离直接跳入并用；至 $r=5$ 时，扬州与新疆在启动时刻即采取两种措施并用。这一分化源于两个转折权重 $r_*,\hat r$ 均随 $b=(1-\beta)(1-q_0)$ 严格递增，因而在固定 $\beta$ 时随常规隔离比例 $q_0$ 增大而减小：常态追踪隔离比例越高，额外减少接触以分担隔离负担对社区易感者下降速度的拖慢相对越小，隔离代价升高时也就应更早引入接触限制。
 
 \FloatBarrier
-\subsection{控制组合}
-\label{sec:xian:joint}
-西安参数下阈值策略的控制时长与涉及的人数见表~\ref{tab:xian:joint-compare}。启动时按常规控制计算的有效再生数仍约为 $4.40$（表~\ref{tab:xian:joint-compare}注）；要将其压至 $1$ 以维持 $I=\eta$，仅隔离控制须在启动时把隔离比例由常规水平提高至约 $0.85$，仅减少接触须把接触率降低约 $\nrXianCutContactPct\%$，此后两者都随易感者减少而放松。西安情景的控制时长远长于基准算例，较低的设计阈值比例（$\eta/N=0.1\%$）是主要原因之一：由式\eqref{eq:joint:Sdot}，阈值控制期内易感者比例 $S/N$ 的下降速率与阈值比例 $\eta/N$ 成正比，而退出要求 $S/N$ 从接近 $1$ 降至 $S_c/N$。
-
-与仅减少接触相比，仅隔离控制截至清零时的总累计感染减少约 $\nrXianSingleDiffM\times10^6$ 人，阈值控制期内的新增隔离易感者人数则增加同样多。两个数相等，是因为阈值控制期离开社区的易感者总数不随控制组合改变，少一例感染就多隔离一名未感染者（式\eqref{eq:joint:cumulative}、\eqref{eq:joint:quarantine}及推论~\ref{cor:joint:whole-epidemic}）。仅减少接触仍保留常规的追踪隔离，同样隔离大量未感染者：被追踪的接触者中只有比例 $\beta$ 是感染者，平均每隔离一名感染者，就同时隔离 $\frac{1-\beta}{\beta}\approx5.7$ 名未感染者，所以追踪隔离涉及的人群远多于感染者本身。
-
-与仅隔离控制相比，成本最优控制使 $J$ 降低约 $6.7\%$，控制时长与总累计感染分别增加约 $27.8\%$ 与 $6.8\%$。默认权重满足 $r=2<r_*$，且启动时的易感者人数 $S^*$ 大于 $S_{\rm sw}$（比值见表~\ref{tab:xian:joint-compare}注），由定理~\ref{thm:joint:cost-structure}，成本最优控制先仅隔离约 $51.41$ d，再两者并用，后段接触率相对 $c_0$ 的最大降幅约为 $28.2\%$。
-\begin{table}[htbp]
-\centering\small
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{threeparttable}
-\caption{西安参数下三种控制的比较（$w_c=1,w_q=2$）}
-\label{tab:xian:joint-compare}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=3.2]S[table-format=3.2]S[table-format=1.3]S[table-format=1.3]S[table-format=3.2]@{}}
-\toprule
-控制 & {$\Delta t$（d）} & {$t_{\rm end}$（d）} & {$I_{\rm cum}(t_{\rm end})$（$\times10^6$）} & {$\Delta S_q$（$\times10^6$）} & {$J$（d）}\\
-\midrule
-仅减少接触 & 621.97 & 840.66 & 3.786 & 6.547 & 221.34\\
-仅隔离控制 & 170.63 & 389.32 & 2.294 & 8.038 & 82.12\\
-成本最优控制 & 218.10 & 436.79 & 2.451 & 7.881 & 76.62\\
-\bottomrule
-\end{tabular*}
-\begin{tablenotes}[flushleft]\footnotesize
-\item 注：$\eta=0.001N$；三种控制采用同一完整初值（表~\ref{tab:xian_initial_fit}）；$S^*/S_c\approx 4.402$，$S_{\rm sw}/S_c\approx 2.548$。
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-与基准算例相比，西安参数下成本最优控制的结构在更小的权重比上就开始改变（图~\ref{fig:xian:joint}(a)）。$r_*$ 与 $\hat r$ 只通过 $b=(1-\beta)(1-q_0)$ 依赖参数，且均随 $b$ 增加（第~\ref{sec:joint:cost-structure}~节、补充命题~\ref*{prop:sup:rhat}）。西安参数下常规隔离比例较高，$b$ 较小；在相同的 $S/S_c$ 和相同的接触率相对降幅下，与仅隔离控制相比，两种措施并用使社区易感者下降放慢的幅度较小。因此，西安参数下的两个转折权重均低于基准算例，为 $r_*\approx\nrCostRcontXian$、$\hat r\approx\nrCostRhatXian$。仅隔离段消失的权重还取决于启动时的易感者人数 $S^*$；在西安参数下，该权重约为 $\nrWtXianBToCApx$。
-
-图~\ref{fig:xian:joint}(b)(c) 展示五个代表权重下的接触率与隔离比例，结构随权重的变化与基准算例一致（第~\ref{sec:joint:weights-numerics}~节）。低权重下控制于 $S_{\rm sw}$ 处连续转入两者并用，$r=2.63$（位于转折区内）则先连续转入两者并用，随后在并用段内部跳变一次。$r=4$ 时仅隔离段提前结束，首次减少接触即表现为一次跳变，接触率相对 $c_0$ 一次降低约 $\nrXianWtFourCutPct\%$；更高权重下（$r=10$）不再有仅隔离段，控制自启动起便大幅削减接触。对比图~\ref{fig:joint:phase}(a) 与图~\ref{fig:xian:joint}(a) 可见西安转折权重较低的直接影响：在相同的权重比 $r=3$ 下，基准算例仍在 $S_{\rm sw}$ 处连续切换，西安参数下则已在 $S$ 降至本算例的 $S_{\rm sw}$ 之前跳入两者并用。
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/new4bs/Main8.pdf}
-\caption{西安参数下固定 $w_c=1$、改变 $r=w_q/w_c$ 时的成本最优控制。(a) 颜色、红色点划等高线、实线、标记与插图同图~\ref{fig:joint:phase}(a)，黑色数字标注等高线的 $u_c^*(S)$ 值。(b) 接触率 $c_c^*(S)$；(c) 隔离比例 $q_c^*(S)$，均取 $r=1,2,2.63,4,10$。竖直虚线为 $S_{\rm sw}/S_c$，竖直点线连接跳变两侧，点划线为 $c_0$ 与 $q_0$。随时间推进，$S$ 从右向左减小。}
-\label{fig:xian:joint}
-\end{figure}
-
 \subsection{缓解与压制策略的对照}
 \label{sec:xian:threshold-scale}
-在西安参数下，阈值策略在非隔离感染者人数达到 $\eta$ 时加强干预，使其维持在这一水平，直至恢复常规控制，属于缓解策略。相比之下，TDINN 由病例数据重构的干预属于早期压制策略：从疫情早期逐步降低接触率、提高隔离比例，使有效再生数降至 $1$ 以下，非隔离感染者人数随之下降。本节从表~\ref{tab:xian_initial_fit}的同一初值出发，将仅隔离控制、成本最优控制、TDINN 控制与常规控制各自计算至清零时间（图~\ref{fig:xian:strategy-process}，表~\ref{tab:xian_summary}）。其中，常规控制用来衡量加强干预对峰值和累计感染的削减，TDINN 控制用来对照早期压制与沿阈值缓解在控制取值、追踪工作量和退出状态上的差异；计算各策略的长时轨迹时，沿用观测窗口内拟合的传播参数。
+阈值策略将有效再生数维持在 $1$ 直至安全退出，属于缓解策略；相比之下，TDINN 由病例数据重构的干预从疫情早期即降低接触率、提高隔离比例，使有效再生数迅速降至 $1$ 以下，属于早期压制策略。为比较两类策略在不同毒株下的表现，本节选取人均重症监护床位几乎相同、但毒株重症比例相差近一个数量级的西安（Delta，$3.57$ 张/10 万，$\theta\approx0.126\%$）与海南（Omicron，$3.55$ 张/10 万，$\theta\approx1.001\%$），在相同拟合初值下将默认权重（$w_c=1,w_q=2$）的成本最优阈值控制、TDINN 控制与常规控制计算至各自清零时间（图~\ref{fig:xian:strategy-process}，表~\ref{tab:xian_summary}）。
 
-与常规控制相比，阈值策略大幅削减了感染峰值和累计感染（表~\ref{tab:xian_summary}，图~\ref{fig:xian:strategy-process}(a)(d)）。不加强干预时，常规控制下非隔离感染者人数的峰值约为设计阈值 $\eta$ 的 $105$ 倍；两种阈值策略将这一峰值控制在 $\eta$，截至各自清零时，累计感染均约为常规控制的一半。但与早期压制的 TDINN 控制相比，后者在约 $45$ d 即达清零标准，累计感染较阈值策略低三个数量级。两种阈值策略在控制期内只将有效再生数维持在 $1$（图~\ref{fig:xian:strategy-process}(e)），须待社区易感者降至 $S_c$ 后再恢复常规控制，清零时间因此延长至一年以上（具体数值与退出时刻见表~\ref{tab:xian_summary}）。
+两地在控制时长与干预成本上呈现相反的格局（表~\ref{tab:xian_summary}，图~\ref{fig:xian:strategy-process}(a)(d)）。在西安（Delta）情景中，常规峰值约为设计阈值 $\eta$ 的 $83$ 倍；成本最优控制将峰值压在 $\eta$ 并使累计感染减半，但清零时间延至一年以上、二次强度成本也高于 TDINN 控制，而早期压制的 TDINN 控制在约 $45$ d 即达清零且累计感染低三个数量级。在海南（Omicron）情景中，常规峰值仍为阈值的约 $9.8$ 倍，但阈值抬高使干预时长与成本出现反转：成本最优控制仅强化干预约 $26.7$ d，在第 $40.17$ d 即可安全退出，早于 TDINN 的清零时刻，二次强度成本也比 TDINN 低一个数量级；不过退出后自然消退至清零仍需数月，累计感染仍远高于 TDINN 控制。
 
-单日干预强度方面，两种阈值策略的峰值强度低于 TDINN 控制（图~\ref{fig:xian:strategy-process}(b)(c)）。在模型清零时刻，TDINN 控制的接触率较常规水平降低了约 $72.2\%$，隔离比例升至约 $0.974$。在同一阈值 $\eta$ 下，仅隔离控制与默认权重下的成本最优控制所需的最大隔离比例和接触降幅均低于这一水平，只有仅减少接触在启动时的接触降幅略高于 TDINN（第~\ref{sec:xian:joint}~节）。可见，维持同一感染水平时，加强追踪隔离可以替代相当一部分接触削减。
-
-然而，维持 $I=\eta$ 须长期承担很高的每日追踪隔离工作量，即便隔离比例保持在常规水平也是如此。每日被追踪隔离的人数为 $cqSI/N$。由阈值控制期的平衡条件 $c(1-q)S=c_0(1-q_0)S_c$ 与 $cS\ge c_0S_c$，对 $\mathcal A(\eta)$ 中任何控制，每日追踪隔离人数都不少于 $c_0q_0S_c\eta/N\approx1.24\times10^4$，且须维持整个阈值控制期。相比之下，TDINN 轨迹下 $cq\le5.28$、$S\le N$，结合表~\ref{tab:xian_summary}中的感染峰值，每日追踪隔离人数始终不超过约 $810$；即使按这一上界比较，阈值策略的每日追踪隔离人数仍至少是 TDINN 的 $15$ 倍。因此，两类策略的核心区别在于单日接触削减强度与每日追踪规模、维持时长之间的取舍。
+过程强度方面，图~\ref{fig:xian:strategy-process}(b)(c)(e)(f) 显示，TDINN 控制为将有效再生数压至 $1$ 以下，从暴发早期便持续大幅压低接触率并把隔离比例推近 $1$，直至清零仍未放松。相比之下，成本最优阈值控制的最大接触降幅与隔离比例均更温和，随社区易感者减少逐步放松并在 $t_2$ 平稳回归常规水平。
 
 \begingroup
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\textfraction}{0.1}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/new4bu/xian_strategy_process.pdf}
-\caption{$\eta=0.001N$ 时四种策略的全过程比较（成本最优控制取 $w_c=1,w_q=2$）。(a) 非隔离感染者人数 $I(t)$，对数纵轴，水平虚线为 $\eta$；(b) 接触率 $c(t)$；(c) 隔离比例 $q(t)$；(d) 总累计感染 $I_{\rm cum}(t)$，对称对数纵轴（线性区阈值为 $100$ 人），散点为观测累计病例数；(e) 有效再生数 $R_e(t)$，水平虚线为 $R_e=1$。各轨迹画至自身的清零时间，$t$ 以天计；黑色竖点线标记两种阈值控制共同的启动 $t_1$ 与仅隔离控制的退出 $t_2$，紫色竖点线标记成本最优控制的退出，灰色竖点线标记观测窗口结束。}
+\includegraphics[width=\textwidth]{figures/new4bv/xian_strategy_process.pdf}
+\caption{西安（Delta，$\eta\approx\num{16558}$）与海南（Omicron，$\eta\approx\num{102768}$）情景下三种策略的全过程比较。(a)--(c) 西安参数下的非隔离感染者人数 $I(t)$（对数纵轴，红虚线为 $\eta$）、接触率 $c(t)$ 与隔离比例 $q(t)$；(d)--(f) 海南参数下的相应轨迹。蓝色实线为默认权重（$w_c=1,w_q=2$）下的成本最优阈值控制，绿色实线为 TDINN 控制，黑色点划线为常规控制（在控制面板中标出常规水平 $c_0,q_0$）。各感染与加强控制轨迹画至自身的清零时间，$t$ 以天计；黑色竖点线标记成本最优控制的启动时刻 $t_1$ 与退出时刻 $t_2$。}
 \label{fig:xian:strategy-process}
 \end{figure}
 
@@ -118,36 +53,40 @@ $\eta$ & 阈值 & $0.001N=\num{13163}$ & 按重症监护床位与重症比例选
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.25}
 \begin{threeparttable}
-\caption{西安参数下四种策略的模型结果}
+\caption{西安（Delta）与海南（Omicron）参数下三种策略的模型结果}
 \label{tab:xian_summary}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=7.0,group-minimum-digits=4]S[table-format=7.0,group-minimum-digits=4]S[table-format=3.2]@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lS[table-format=7.0,group-minimum-digits=4]S[table-format=7.0,group-minimum-digits=4]S[table-format=3.2]S[table-format=2.2]@{}}
 \toprule
-策略 & {$\max_t I$} & {$I_{\rm cum}(t_{\rm end})$} & {$t_{\rm end}$（d）}\\
+策略 & {$\max_t I$} & {$I_{\rm cum}(t_{\rm end})$} & {$t_{\rm end}$（d）} & {$J$（d）}\\
 \midrule
-TDINN 控制 & 153 & 2106 & 45.29\\
-仅隔离控制 & 13163 & 2293939 & 389.32\\
-成本最优控制 & 13163 & 2450824 & 436.79\\
-常规控制 & 1377552 & 4587183 & 75.57\\
+\multicolumn{5}{@{}l}{\textbf{西安参数（Delta，$\eta\approx\num{16558}$）}}\\
+TDINN 控制 & 153 & 2106 & 45.29 & 49.39\\
+成本最优控制 & 16558 & 2475453 & 375.40 & 60.79\\
+常规控制 & 1377552 & 4587183 & 75.57 & 0.00\\
+\addlinespace
+\multicolumn{5}{@{}l}{\textbf{海南参数（Omicron，$\eta\approx\num{102768}$）}}\\
+TDINN 控制 & 1577 & 20942 & 48.01 & 64.93\\
+成本最优控制 & 102768 & 2201002 & 147.58 & 6.40\\
+常规控制 & 1003811 & 3678594 & 78.26 & 0.00\\
 \bottomrule
 \end{tabular*}
 \begin{tablenotes}[flushleft]\footnotesize
-\item 注：$\eta=0.001N$，成本最优控制取 $w_c=1,w_q=2$；各策略计算至自身的清零时间，人数取整。TDINN 与阈值策略完成的任务不同（见正文）。两种阈值控制都在 $16.20$ d 启动，仅隔离控制与成本最优控制分别在 $186.83$ d 与 $234.31$ d 退出。
+\item 注：成本最优控制取 $w_c=1,w_q=2$；各策略计算至自身的清零时间，人数取整，$J$ 按式\eqref{eq:cost:J}的被积函数在同一权重下自 $t=0$ 积分至清零（仅隔离控制结果见补充表~\ref*{tab:sup:five-regions}、\ref*{tab:xian:joint-compare}）。成本最优控制在西安于 $16.43$ d 启动、$189.72$ d 退出，在海南于 $13.50$ d 启动、$40.17$ d 退出。
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
-阈值策略与 TDINN 控制的累计感染相差三个数量级，这一差异可以从恢复常规控制所要求的易感者人数来理解。TDINN 达到模型清零标准时仍维持高强度干预，社区易感者人数仍接近全市人口；若此时立即恢复常规控制，则 $R_e\approx4.42$，模型中的 $I$ 将重新增长。阈值策略则要求在社区仍有感染者时恢复并持续实施常规控制，且此后 $I$ 不再上升；由第~\ref{sec:model:strategy}~节，这要求退出时 $S\le S_c$，而离开 $S$ 的人中总有一部分是感染者。由模型\eqref{eq:model:full}，总新增感染速率为 $\beta cSI/N$，而 $-\dot S=\frac{c[\beta+(1-\beta)q]SI}{N}$，因此
+两地阈值策略与 TDINN 控制的累计感染均相差两个至三个数量级，根本原因在于退出条件不同。TDINN 达到模型清零标准时仍维持高强度干预，社区易感者人数接近总人口；以西安为例，此时若立即恢复常规控制则有效再生数仍高达约 $4.42$，疫情将重新增长。阈值策略则要求在社区仍有感染者时安全恢复常规控制且此后 $I$ 不再上升，由第~\ref{sec:model:strategy}~节，这必然要求退出时 $S\le S_c$。由模型\eqref{eq:model:full}，总新增感染速率与社区易感者下降速率满足
 \[
 \frac{dI_{\rm cum}}{dt}=\frac{\beta}{\beta+(1-\beta)q(t)}(-\dot S)\ge\beta(-\dot S),
 \]
-即离开 $S$ 的人中感染者的比例至少为 $\beta$。从初始时刻积分到退出时刻，对任何使 $S$ 降至 $S_c$ 的控制都有
+即离开社区易感仓室的人中感染者比例至少为 $\beta$。从初始时刻积分至退出时刻，对任何使 $S$ 降至 $S_c$ 的控制都有硬下界
 \[
-I_{\rm cum}(t_2)\ge\beta(S_0-S_c)\approx1.53\times10^6.
+I_{\rm cum}(t_2)\ge\beta(S_0-S_c)\approx\beta N\Bigl(1-\frac{1}{R_c}\Bigr),
 \]
+对应西安约 $1.53\times10^6$ 人、海南约 $0.93\times10^6$ 人。只要目标是在社区仍有感染者时安全恢复常规控制而不反弹，控制组合与阈值高低就只能改变超出下界的部分。降低阈值能压低峰值并拉长控制期，却无法把累计感染降至该下界以下。
 
-当 $S_0\approx N$ 时，这一下界约为 $\beta N(1-1/R_c)$，其中 $1-1/R_c$ 是使常规控制下的有效再生数降至 $1$ 所需移出的人口比例。下界不限于阈值策略：凡是在社区仍有感染者时恢复常规控制并使此后 $I$ 不再上升的策略，到恢复时的总累计感染都不少于 $\beta(S_0-S_c)$。这一解析下界针对退出时的累计感染，控制组合与设计阈值只改变超出下界的部分。补充表~\ref*{tab:sup:eta}给出的是仅隔离控制在不同阈值下截至清零的总累计感染：将 $\eta/N$ 从 $0.01$ 降至 $0.0001$，总累计感染只从约 $2.74\times10^6$ 人降至约 $2.16\times10^6$ 人，控制时长却由 $16.6$ d 增至 $1711$ d；降低阈值能降低峰值，却不能把感染降至下界以下。
-
-上述退出条件以隔离易感者在清零前不返回社区为前提。阈值策略退出时恰有 $S=S_c$；若在退出时一次性将一部分隔离易感者转回社区，$S$ 将立即超过 $S_c$，常规控制下的有效再生数也随之超过 $1$。隔离易感者陆续解除隔离的影响见第~\ref{sec:discussion}~节与补充材料第~\ref{sec:sup:return}~节。
+综上，两类策略适用于不同的疫情条件。面对重症比例高、人均重症监护床位有限的疫情（如 2021 年 Delta 三城），沿阈值缓解控制期长、累计感染高且干预强度成本高于持续压制，在暴发初期病例较少时果断实施早期压制更具优势；当毒株重症比例大幅下降、允许阈值提高至总人口的 $1\%$ 以上（如 2022 年 Omicron 两省）时，沿阈值缓解可在数周内以远低于持续压制的强度成本安全退出，在难以实现早期清零的情景下提供了可行的替代方案，不过只要常规控制再生数显著大于 $1$，安全恢复常规状态仍伴随大规模累计感染。
 
 \FloatBarrier
 \endgroup
